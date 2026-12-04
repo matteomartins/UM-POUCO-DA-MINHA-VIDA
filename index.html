@@ -1727,6 +1727,7 @@
   #view-faculdade .plano-day.passou{ opacity:.6; }
   #view-faculdade .plano-dh{ display:flex; align-items:center; gap:6px; padding:6px 8px; cursor:pointer; font-size:12px; font-weight:800; }
   #view-faculdade .plano-dn{ flex:1; }
+  #view-faculdade .plano-tot{ font-size:10.5px; font-weight:800; color:var(--fac-brand); background:#faf3f3; border:1px solid #ecd9d5; border-radius:8px; padding:1px 7px; white-space:nowrap; }
   #view-faculdade .plano-hoje{ font-size:9.5px; background:var(--fac-brand); color:#fff; border-radius:8px; padding:1px 6px; margin-left:4px; vertical-align:1px; }
   #view-faculdade .plano-dx, #view-faculdade .plano-ix{ background:none; border:none; cursor:pointer; color:#b8aaa3; font-size:14px; line-height:1; padding:0 2px; }
   #view-faculdade .plano-dx:hover, #view-faculdade .plano-ix:hover{ color:#b23b2e; }
@@ -10586,6 +10587,23 @@ window.init_faculdade = function(){
     arr.push({ id: 'pi' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), k: it.k, t: it.t, s: it.s, done: false, ag: false });
     return true;
   }
+  // Duração (em min) de um item do plano: só vídeos de Farmaco II ('f:c<clase>-<m|y>-<i>') têm tempo; Interna e texto livre não
+  function planMinOf(x){
+    const m = /^f:c(\d+)-([my])-(\d+)$/.exec(x.k || '');
+    if(!m) return null;
+    const c = FARMACO[Number(m[1])]; if(!c) return null;
+    const it = ((m[2] === 'm' ? c.moodle : c.yt) || {}).items; const v = it && it[Number(m[3])];
+    const t = /^(?:(\d+)\s*h)?\s*(?:(\d+)\s*(?:min)?)?$/.exec(((v && v.d) || '').trim());
+    if(!t || (t[1] === undefined && t[2] === undefined)) return null;
+    return (Number(t[1] || 0) * 60) + Number(t[2] || 0);
+  }
+  const fmtMin = n => n >= 60 ? Math.floor(n / 60) + 'h' + String(n % 60).padStart(2, '0') : n + ' min';
+  function planTotalDia(its){
+    let tot = 0, sem = 0;
+    its.forEach(x => { const n = planMinOf(x); if(n === null) sem++; else tot += n; });
+    if(!tot) return '';
+    return `<span class="plano-tot" title="soma dos vídeos de Farmaco II deste dia${sem ? ' (' + sem + ' item(ns) sem duração, não somados)' : ''}">⏱ ${fmtMin(tot)}${sem ? ' +' + sem : ''}</span>`;
+  }
   function planRender(){
     const el = document.getElementById('facPlano');
     if(!el) return;
@@ -10599,7 +10617,7 @@ window.init_faculdade = function(){
       const itens = its.length ? its.map(x => `<div class="plano-it ${x.s}${x.done ? ' done' : ''}" data-pitem="${x.id}"><span class="plano-grip" data-pdrag="${d}|${x.id}" title="arraste pra outro dia (ou pra reordenar)">⠿</span><input type="checkbox" data-pdone="${d}|${x.id}"${x.done ? ' checked' : ''} title="estudei"><span class="t">${escAttr(x.t)}</span><button type="button" class="plano-ix" data-pdel="${d}|${x.id}" title="tirar deste dia">×</button></div>`).join('')
         : (ex ? '' : '<div class="plano-vazio">nada planejado</div>');
       return `<div class="plano-day${d === ativo ? ' active' : ''}${d === hoje ? ' hoje' : ''}${d < hoje ? ' passou' : ''}" data-pday="${d}">
-        <div class="plano-dh" data-pact="${d}"><span class="plano-dn">${fmtDia(d)}${d === hoje ? '<span class="plano-hoje">hoje</span>' : ''}</span><button type="button" class="plano-dx" data-pdelday="${d}" title="remover este dia">×</button></div>
+        <div class="plano-dh" data-pact="${d}"><span class="plano-dn">${fmtDia(d)}${d === hoje ? '<span class="plano-hoje">hoje</span>' : ''}</span>${planTotalDia(its)}<button type="button" class="plano-dx" data-pdelday="${d}" title="remover este dia">×</button></div>
         ${ex}${itens}
         <div class="plano-add"><input type="text" data-ptxt="${d}" placeholder="+ item livre…" maxlength="120"><button type="button" data-ptxtadd="${d}">+</button></div>
       </div>`;

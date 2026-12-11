@@ -1657,6 +1657,44 @@
   #view-faculdade .cort-tag{ font-size:10px; font-weight:800; color:#b23b2e; text-transform:uppercase; }
   #view-faculdade .fac-intro{ font-size:12.5px; line-height:1.6; color:var(--fac-muted); margin:0 0 20px; }
   #view-faculdade .fac-intro a{ color:var(--fac-brand); font-weight:700; }
+
+  /* ---- Verano 2027: planificador de cursadas ---- */
+  #view-faculdade .vr-plan{ position:sticky; top:60px; z-index:20; background:#fff; border:1px solid var(--fac-line); border-radius:12px; padding:10px 14px 8px; margin:0 0 14px; box-shadow:0 3px 12px rgba(42,35,32,.09); max-height:42vh; overflow:auto; }
+  #view-faculdade .vr-ph{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:4px; }
+  #view-faculdade .vr-ph b{ color:var(--fac-brand); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+  #view-faculdade .vr-ph span{ font-size:11.5px; color:var(--fac-muted); }
+  #view-faculdade .vr-ph button{ background:none; border:0; color:var(--fac-muted); font-size:11.5px; cursor:pointer; text-decoration:underline; font-family:inherit; }
+  #view-faculdade .vr-ax{ position:relative; height:14px; margin-left:158px; }
+  #view-faculdade .vr-ax i{ position:absolute; top:0; font-style:normal; font-size:9.5px; color:var(--fac-muted); border-left:1px solid var(--fac-line); padding-left:2px; height:14px; }
+  #view-faculdade .vr-tl{ position:relative; height:16px; background-image:repeating-linear-gradient(to right, var(--fac-line) 0, var(--fac-line) 1px, transparent 1px, transparent calc(100% / 13)); }
+  #view-faculdade .vr-b{ position:absolute; top:3px; height:10px; border-radius:5px; }
+  #view-faculdade .vr-prow{ display:flex; align-items:center; gap:8px; }
+  #view-faculdade .vr-plab{ width:150px; flex:none; font-size:11.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #view-faculdade .vr-plab small{ font-weight:400; color:var(--fac-muted); }
+  #view-faculdade .vr-prow .vr-tl{ flex:1; min-width:0; }
+  #view-faculdade .vr-x{ background:none; border:0; color:var(--fac-muted); cursor:pointer; font-size:14px; line-height:1; padding:0 2px; }
+  #view-faculdade .vr-empty{ font-size:12px; color:var(--fac-muted); margin:4px 0; }
+  #view-faculdade .vr-bar{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 12px; }
+  #view-faculdade .vr-dot{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:0; }
+  #view-faculdade .vr-sep{ width:1px; height:20px; background:var(--fac-line); margin:0 4px; }
+  #view-faculdade .cort-fbtn[data-vrcat]{ border-left:4px solid var(--cc); }
+  #view-faculdade .cort-fbtn[data-vrcat].active{ background:color-mix(in srgb, var(--cc) 13%, #fff); color:var(--fac-ink); border-color:var(--cc); }
+  #view-faculdade .vr-gh{ margin:16px 0 6px; font-size:13px; font-weight:800; color:var(--fac-ink); }
+  #view-faculdade .vr-gh small{ font-weight:400; color:var(--fac-muted); margin-left:6px; font-size:11.5px; }
+  #view-faculdade .vr-opt{ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:4px 16px; align-items:center; width:100%; text-align:left; font-family:inherit; color:inherit; background:#fff; border:1px solid var(--fac-line); border-left:4px solid var(--cc); border-radius:10px; padding:8px 12px; margin-bottom:5px; cursor:pointer; }
+  #view-faculdade .vr-opt:hover{ border-color:var(--cc); }
+  #view-faculdade .vr-opt .t1{ font-size:13px; font-weight:700; }
+  #view-faculdade .vr-opt .t2{ font-size:11.5px; color:var(--fac-muted); margin-top:1px; }
+  #view-faculdade .vr-opt .t3{ font-size:11.5px; font-weight:700; margin-top:2px; }
+  #view-faculdade .vr-opt.sel{ background:color-mix(in srgb, var(--cc) 11%, #fff); border-color:var(--cc); }
+  #view-faculdade .vr-opt.sel .t3{ color:var(--cc); }
+  #view-faculdade .vr-opt.bloq{ opacity:.42; cursor:not-allowed; }
+  #view-faculdade .vr-opt.bloq .t3{ color:var(--fac-brand); font-weight:600; }
+  @media (max-width:700px){
+    #view-faculdade .vr-opt{ grid-template-columns:1fr; }
+    #view-faculdade .vr-plab{ width:96px; }
+    #view-faculdade .vr-ax{ margin-left:104px; }
+  }
   #view-faculdade .fac-parcial-group:first-child .fac-parcial{ margin-top:4px; }
   #view-faculdade .fac-parcial{ margin:26px 0 12px; padding:10px 16px; border-radius:10px; background:var(--fac-brand); color:#fff; cursor:pointer; display:flex; align-items:center; gap:10px; user-select:none; }
   #view-faculdade .fac-parcial-chevron{ flex-shrink:0; transition:transform .15s; font-weight:800; }
@@ -2026,6 +2064,7 @@ async function storageGetWithRetry(key){
         <button class="fac-tab-btn" data-sec="psiq">Psiquiatría</button>
         <button class="fac-tab-btn" data-sec="guardias">Guardias</button>
         <button class="fac-tab-btn" data-sec="cortitas">Cortitas</button>
+        <button class="fac-tab-btn" data-sec="verano">Verano 2027</button>
       </div>
     </header>
 
@@ -2055,12 +2094,20 @@ async function storageGetWithRetry(key){
       <div id="grdHost" class="grd-loading">Cargando guía de guardia…</div>
     </section>
 
+
+    <section class="fac-sec" id="facSecVerano" style="display:none">
+      <div class="vr-plan" id="vrPlan"></div>
+      <div class="vr-bar" id="vrBar"></div>
+      <div id="vrList"></div>
+      <p class="fac-intro" style="margin-top:16px">Cursadas de verano 2027 (cronograma del CECIM, 09/12/2026). Inscripción del 11 al 20/12 · asignación el 22/12. Tocá una cursada para sumarla a tu plan: las que se pisan en fechas, días y horario se bloquean solas. Sin Cirugía, Pediatría, Psiquiatría ni materias básicas.</p>
+    </section>
+
     <section class="fac-sec" id="facSecCortitas" style="display:none">
       <div class="cort-layout">
         <aside class="exam-side"><div class="exam-title">📝 Pruebas</div><div id="cortExamList"></div></aside>
         <div class="cort-main">
         <p class="fac-intro">Pasantías/rotaciones cortas presenciales — hospital, especialidad, fecha de cursada e inscripción. Tres columnas (clínicas, quirúrgicas y otras), cada una ordenada por fecha de inscripción. "Ya pasó" = inscripción, asignación e inicio de cursada ya pasaron. "No puedo" = se pisa en fechas y horario con una cursada que ya tengo confirmada, o es de una especialidad que ya tengo (no se repite). Toca la ☆ para destacar las que más te interesan.</p>
-        <div class="cort-bar"><button type="button" class="cort-fbtn" id="cortHideBtn"></button><button type="button" class="cort-fbtn" id="cortStarOnlyBtn">⭐ Solo destacadas</button><a class="cort-fbtn" href="cursadas-verano.html" target="_blank" rel="noopener" style="text-decoration:none">🗓 Planificador verano 2027</a><span class="cort-hnc" id="cortHncInfo"></span></div>
+        <div class="cort-bar"><button type="button" class="cort-fbtn" id="cortHideBtn"></button><button type="button" class="cort-fbtn" id="cortStarOnlyBtn">⭐ Solo destacadas</button><span class="cort-hnc" id="cortHncInfo"></span></div>
         <div class="fac-cortitas-list" id="facCortitasList"></div>
         </div>
       </div>
@@ -2698,7 +2745,7 @@ const BACKUP_KEYS = [
   'dieta_goals', 'dieta_customFoods', 'dieta_dietLog', 'dieta_waterLog', 'dieta_habits', 'dieta_habitLog',
   'treino_plan', 'treino_workoutLog', 'treino_measurements', 'treino_cargaLog', 'treino_cardioLog', 'treino_gymLog', 'treino_gymMinutes',
   'ideias_itens',
-  'faculdade_farmaco_status', 'faculdade_farmaco_collapsed', 'faculdade_cortitas_ui', 'faculdade_medint_status', 'faculdade_planejadas', 'faculdade_plano', 'faculdade_notas_medint', 'faculdade_notas_guardias',
+  'faculdade_farmaco_status', 'faculdade_farmaco_collapsed', 'faculdade_cortitas_ui', 'faculdade_medint_status', 'faculdade_planejadas', 'faculdade_plano', 'faculdade_notas_medint', 'faculdade_notas_guardias', 'faculdade_verano_plan',
 ];
 
 async function doGlobalExport(){
@@ -11186,10 +11233,115 @@ window.init_faculdade = function(){
       document.getElementById('facSecPsiq').style.display     = s === 'psiq'     ? '' : 'none';
       document.getElementById('facSecGuardias').style.display = s === 'guardias' ? '' : 'none';
       document.getElementById('facSecCortitas').style.display = s === 'cortitas' ? '' : 'none';
+      document.getElementById('facSecVerano').style.display   = s === 'verano'   ? '' : 'none';
       if(s === 'guardias') loadGuardias();
       if(s === 'psiq') loadPsiq();
+      if(s === 'verano') vrShow();
     });
   });
+
+
+  // ===== Verano 2027: planificador de cursadas (CECIM 09/12/2026) =====
+  // c: c = clinica, q = quirurgica, n = sin clasificar. Tras elegir una, se bloquean las que se pisan (fechas + dias + horario).
+  const VERANO = [{"m":"Dermatología","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-01-29","hs":420,"he":720,"c":"c"},{"m":"Dermatología","s":"San Isidro","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-01-29","hs":420,"he":720,"c":"c"},{"m":"Dermatología","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-11","b":"2027-01-29","hs":720,"he":1020,"c":"c"},{"m":"Dermatología","s":"Fernández","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-18","b":"2027-02-05","hs":420,"he":720,"c":"c"},{"m":"Dermatología","s":"De Clínicas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-03-05","hs":420,"he":720,"c":"c"},{"m":"Dx por imágenes","s":"San Miguel","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-01-22","hs":420,"he":720,"c":"c"},{"m":"Dx por imágenes","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-25","b":"2027-02-05","hs":720,"he":1020,"c":"c"},{"m":"Dx por imágenes","s":"FADIM","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-01","b":"2027-02-12","hs":420,"he":720,"c":"c"},{"m":"Dx por imágenes","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-22","b":"2027-03-05","hs":720,"he":1020,"c":"c"},{"m":"Enfermedades infecciosas","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-11","b":"2027-02-05","hs":720,"he":1020,"c":"c"},{"m":"Enfermedades infecciosas","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-03-05","hs":420,"he":720,"c":"c"},{"m":"Enfermedades infecciosas","s":"Español","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-10","b":"2027-03-05","hs":720,"he":1020,"c":"c"},{"m":"Ginecología","s":"Mar del Plata","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-02-05","hs":420,"he":720,"c":"q"},{"m":"Ginecología","s":"Naval","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-02-05","hs":420,"he":720,"c":"q"},{"m":"Ginecología","s":"De Clínicas","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-02-12","hs":420,"he":720,"c":"q"},{"m":"Ginecología","s":"Marie Curie","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-18","b":"2027-02-19","hs":420,"he":720,"c":"q"},{"m":"Ginecología","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-25","b":"2027-02-26","hs":720,"he":1020,"c":"q"},{"m":"Ginecología","s":"Posadas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-01","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Ginecología","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-01","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Ginecología","s":"Álvarez","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-15","b":"2027-03-19","hs":720,"he":1020,"c":"q"},{"m":"Medicina Familiar I","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-04","b":"2027-01-22","hs":720,"he":1020,"c":"n"},{"m":"Medicina Familiar I","s":"Sommer","o":"P","d":[1,3],"dt":"Lun y mié","h":"08:00–12:00","a":"2027-01-04","b":"2027-01-27","hs":480,"he":720,"c":"n"},{"m":"Medicina Familiar I","s":"Escuela de Salud Pública","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"17:00–20:00","a":"2027-01-26","b":"2027-02-05","hs":1020,"he":1200,"c":"n"},{"m":"Medicina Familiar I","s":"Piñero","o":"S","d":[1,3],"dt":"Lun y mié","h":"12:00–16:00","a":"2027-02-01","b":"2027-03-01","hs":720,"he":960,"c":"n"},{"m":"Medicina Familiar I","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"18:00–22:00","a":"2027-02-08","b":"2027-02-26","hs":1080,"he":1320,"c":"n"},{"m":"Medicina Familiar I","s":"Moreno","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"13:00–17:00","a":"2027-02-10","b":"2027-02-19","hs":780,"he":1020,"c":"n"},{"m":"Medicina Familiar I","s":"Narciso López","o":"V","d":[1,2,3,4,5],"dt":"Lun a vie","h":"Lun–jue 12:00–15:00 · vie 12:00–16:00","a":"2027-02-15","b":"2027-02-26","hs":720,"he":960,"c":"n"},{"m":"Medicina Familiar I","s":"O.S. de la Construcción","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"16:00–19:00","a":"2027-02-22","b":"2027-03-02","hs":960,"he":1140,"c":"n"},{"m":"Medicina Familiar I","s":"Álvarez","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"17:30–20:30","a":"2027-02-22","b":"2027-03-02","hs":1050,"he":1230,"c":"n"},{"m":"Medicina Legal","s":"Facultad","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"17:00–22:00","a":"2027-01-18","b":"2027-02-05","hs":1020,"he":1320,"c":"n"},{"m":"Medicina Legal","s":"Facultad (2ª cátedra)","o":"P","d":[2,3,4,5],"dt":"Mar a vie","h":"14:00–19:15","a":"2027-02-02","b":"2027-02-26","hs":840,"he":1155,"c":"n"},{"m":"Neumo","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-11","b":"2027-01-22","hs":720,"he":1020,"c":"c"},{"m":"Neumo","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-25","b":"2027-02-05","hs":720,"he":1020,"c":"c"},{"m":"Neumo","s":"Muñiz","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-22","b":"2027-03-05","hs":420,"he":720,"c":"c"},{"m":"Neurocirugía","s":"Fernández","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-01","b":"2027-02-12","hs":420,"he":720,"c":"q"},{"m":"Neurocirugía","s":"Eva Perón (San Martín)","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"08:00–12:00","a":"2027-02-08","b":"2027-02-19","hs":480,"he":720,"c":"q"},{"m":"Neurocirugía","s":"Bicentenario (Ituzaingó)","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Neurocirugía","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Neurocirugía","s":"San Miguel","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-15","b":"2027-02-26","hs":720,"he":1020,"c":"q"},{"m":"Neurología","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-11","b":"2027-01-29","hs":720,"he":1020,"c":"c"},{"m":"Neurología","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-18","b":"2027-02-05","hs":420,"he":720,"c":"c"},{"m":"Neurología","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-08","b":"2027-02-26","hs":720,"he":1020,"c":"c"},{"m":"Neurología","s":"Eneri – Sagrada Familia","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-15","b":"2027-03-05","hs":720,"he":1020,"c":"c"},{"m":"Neurología","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-03-05","hs":420,"he":720,"c":"c"},{"m":"Nutrición","s":"De Clínicas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-01-15","hs":420,"he":720,"c":"c"},{"m":"Nutrición","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-01-22","hs":420,"he":720,"c":"c"},{"m":"Nutrición","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-02-19","hs":420,"he":720,"c":"c"},{"m":"Obstetricia","s":"Durand","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-02-05","hs":420,"he":720,"c":"q"},{"m":"Obstetricia","s":"Mar del Plata","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-02-05","hs":420,"he":720,"c":"q"},{"m":"Obstetricia","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-02-05","hs":420,"he":720,"c":"q"},{"m":"Obstetricia","s":"Fernández","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-18","b":"2027-02-19","hs":420,"he":720,"c":"q"},{"m":"Obstetricia","s":"Santojanni","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-25","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Obstetricia","s":"Posadas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-01","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Otorrino","s":"Álvarez","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-01-15","hs":420,"he":720,"c":"q"},{"m":"Otorrino","s":"Durand","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-01-22","hs":420,"he":720,"c":"q"},{"m":"Otorrino","s":"Fernández","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Otorrino","s":"Milstein","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Otorrino","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Toxicología","s":"De Clínicas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"13:00–16:00","a":"2027-02-01","b":"2027-03-10","hs":780,"he":960,"c":"n"},{"m":"Toxicología","s":"Facultad","o":"P","d":[1,2,3,4],"dt":"Lun a jue","h":"14:00–18:00","a":"2027-02-01","b":"2027-03-29","hs":840,"he":1080,"c":"n"},{"m":"Toxicología","s":"Fernández","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"13:00–16:00","a":"2027-02-01","b":"2027-03-05","hs":780,"he":960,"c":"n"},{"m":"Toxicología","s":"De Niños","o":"P","d":[3,4,5],"dt":"Mié, jue y vie","h":"12:00–17:00","a":"2027-02-04","b":"2027-03-18","hs":720,"he":1020,"c":"n"},{"m":"Traumato","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-01-22","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Milstein","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-01-29","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Fernández","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-18","b":"2027-02-05","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-25","b":"2027-02-12","hs":720,"he":1020,"c":"q"},{"m":"Traumato","s":"Adrogué","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Ezeiza","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Penna","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"San Isidro","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Álvarez","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"De Clínicas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-15","b":"2027-03-05","hs":720,"he":1020,"c":"q"},{"m":"Urología","s":"De Clínicas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-08","b":"2027-02-19","hs":720,"he":1020,"c":"q"},{"m":"Urología","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Urología","s":"San Isidro","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Urología","s":"De Clínicas (Comisión 1)","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-22","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Urología","s":"De Clínicas (Comisión 2)","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-22","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Urología","s":"Durand","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-22","b":"2027-03-05","hs":420,"he":720,"c":"q"}];
+  const VR = { sel: new Set(), orden: 'mat', ocultar: false, cats: { c: true, q: true, n: true }, ready: false };
+  const VR_COL = { c: '#2f7f79', q: '#7a1f2c', n: '#b9aea8' };
+  const VR_CAT = { c: 'Clínicas', q: 'Quirúrgicas', n: 'Sin clasificar' };
+  const VR_T0 = new Date(2027, 0, 4), VR_W = 13, VR_SPAN = 91;
+  const VR_MOD = { P: 'Presencial', S: 'Semipresencial', V: 'Virtual' };
+  const vrId = r => r.m + '|' + r.s + '|' + r.a;
+  const vrFmt = s => s.slice(8) + '/' + s.slice(5, 7);
+  function vrChoca(x, y){
+    if(x.a > y.b || y.a > x.b) return false;
+    if(!x.d.some(d => y.d.includes(d))) return false;
+    return x.hs < y.he && y.hs < x.he;
+  }
+  function vrRazon(i){
+    const r = VERANO[i];
+    for(const j of VR.sel){
+      if(j === i) continue;
+      const o = VERANO[j];
+      if(o.m === r.m) return 'Ya elegiste ' + r.m;
+      if(vrChoca(r, o)) return 'Choca con ' + o.m + ' · ' + o.s;
+    }
+    return '';
+  }
+  function vrBarra(r){
+    const l = (new Date(r.a + 'T00:00:00') - VR_T0) / 864e5 / VR_SPAN * 100;
+    const w = ((new Date(r.b + 'T00:00:00') - new Date(r.a + 'T00:00:00')) / 864e5 + 1) / VR_SPAN * 100;
+    return `<div class="vr-b" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%;background:${VR_COL[r.c]}"></div>`;
+  }
+  function vrEje(){
+    let s = '';
+    for(let w = 0; w < VR_W; w += 2){
+      const d = new Date(VR_T0.getTime() + w * 7 * 864e5);
+      s += `<i style="left:${(w / VR_W * 100).toFixed(2)}%">${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}</i>`;
+    }
+    return s;
+  }
+  function vrGuardar(){
+    storageSetWithRetry('faculdade_verano_plan', JSON.stringify({ ids: [...VR.sel].map(i => vrId(VERANO[i])) }));
+  }
+  function vrRender(){
+    // plan fijo arriba
+    const sel = [...VR.sel].sort((a, b) => VERANO[a].a.localeCompare(VERANO[b].a));
+    let libres = 0;
+    VERANO.forEach((r, i) => { if(!VR.sel.has(i) && !vrRazon(i)) libres++; });
+    let p = `<div class="vr-ph"><b>Mi plan</b><span>${sel.length} elegida${sel.length === 1 ? '' : 's'} · ${libres} posibles${sel.length ? ' · <button type="button" id="vrClear">borrar</button>' : ''}</span></div>`;
+    if(sel.length){
+      p += `<div class="vr-ax">${vrEje()}</div>` + sel.map(i => { const r = VERANO[i];
+        return `<div class="vr-prow"><div class="vr-plab" title="${r.m} · ${r.s}">${r.m} <small>${r.s}</small></div><div class="vr-tl">${vrBarra(r)}</div><button type="button" class="vr-x" data-vrdel="${i}" aria-label="Quitar ${r.m}">×</button></div>`; }).join('');
+    } else p += '<div class="vr-empty">Tocá una cursada de abajo para empezar a armar tu plan.</div>';
+    document.getElementById('vrPlan').innerHTML = p;
+    // barra de filtros
+    const b = ['c', 'q', 'n'].map(k => `<button type="button" class="cort-fbtn${VR.cats[k] ? ' active' : ''}" data-vrcat="${k}" style="--cc:${VR_COL[k]}">${VR_CAT[k]}</button>`).join('') +
+      '<span class="vr-sep"></span>' +
+      `<button type="button" class="cort-fbtn${VR.orden === 'mat' ? ' active' : ''}" data-vrord="mat">Por materia</button><button type="button" class="cort-fbtn${VR.orden === 'fecha' ? ' active' : ''}" data-vrord="fecha">Por fecha</button>` +
+      '<span class="vr-sep"></span>' +
+      `<button type="button" class="cort-fbtn${VR.ocultar ? ' active' : ''}" id="vrOcultar">Ocultar bloqueadas</button>`;
+    document.getElementById('vrBar').innerHTML = b;
+    // lista
+    const info = VERANO.map((r, i) => VR.sel.has(i) ? ['sel', ''] : (() => { const w = vrRazon(i); return w ? ['bloq', w] : ['', '']; })());
+    const idx = VERANO.map((_, i) => i).filter(i => VR.cats[VERANO[i].c] && !(VR.ocultar && info[i][0] === 'bloq'));
+    const ord = (a, b) => VERANO[a].a.localeCompare(VERANO[b].a) || VERANO[a].b.localeCompare(VERANO[b].b) || VERANO[a].s.localeCompare(VERANO[b].s);
+    let groups;
+    if(VR.orden === 'mat'){
+      const ms = [...new Set(idx.map(i => VERANO[i].m))].sort((a, b) => a.localeCompare(b, 'es'));
+      groups = ms.map(m => ({ t: m, items: idx.filter(i => VERANO[i].m === m).sort(ord) }));
+    } else {
+      const fs = [...new Set(idx.map(i => VERANO[i].a))].sort();
+      groups = fs.map(f => ({ t: 'Empiezan el ' + vrFmt(f), items: idx.filter(i => VERANO[i].a === f).sort((a, b) => VERANO[a].m.localeCompare(VERANO[b].m, 'es') || ord(a, b)) }));
+    }
+    document.getElementById('vrList').innerHTML = groups.map(g => `<div class="vr-gh">${g.t}<small>${g.items.length}</small></div>` + g.items.map(i => {
+      const r = VERANO[i], [est, why] = info[i];
+      return `<button type="button" class="vr-opt ${est}" data-vri="${i}" style="--cc:${VR_COL[r.c]}"${est === 'bloq' ? ' aria-disabled="true"' : ''}>
+        <div><div class="t1">${r.m} · ${r.s}</div><div class="t2">${vrFmt(r.a)} → ${vrFmt(r.b)} · ${r.dt} ${r.h} · ${VR_MOD[r.o]}</div>${est === 'sel' ? '<div class="t3">✓ En mi plan</div>' : (est === 'bloq' ? `<div class="t3">${why}</div>` : '')}</div>
+        <div class="vr-tl" aria-hidden="true">${vrBarra(r)}</div></button>`; }).join('')).join('') || '<div class="vr-empty">No hay cursadas con estos filtros.</div>';
+  }
+  function vrShow(){
+    if(!VR.ready){
+      VR.ready = true;
+      storageGetWithRetry('faculdade_verano_plan').then(r => {
+        if(r && r.value !== undefined){
+          try { const v = JSON.parse(r.value); (v.ids || []).forEach(id => { const i = VERANO.findIndex(x => vrId(x) === id); if(i >= 0) VR.sel.add(i); }); } catch(e){}
+        }
+        vrRender();
+      });
+    }
+    vrRender();
+  }
+  (function vrBind(){
+    const sec = document.getElementById('facSecVerano');
+    sec.addEventListener('click', e => {
+      const o = e.target.closest('.vr-opt'), d = e.target.closest('[data-vrdel]'), c = e.target.closest('[data-vrcat]'), od = e.target.closest('[data-vrord]');
+      if(o){ const i = +o.dataset.vri; if(VR.sel.has(i)) VR.sel.delete(i); else if(!vrRazon(i)) VR.sel.add(i); else return; vrGuardar(); vrRender(); }
+      else if(d){ VR.sel.delete(+d.dataset.vrdel); vrGuardar(); vrRender(); }
+      else if(c){ VR.cats[c.dataset.vrcat] = !VR.cats[c.dataset.vrcat]; vrRender(); }
+      else if(od){ VR.orden = od.dataset.vrord; vrRender(); }
+      else if(e.target.id === 'vrOcultar'){ VR.ocultar = !VR.ocultar; vrRender(); }
+      else if(e.target.id === 'vrClear'){ VR.sel.clear(); vrGuardar(); vrRender(); }
+    });
+  })();
 
   // ===== Cortitas: rotações/pasantías curtas presenciais (hospital, especialidade, cursada, inscrição, asignação) =====
   const CORTITAS = [

@@ -1726,11 +1726,17 @@
   #view-faculdade .fac-addpend:hover{ background:#efe2de; }
   #view-faculdade .fac-addpend.in{ background:var(--fac-brand); color:#fff; border-color:var(--fac-brand); cursor:default; }
   #view-faculdade .fac-vid > .fac-addpend{ align-self:flex-start; margin-top:1px; }
-  #view-faculdade .fac-apunte{ flex-shrink:0; display:inline-block; border:1px solid var(--fac-brand); border-radius:8px; font-size:11px; font-weight:800; color:var(--fac-brand); text-decoration:none; padding:2px 8px; line-height:1.5; white-space:nowrap; }
-  #view-faculdade .fac-apunte:hover{ background:var(--fac-brand); color:#fff; }
-  #view-faculdade .fac-vid a.fac-apunte:hover{ text-decoration:none; }
-  #view-faculdade .fac-apbar{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
-  @media (max-width:640px){ #view-faculdade #facMedintList .fac-vid{ flex-wrap:wrap; } #view-faculdade #facMedintList .fac-vid > span{ flex-basis:calc(100% - 24px); } #view-faculdade #facMedintList .fac-clase-head{ flex-wrap:wrap; } }
+  #view-faculdade .fac-comp > span{ display:flex; flex-wrap:wrap; align-items:baseline; }
+  #view-faculdade .fac-comp .name{ width:170px; flex-shrink:0; }
+  #view-faculdade .fac-comp .fac-fontes{ margin:0; }
+  #view-faculdade .fac-fontes{ display:flex; flex-wrap:wrap; row-gap:2px; margin-top:2px; font-size:11px; line-height:1.6; }
+  #view-faculdade .fac-fontes > span{ padding-right:10px; }
+  #view-faculdade .fac-fontes > span + span{ border-left:1px solid var(--fac-line); padding-left:10px; }
+  #view-faculdade .fac-vid .fac-fontes a, #view-faculdade .fac-fontes a{ color:var(--fac-brand); font-weight:700; text-decoration:none; }
+  #view-faculdade .fac-fontes a:hover{ text-decoration:underline; }
+  #view-faculdade .fac-fontes small, #view-faculdade .fac-fontes .nada{ color:var(--fac-muted); font-weight:600; font-size:10.5px; }
+  #view-faculdade .fac-fontes .nada{ opacity:.7; }
+  @media (max-width:640px){ #view-faculdade #facMedintList .fac-vid{ flex-wrap:wrap; } #view-faculdade #facMedintList .fac-vid > span{ flex-basis:calc(100% - 24px); } }
   #view-faculdade .fac-guias{ padding:9px 14px; border-top:1px solid var(--fac-line); background:#faf6f4; font-size:12px; line-height:1.7; }
   #view-faculdade .fac-guias a{ color:var(--fac-brand); font-weight:700; text-decoration:none; }
   #view-faculdade .fac-guias a:hover{ text-decoration:underline; }
@@ -1741,21 +1747,6 @@
   #view-faculdade .fac-col-h{ font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:10px; display:inline-block; }
   #view-faculdade .fac-col.moodle .fac-col-h{ background:#e5e0f2; color:#453b6b; }
   #view-faculdade .fac-col.yt .fac-col-h{ background:#f6e6c8; color:#7a5a12; }
-  #view-faculdade .fac-col.carlos .fac-col-h{ background:#dff0e3; color:#23603a; }
-  #view-faculdade .fac-cols.fac-apcols{ grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); }
-  #view-faculdade .fac-apcols .fac-col.oculta{ display:none; }
-  #view-faculdade .fac-apcols .fac-col{ padding:8px 12px 9px; }
-  #view-faculdade .fac-apit{ font-size:12px; line-height:1.45; margin-top:5px; overflow-wrap:anywhere; }
-  #view-faculdade .fac-apit a{ color:var(--fac-brand); font-weight:700; text-decoration:none; }
-  #view-faculdade .fac-apit a:hover{ text-decoration:underline; }
-  #view-faculdade .fac-apit .dur, #view-faculdade .fac-apit.nada{ color:var(--fac-muted); font-weight:600; }
-  #view-faculdade .fac-clase-head > .fac-vid{ flex:1; min-width:0; padding:0; font-size:13px; align-items:center; }
-  #view-faculdade .fac-clase-head > .fac-vid > span{ display:block; flex:1 1 auto; }
-  #view-faculdade .fac-clase-head > .fac-vid .fac-star, #view-faculdade .fac-clase-head > .fac-vid .fac-planbtn{ align-self:center; }
-  #view-faculdade .fac-clase-head > .fac-vid > .fac-addpend{ align-self:center; margin:0; }
-  #view-faculdade .fac-parcial .fac-addpend{ margin-left:auto; color:#fff; border-color:rgba(255,255,255,.55); }
-  #view-faculdade .fac-parcial .fac-addpend:hover{ background:rgba(255,255,255,.18); }
-  #view-faculdade .fac-parcial .fac-addpend.in{ background:#fff; color:var(--fac-brand); }
   #view-faculdade .fac-col-total{ font-size:10.5px; color:var(--fac-muted); font-weight:600; margin-left:6px; }
   #view-faculdade .fac-vid{ font-size:12px; line-height:1.5; padding:4px 0; display:flex; gap:6px; align-items:flex-start; }
   #view-faculdade .fac-vid > span{ flex:1 1 auto; min-width:0; }
@@ -1771,13 +1762,12 @@
   #view-faculdade .fac-vid .fac-spacer{ flex:0 0 14px; width:14px; }
   /* ★ "vou ver" — marcador de planejamento, independente de visto/pendência */
   #view-faculdade .fac-star{ flex-shrink:0; background:none; border:none; cursor:pointer; font-size:16px; line-height:1.2; color:#c9bcb6; padding:0 3px; align-self:flex-start; }
-  #view-faculdade .fac-star:hover{ color:#e0a100; }
-  #view-faculdade .fac-star.on{ color:#e0a100; }
-  #view-faculdade .fac-vid.star{ background:#fff6d6; box-shadow:inset 3px 0 0 #e0a100; border-radius:4px; padding-left:5px; }
+  #view-faculdade .fac-star:hover{ color:var(--fac-brand); }
+  #view-faculdade .fac-star.on{ color:var(--fac-brand); }
   #view-faculdade .fac-startool{ display:flex; align-items:center; gap:10px; margin:0 0 10px; }
   #view-faculdade .fac-onlystar{ background:none; border:1px solid #d9cfca; color:var(--fac-brand); border-radius:999px; font-size:12px; font-weight:800; cursor:pointer; padding:4px 12px; }
   #view-faculdade .fac-onlystar:hover{ background:#efe2de; }
-  #view-faculdade .fac-onlystar.on{ background:#e0a100; border-color:#e0a100; color:#fff; }
+  #view-faculdade .fac-onlystar.on{ background:var(--fac-brand); border-color:var(--fac-brand); color:#fff; }
   #view-faculdade .fac-starcount{ font-size:12px; color:var(--fac-muted); font-weight:700; }
   #view-faculdade .fac-farmaco-list.only-star .fac-vid:not(.star){ display:none; }
   #view-faculdade .fac-farmaco-list.only-star .nostar{ display:none; }
@@ -1889,8 +1879,6 @@
   @media(max-width:640px){
     #view-faculdade .fac-wrap{ padding:58px 12px 50px; }
     #view-faculdade .fac-cols{ grid-template-columns:1fr; }
-    #view-faculdade .fac-cols.fac-apcols{ grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); }
-    #view-faculdade .fac-apcols .fac-col + .fac-col{ border-top:none; border-left:1px solid var(--fac-line); }
     #view-faculdade .fac-col + .fac-col{ border-left:none; border-top:1px solid var(--fac-line); }
   }
 </style>
@@ -2125,8 +2113,7 @@ async function storageGetWithRetry(key){
     </section>
 
     <section class="fac-sec" id="facSecMedint">
-      <p class="fac-intro">Aulas de <b>Medicina Interna B</b> por módulo. O <b>📄</b> abre o apunte (da pasta do PC, se conectada; senão, do Drive). Em cada aula: <b>Apunte Fiorito</b> e <b>Apunte Carlos</b> (salve na subpasta "Apunte Carlos" começando o nome com o número da clase). Os completos, incluindo o <b>SI</b>, ficam no "Módulo inteiro". O <b>+</b> joga a aula (ou o módulo inteiro) nas pendências; ao agendar no cronograma ela entra com a cor de Medicina Interna.</p>
-      <div class="fac-apbar" style="align-items:center"><button type="button" class="fac-onlystar" id="facApPick">📁 conectar pasta dos apuntes</button><span class="fac-starcount" id="facApStatus"></span></div>
+      <p class="fac-intro">Aulas de <b>Medicina Interna B</b> por módulo, com os apuntes embaixo de cada uma (abrem no Drive). O <b>+</b> joga a aula (ou o módulo inteiro) nas pendências; ao agendar no cronograma ela entra com a cor de Medicina Interna.</p>
       <div class="fac-startool"><button type="button" class="fac-onlystar" data-star-scope="m" title="mostrar só as que marquei com ★">☆ só as que vou ver</button><span class="fac-starcount" data-star-count="m"></span></div>
       <div class="fac-farmaco-list" id="facMedintList"></div>
     </section>
@@ -11171,111 +11158,15 @@ window.init_faculdade = function(){
       { x:'Osteoartritis. Síndrome de Still del adulto', w:'Dr. Gonzalo Rodriguez', g:'Colagenopatías' },
       { x:'Artritis reumatoidea', w:'Dra. Viviana Falasco', g:'Colagenopatías' },
     ]},
-    { mod: 'Neurología (Semiología)', extra: true, clases: [
-      { x:'Neurología — semiología', w:'' },
-    ]},
+    { mod: 'Neurología (Semiología)', extra: true, clases: [] },
   ];
 
   const APUNTE_PAG = {"1idEbLxM82td92qXEY6TdgJhxWuCGtN1W":630,"14dEDWg5EqlsAJbiNGuubXX14Q2ztXJR1":1,"1x8qfzIWW1LPdb9I-QOMWmmjJMap7mRx0":138,"1mrCsbHuulaVLlgEytc1Yx737ynkVzfu4":15,"1RiNbk2JdjssR464k3d3q7c6Jln4QYOTD":3,"1I2MPWwvOy2rS7ao8MZQvi-EiOuI5AL3n":3,"1sSRJCHgZNJc99tqGXeU9yap-5vyMf4h5":2,"11x567hz7dTpaVie_Er91XkbOZlszxtmJ":8,"1TY7Ok8LrehX848s0rIIuNEPf3FeI6osm":17,"15-mdE__p4aczhsa-8ATY3L7ZCDyfEPRC":9,"1ZaPbmWGydP-KrXNqHXkb9V_Dt-rf7DIl":14,"19ikOiEmkZY90NF_NfxZP6OZMEvGqQFJJ":12,"1LN4jUIEFRgea8pPcbJ4oaKAuu37CbQY2":13,"1fjmfTndy0zU4WI2GB7kR2OMcy10xivih":5,"1zQtGPMwDt3Ycw-y7AQ3NtLKEEAci-jEs":6,"1KB1jmyCnSBQajW79nTgyfhqusNsA6FiR":16,"1XG8JI2qPVk1ICu-Ee-T4wizX5LGUn-iC":13,"1c3_F-Ottdhi4TtM7PUCjxMvKj9zHWbJD":111,"10-_dJmq9gEmlcoqBExrINLBywaASYQri":7,"1iY8gqaaN1piIZODugAd58R2O_btP9xVm":9,"1m_gAogykpBvtvKIgwdteVFmiPOZZPvOt":6,"1bziTgUJiAw3P1xzsdoHTbETBjhwqEuA-":5,"1wmZMTTwhu-Z8KpTp7Vte4bCU-6rSLAii":7,"1v-5B0tdTcLlA-N33OE2_JaYHY0FRYHkL":12,"1JRNIyQVOqrKQX_l3Ir3Wz1WCCG12Ko4s":12,"1DGAhIlN5MqSiDqduHKG3T4K44euGt2jK":8,"1Xr3IsquDU159nePea6PgXIqIhKemBPwF":9,"1IrZ-HwL_E3hzHWDkMkOf5sRhn8cg-ys9":6,"1BrNzNi8q7cQCSGKVBCWej_S_i2AdE5Em":2,"1D8bK-CsRH57kuqguy0lsvjO-vT8I8sXF":9,"17U3QkVaWBJ9m-8JfTIDQqAv_rdvu0fbf":5,"12lq8D9f8zsgdR_9DEVpKURADXTkRair4":7,"1Tm_bRp60AbDTRNOA9xKVfds3W2V7GlMN":5,"1crwbXHqsffnLVHoZfNnmenSnNxzMbcJo":162,"19CJvPnOUWsfYO3VSP4-L_nufLDFeo-b6":13,"19clmQCnDNVE5q8lNKzDWpPfhTAMt6s6D":9,"1-swGu4kPIgocNgYUUnaKyVoQffWVpgJv":10,"1d4lUnv-28W2U7za7GI1Ggi9qrOoFRDTd":6,"1dJuoJzxAHRaGt9NDUCQoJAbXAhrIvChm":6,"1Bsh0yut21lZbJ5OpYoSq_r8FGOLhVBx8":5,"1LtNQiHFoErW7ks5w9A2RX6-cDh6azkmt":9,"1sfnYnn7h6eTgsoarjZAV8HEwJO1ABsbx":5,"1TTHAYOVWJFE4Ewlqzp6y90gHm1SFK6pW":8,"1KHZ0NMuV7tdPg0GOwK_siJCTsfDipBCC":7,"178A8_clTFwzKIT1hL44BtwL3EdTWo25V":7,"1aKWZ-mMbyh63VRsKRmK88lij3BrJvtnn":5,"1i0i_hEc0iCp5oAf80E5CZD72lenoGJls":13,"19HC0rpehY7dfaWQ2iaThwR2OZWo41PJL":9,"1PhM2aViktPibV7HX28mYhCZMcdsZ95r5":7,"1YT6fCrUrP_8OQPMXrW-GF4vwfpjbPtLr":4,"1SlYoMFt5Webn0VWOsq0u6_KwBVnJF0BW":9,"1ZqXOa9S2pz8P0U5f6ESYY82V8-smxmhs":4,"1hfaTXKA-UVEWvn3DPRsQAIvksZldvFMo":13,"1FPY9ImVxtKRtuJx4dObAFbJYu3tH9xVA":11,"1_YJEs94CizuOhZp7pjwp1MznxM94H__M":66,"1PXjWUZwL-CCGA2eyOJ3gSX6RPnQ-wEb3":6,"1TVNVAzhdfxRwdV3GSsD3XvEUEBL0gdTv":13,"1ibVHxywJfahl8mZun1J2rh01OduCls6z":6,"14cuaDuyQ5-Yv2WnG518KtLnNnLcW8QAQ":13,"1BfQVGjmnoBbN3aUfMyNP2VUv_vcCAOpk":7,"1ArmjFU1i30S89Eah6DkRoPm-ETUceweK":6,"1TZyVdkbM63i6eJZC1LjGKh1ZsU9eqz2W":11,"1d8Mems0KdiMlTTL0jWPDnMI7d2SiiaPR":3,"1VmyzSZyWL_QklpzEN4YqPjGWK0vUzssR":74,"1n58YHsHUmOdB71h0H6h_n3gESXOjGEP2":6,"1GBwS7sADJS4hjFSt5qsZeTpsyhgdGWJ6":6,"1U7sS3pfMEr3XWLw4cF5VZnmYGBgmRI3y":10,"1NBLs-EJUpt8OpqSlLLE-GRH2r5wS2mgu":5,"1CHd4wKzZhEmSUyxseBfft6vzOwTmF8Pm":8,"1E7arXD45M_MI1-Z0PTr9BQXTpqQpjxJC":12,"1xcO4NWDC3A3eKW1UQNxYs3OCbkI2axdY":9,"1mrLvADMLaH08mLjzTpteQMTnTuEixn5A":10,"1asYUIO543ArNYrOEL9B9GK3YMZ6RL3Ve":6,"1SYvodTZ0XUflpVkP_8C-pAIBKAMPFuyg":81,"1DivhkYo9DoAF4-1twIE166MZoZpA3TF4":7,"1iksxIbf_QKRN6fcsT_gs3iFkCkrNicz1":11,"1ofEeJE7Z6wYOYKmgkVl3Xesga-nh-iTP":16,"1uv_0lLd-hq4VDdCW7DRFR4hki6yUqMWw":2,"1KuyJhv3TWv_OJNsjTdGqoadqBeAZsS4u":7,"1yBu_GNIF-KM3VmVN172p8PIVQRz4KCt_":4,"1885x3bjUe7wsR4yccrignOhDr9x_Lx13":6,"1fDW9a4jrFR6pLoBqc6B0nAyTosg0-GdM":10,"1cLmZTr4GT-yzPLl5Y0AXxm1Gw8JB3dCu":4,"1_toEY7f_5wGYcTEnXKqJETPll7bAhKvi":5,"1YoMW8ozXMd1-wrgAQPrQlv7rCZisgwRe":8,"176NGWJyVph_ph_Hv5ALuFRZThtovhvtX":5,"si-cardio":196,"si-respi":90,"si-gastro":199,"si-nefro":90,"si-endo":114,"si-neuro":113,"semio-fer":697};
-  // Apuntes: abrem da pasta do PC ("Material de estudio/1 - Interna B/Apuntes Medicina Interna"), escolhida uma vez no
-  // navegador; sem a pasta (celular, outro PC) caem no Drive. Chave = 'módulo-aula' (índices do MEDINT); [rótulo, id].
-  // Ids 'si-*' e 'semio-fer' só existem na pasta do PC.
-  const APUNTE_LOCAL = {
-    "1idEbLxM82td92qXEY6TdgJhxWuCGtN1W":"Medicina interna COMPLETO.pdf",
-    "14dEDWg5EqlsAJbiNGuubXX14Q2ztXJR1":"HOLA.docx.pdf",
-    "1x8qfzIWW1LPdb9I-QOMWmmjJMap7mRx0":"Cardiología/1. CARDIOLOGIA COMPLETO.pdf",
-    "1mrCsbHuulaVLlgEytc1Yx737ynkVzfu4":"Cardiología/Insuficiencia cardiaca.pdf",
-    "1RiNbk2JdjssR464k3d3q7c6Jln4QYOTD":"Cardiología/Patologia de la aorta.pdf",
-    "1I2MPWwvOy2rS7ao8MZQvi-EiOuI5AL3n":"Cardiología/Fiebre reumática.pdf",
-    "1sSRJCHgZNJc99tqGXeU9yap-5vyMf4h5":"Cardiología/Sindrome de Marfan.pdf",
-    "11x567hz7dTpaVie_Er91XkbOZlszxtmJ":"Cardiología/Síndrome metabólico.pdf",
-    "1TY7Ok8LrehX848s0rIIuNEPf3FeI6osm":"Cardiología/Arritmias y FA.pdf",
-    "15-mdE__p4aczhsa-8ATY3L7ZCDyfEPRC":"Cardiología/Shock_ Paro Cardiorespi.pdf",
-    "1ZaPbmWGydP-KrXNqHXkb9V_Dt-rf7DIl":"Cardiología/Pericarditis.pdf",
-    "19ikOiEmkZY90NF_NfxZP6OZMEvGqQFJJ":"Cardiología/Miocardiopatias.pdf",
-    "1LN4jUIEFRgea8pPcbJ4oaKAuu37CbQY2":"Cardiología/ECG.pdf",
-    "1fjmfTndy0zU4WI2GB7kR2OMcy10xivih":"Cardiología/Endocarditis infecciosa.pdf",
-    "1zQtGPMwDt3Ycw-y7AQ3NtLKEEAci-jEs":"Cardiología/Síncope.pdf",
-    "1KB1jmyCnSBQajW79nTgyfhqusNsA6FiR":"Cardiología/Síndrome coronario agudo.pdf",
-    "1XG8JI2qPVk1ICu-Ee-T4wizX5LGUn-iC":"Cardiología/Hipertensión arterial.pdf",
-    "1c3_F-Ottdhi4TtM7PUCjxMvKj9zHWbJD":"Respiratorio/1. RESPIRATORIO COMPLETO.pdf",
-    "10-_dJmq9gEmlcoqBExrINLBywaASYQri":"Respiratorio/TVP y TEP.pdf",
-    "1iY8gqaaN1piIZODugAd58R2O_btP9xVm":"Respiratorio/EPOC.pdf",
-    "1m_gAogykpBvtvKIgwdteVFmiPOZZPvOt":"Respiratorio/VASCULITIS PULMONARES.pdf",
-    "1bziTgUJiAw3P1xzsdoHTbETBjhwqEuA-":"Respiratorio/Distress respiratorio.pdf",
-    "1wmZMTTwhu-Z8KpTp7Vte4bCU-6rSLAii":"Respiratorio/ENFERMEDADES DEL INTERSTICIO PULMONAR.pdf",
-    "1v-5B0tdTcLlA-N33OE2_JaYHY0FRYHkL":"Respiratorio/HIPERTENSIÓN PULMONAR.pdf",
-    "1JRNIyQVOqrKQX_l3Ir3Wz1WCCG12Ko4s":"Respiratorio/TBC.docx.pdf",
-    "1DGAhIlN5MqSiDqduHKG3T4K44euGt2jK":"Respiratorio/INSUFICIENCIA RESPIRATORIA.pdf",
-    "1Xr3IsquDU159nePea6PgXIqIhKemBPwF":"Respiratorio/PATOLOGIA PLEURAL.pdf",
-    "1IrZ-HwL_E3hzHWDkMkOf5sRhn8cg-ys9":"Respiratorio/SAOS.pdf",
-    "1BrNzNi8q7cQCSGKVBCWej_S_i2AdE5Em":"Respiratorio/Tabaquismo.pdf",
-    "1D8bK-CsRH57kuqguy0lsvjO-vT8I8sXF":"Respiratorio/ABSCESOS Y MICOSIS PULMONARES.pdf",
-    "17U3QkVaWBJ9m-8JfTIDQqAv_rdvu0fbf":"Respiratorio/SARCOIDOSIS PULMONAR.pdf",
-    "12lq8D9f8zsgdR_9DEVpKURADXTkRair4":"Respiratorio/ASMA.pdf",
-    "1Tm_bRp60AbDTRNOA9xKVfds3W2V7GlMN":"Respiratorio/NEUMONIAS.pdf",
-    "1crwbXHqsffnLVHoZfNnmenSnNxzMbcJo":"Digestivo/1. DIGESTIVO COMPLETO.pdf",
-    "19CJvPnOUWsfYO3VSP4-L_nufLDFeo-b6":"Digestivo/Cáncer de páncreas.pdf",
-    "19clmQCnDNVE5q8lNKzDWpPfhTAMt6s6D":"Digestivo/Esofago.pdf",
-    "1-swGu4kPIgocNgYUUnaKyVoQffWVpgJv":"Digestivo/Cáncer Rectocolonico.pdf",
-    "1d4lUnv-28W2U7za7GI1Ggi9qrOoFRDTd":"Digestivo/Ulcera GD_ H. Pylori.pdf",
-    "1dJuoJzxAHRaGt9NDUCQoJAbXAhrIvChm":"Digestivo/Diarreas.pdf",
-    "1Bsh0yut21lZbJ5OpYoSq_r8FGOLhVBx8":"Digestivo/Sindrome del intestino irritable.pdf",
-    "1LtNQiHFoErW7ks5w9A2RX6-cDh6azkmt":"Digestivo/Gastritis y dispepsia.pdf",
-    "1sfnYnn7h6eTgsoarjZAV8HEwJO1ABsbx":"Digestivo/Cáncer gástrico.pdf",
-    "1TTHAYOVWJFE4Ewlqzp6y90gHm1SFK6pW":"Digestivo/Hepatopatias autoinmunes.pdf",
-    "1KHZ0NMuV7tdPg0GOwK_siJCTsfDipBCC":"Digestivo/Enfermedad inflamatoria intestinal.pdf",
-    "178A8_clTFwzKIT1hL44BtwL3EdTWo25V":"Digestivo/Enfermedad celiaca.pdf",
-    "1aKWZ-mMbyh63VRsKRmK88lij3BrJvtnn":"Digestivo/Cirrosis e insuficiencia hepatica.pdf",
-    "1i0i_hEc0iCp5oAf80E5CZD72lenoGJls":"Digestivo/Complicaciones_ HTP, Ascitis, etc.pdf",
-    "19HC0rpehY7dfaWQ2iaThwR2OZWo41PJL":"Digestivo/Síndrome de mal absorción.pdf",
-    "1PhM2aViktPibV7HX28mYhCZMcdsZ95r5":"Digestivo/Hepatitis.pdf",
-    "1YT6fCrUrP_8OQPMXrW-GF4vwfpjbPtLr":"Digestivo/Super resumen Hemorragias digestivas.pdf",
-    "1SlYoMFt5Webn0VWOsq0u6_KwBVnJF0BW":"Digestivo/Hepatograma COMPLETO.pdf",
-    "1ZqXOa9S2pz8P0U5f6ESYY82V8-smxmhs":"Digestivo/Íleo M_P.pdf",
-    "1hfaTXKA-UVEWvn3DPRsQAIvksZldvFMo":"Digestivo/Hemorragias Digestivas.pdf",
-    "1FPY9ImVxtKRtuJx4dObAFbJYu3tH9xVA":"Digestivo/PANCREATITIS AGUDA_CRONICA.pdf",
-    "1_YJEs94CizuOhZp7pjwp1MznxM94H__M":"Renal/1. RENAL COMPLETO.pdf",
-    "1PXjWUZwL-CCGA2eyOJ3gSX6RPnQ-wEb3":"Renal/DIAGNOSTICOS (por orden).docx.pdf",
-    "1TVNVAzhdfxRwdV3GSsD3XvEUEBL0gdTv":"Renal/Glomerulonefritis.pdf",
-    "1ibVHxywJfahl8mZun1J2rh01OduCls6z":"Renal/Infección urinaria.pdf",
-    "14cuaDuyQ5-Yv2WnG518KtLnNnLcW8QAQ":"Renal/ERC.pdf",
-    "1BfQVGjmnoBbN3aUfMyNP2VUv_vcCAOpk":"Renal/Trastornos del sodio.pdf",
-    "1ArmjFU1i30S89Eah6DkRoPm-ETUceweK":"Renal/Cetoacidosis.pdf",
-    "1TZyVdkbM63i6eJZC1LjGKh1ZsU9eqz2W":"Renal/Insuficiencia renal aguda.pdf",
-    "1d8Mems0KdiMlTTL0jWPDnMI7d2SiiaPR":"Renal/Hipertensión.pdf",
-    "1VmyzSZyWL_QklpzEN4YqPjGWK0vUzssR":"Endocrinología/1. ENDOCRINOLOGIA COMPLETO.pdf",
-    "1n58YHsHUmOdB71h0H6h_n3gESXOjGEP2":"Endocrinología/Dislipemias.pdf",
-    "1GBwS7sADJS4hjFSt5qsZeTpsyhgdGWJ6":"Endocrinología/Insuficiencia suprarrenal.pdf",
-    "1U7sS3pfMEr3XWLw4cF5VZnmYGBgmRI3y":"Endocrinología/DBT.pdf",
-    "1NBLs-EJUpt8OpqSlLLE-GRH2r5wS2mgu":"Endocrinología/Nódulo y cáncer de tiroides.pdf",
-    "1CHd4wKzZhEmSUyxseBfft6vzOwTmF8Pm":"Endocrinología/Cushing.pdf",
-    "1E7arXD45M_MI1-Z0PTr9BQXTpqQpjxJC":"Endocrinología/Tiroides.pdf",
-    "1xcO4NWDC3A3eKW1UQNxYs3OCbkI2axdY":"Endocrinología/Exploración del eje hipotálamo-hipofisario.pdf",
-    "1mrLvADMLaH08mLjzTpteQMTnTuEixn5A":"Endocrinología/Paratiroides.pdf",
-    "1asYUIO543ArNYrOEL9B9GK3YMZ6RL3Ve":"Endocrinología/Hiperaldosteronismo y Feocromocitoma.pdf",
-    "1SYvodTZ0XUflpVkP_8C-pAIBKAMPFuyg":"Reumatología/1. REUMATOLOGIA COMPLETO.pdf",
-    "1DivhkYo9DoAF4-1twIE166MZoZpA3TF4":"Reumatología/Osteoartritis y Still.pdf",
-    "1iksxIbf_QKRN6fcsT_gs3iFkCkrNicz1":"Reumatología/Artritis reumatoidea.pdf",
-    "1ofEeJE7Z6wYOYKmgkVl3Xesga-nh-iTP":"Reumatología/Vasculitis.pdf",
-    "1uv_0lLd-hq4VDdCW7DRFR4hki6yUqMWw":"Reumatología/VASCULITIS (2).pdf",
-    "1KuyJhv3TWv_OJNsjTdGqoadqBeAZsS4u":"Reumatología/Esclerosis sistémica.pdf",
-    "1yBu_GNIF-KM3VmVN172p8PIVQRz4KCt_":"Reumatología/Osteoporosis.pdf",
-    "1885x3bjUe7wsR4yccrignOhDr9x_Lx13":"Reumatología/Síndrome de Sjogren.pdf",
-    "1fDW9a4jrFR6pLoBqc6B0nAyTosg0-GdM":"Reumatología/SAF.pdf",
-    "1cLmZTr4GT-yzPLl5Y0AXxm1Gw8JB3dCu":"Reumatología/Miopatías.pdf",
-    "1_toEY7f_5wGYcTEnXKqJETPll7bAhKvi":"Reumatología/Espondiloartritis.pdf",
-    "1YoMW8ozXMd1-wrgAQPrQlv7rCZisgwRe":"Reumatología/Lupus Eritematoso Sistemico.pdf",
-    "176NGWJyVph_ph_Hv5ALuFRZThtovhvtX":"Hematología/PTT y PTI.pdf",
-    "si-cardio":"Cardiología/SI - Cardiología.pdf",
-    "si-respi":"Respiratorio/SI - Respiratorio.pdf",
-    "si-gastro":"Digestivo/SI - Gastro.pdf",
-    "si-nefro":"Renal/SI - Nefrología.pdf",
-    "si-endo":"Endocrinología/SI - Endocrinología.pdf",
-    "si-neuro":"Módulo extra - Neurología (Semiología)/SI - Neurología.pdf",
-    "semio-fer":"Módulo extra - Neurología (Semiología)/Semiología Fernandez.pdf",
-  };
-  const APUNTE_URL = id => 'https://drive.google.com/file/d/' + id + '/view';
+  // Apuntes: arquivos no Drive. MEU_DRIVE troca o id da pasta antiga (e dá id aos 'si-*' / 'semio-fer')
+  // pela cópia no Drive dele, conforme a pasta for subida. Chave das aulas = 'módulo-aula'; [rótulo, id].
+  const MEU_DRIVE = {};
+  const apId = id => MEU_DRIVE[id] || (/^(si-|semio-)/.test(id) ? '' : id);
+  const APUNTE_URL = id => 'https://drive.google.com/file/d/' + apId(id) + '/view';
   const APUNTE_TODO = '1idEbLxM82td92qXEY6TdgJhxWuCGtN1W';
   const APUNTE_MOD = [
     [['Completo','1c3_F-Ottdhi4TtM7PUCjxMvKj9zHWbJD']],
@@ -11285,7 +11176,7 @@ window.init_faculdade = function(){
      ['Diagnósticos (renal)','1PXjWUZwL-CCGA2eyOJ3gSX6RPnQ-wEb3'], ['Hipertensión (pasta renal)','1d8Mems0KdiMlTTL0jWPDnMI7d2SiiaPR'],
      ['SI Nefrología','si-nefro'], ['SI Endocrinología','si-endo']],
     [['Reumatología completo','1SYvodTZ0XUflpVkP_8C-pAIBKAMPFuyg']],
-    [['SI Neurología','si-neuro'], ['Semiología Fernandez','semio-fer']],
+    [['SI Neurología','si-neuro']],
   ];
   APUNTE_MOD[0].push(['SI Respiratorio','si-respi']);
   APUNTE_MOD[1].push(['SI Cardiología','si-cardio']);
@@ -11328,234 +11219,96 @@ window.init_faculdade = function(){
     '4-20':'1KuyJhv3TWv_OJNsjTdGqoadqBeAZsS4u', '4-21':'1_toEY7f_5wGYcTEnXKqJETPll7bAhKvi', '4-22':[['Miopatías','1cLmZTr4GT-yzPLl5Y0AXxm1Gw8JB3dCu']],
     '4-23':'1DivhkYo9DoAF4-1twIE166MZoZpA3TF4', '4-24':'1iksxIbf_QKRN6fcsT_gs3iFkCkrNicz1',
   };
-  function apunteLinks(v, def){
-    if(!v) return '';
-    const list = typeof v === 'string' ? [[def || 'Apunte', v]] : v;
-    return list.map(a => `<a class="fac-apunte" data-ap="${a[1]}" href="${/^(si-|semio-)/.test(a[1]) ? '#' : APUNTE_URL(a[1])}" target="_blank" rel="noopener">📄 ${a[0]}</a>`).join('');
-  }
+  // "Apunte Carlos": preencher aqui conforme chegarem. Chave = 'módulo-aula'; [rótulo, id do Drive].
+  const APUNTE_CARLOS = {};
 
-  // Pasta local: o navegador não deixa um site abrir um caminho C:\ direto, então o usuário escolhe a pasta uma vez
-  // e o "handle" fica guardado neste navegador (IndexedDB; é por aparelho, não vai pro Supabase).
-  let apDir = null, apPerm = '';
-  // "Apunte Carlos": o que for salvo nessas subpastas aparece sozinho na coluna do módulo
-  const CARLOS_DIR = ["1 Respiratorio", "2 Cardiovascular", "3 Digestivo", "4 Renal y Endocrino", "5 Sangre y Colagenopatías", "6 Neurología"];
-  let carlos = {};
-  // arquivo do Carlos vai pra aula se começa com o número dela ("7 - ...") ou tem o nome do tema; senão fica no módulo
-  const apNorm = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\.[a-z0-9]{2,4}$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  function apTitulo(id){ const r = APUNTE_LOCAL[id]; const t = r ? r.split('/').pop().replace(/\.pdf$/i, '').replace(/\.docx$/i, '') : ''; return t.length > 6 && t === t.toUpperCase() ? t[0] + t.slice(1).toLowerCase() : t; }
-  function carlosAula(mi, name){
-    const n = apNorm(name), num = /^(\d{1,2})(?!\d)/.exec(n), cls = MEDINT[mi].clases;
-    if(num && cls[Number(num[1]) - 1]) return Number(num[1]) - 1;
-    const i = cls.findIndex((c, ci) => {
-      const v = APUNTES[mi + '-' + ci];
-      return [c.x.split(/[.—(]/)[0], typeof v === 'string' ? apTitulo(v) : ''].some(t => { t = apNorm(t); return t.length > 3 && (' ' + n + ' ').includes(' ' + t + ' '); });
-    });
-    return i;
+  // uma entrada na linha discreta: link (se já tem arquivo no Drive) + nº de páginas
+  function fonte(rotulo, id){
+    const pag = APUNTE_PAG[id] ? ` <small>${APUNTE_PAG[id]} pág</small>` : '';
+    return apId(id)
+      ? `<span><a href="${APUNTE_URL(id)}" target="_blank" rel="noopener">${rotulo}</a>${pag}</span>`
+      : `<span class="nada">${rotulo} <small>falta subir</small></span>`;
   }
-  function carlosPaint(){
-    document.querySelectorAll('#facMedintList [data-carlos-dir]').forEach(box => {
-      const k = box.dataset.carlosDir, mi = CARLOS_DIR.indexOf(k), aula = Number(box.dataset.carlosAula);
-      const files = (carlos[k] || []).map((h, i) => ({ h, i })).filter(x => carlosAula(mi, x.h.name) === aula);
-      box.textContent = '';
-      box.parentElement.classList.toggle('oculta', !files.length && aula < 0);
-      const row = cls => { const d = document.createElement('div'); d.className = cls; box.appendChild(d); return d; };
-      if(!files.length){
-        row('fac-apit nada').textContent = '—';
-        return;
-      }
-      files.forEach(({ h, i }) => {
-        const a = document.createElement('a');
-        a.href = '#'; a.dataset.cdir = k; a.dataset.ci = i; a.textContent = h.name.replace(/\.pdf$/i, '');
-        row('fac-apit').appendChild(a);
-      });
-    });
+  const semFonte = rotulo => `<span class="nada">${rotulo} —</span>`;
+  // uma coluna por fonte que separa por tema (fonte nova = mais uma linha aqui)
+  function fontesAula(mk){
+    const um = (rotulo, v) => !v ? semFonte(rotulo)
+      : typeof v === 'string' ? fonte(rotulo, v)
+      : v.map(a => fonte(a[0] === 'Apunte' ? rotulo : rotulo + ' (' + a[0] + ')', a[1])).join('');
+    return `<div class="fac-fontes">${um('Apunte Fiorito', APUNTES[mk])}${um('Apunte Carlos', APUNTE_CARLOS[mk])}</div>`;
   }
-  async function apCarlos(){
-    if(apDir && apPerm === 'granted'){
-      const next = {};
-      try{
-        const base = await apDir.getDirectoryHandle('Apunte Carlos');
-        for(const k of CARLOS_DIR){
-          next[k] = [];
-          try{
-            for await (const h of (await base.getDirectoryHandle(k)).values())
-              if(h.kind === 'file' && h.name !== 'desktop.ini' && !/^[.~]/.test(h.name)) next[k].push(h);
-          }catch(e){}
-          next[k].sort((a, b) => a.name.localeCompare(b.name, 'pt', { numeric:true }));
-        }
-      }catch(e){}
-      carlos = next;
-    }
-    carlosPaint();
-  }
-  window.addEventListener('focus', () => apCarlos());
-  const apSupported = typeof window.showDirectoryPicker === 'function';
-  function apDb(mode, fn){
-    return new Promise((ok, no) => {
-      const o = indexedDB.open('upmv_apuntes', 1);
-      o.onupgradeneeded = () => o.result.createObjectStore('h');
-      o.onerror = () => no(o.error);
-      o.onsuccess = () => {
-        const tx = o.result.transaction('h', mode), r = fn(tx.objectStore('h'));
-        tx.oncomplete = () => { o.result.close(); ok(r.result); };
-        tx.onerror = () => no(tx.error);
-      };
-    });
-  }
-  function apStatus(msg){
-    const el = document.getElementById('facApStatus'); if(!el) return;
-    el.textContent = msg || (!apSupported ? 'neste aparelho abre pelo Drive'
-      : !apDir ? 'pasta do PC ainda não conectada (abrindo pelo Drive)'
-      : apPerm === 'granted' ? '✓ pasta conectada: abre do PC' : 'pasta salva: o primeiro clique pede permissão');
-  }
-  async function apPick(){
-    try{
-      let h = await window.showDirectoryPicker({ id:'apuntes', mode:'read' });
-      try{ h = await h.getDirectoryHandle('Apuntes Medicina Interna'); }catch(e){} // escolheu a pasta de cima
-      try{ await h.getFileHandle('HOLA.docx.pdf'); }
-      catch(e){ apStatus('essa não é a pasta: escolha "Apuntes Medicina Interna"'); return; }
-      apDir = h;
-      apPerm = 'granted';
-      await apDb('readwrite', st => st.put(apDir, 'dir'));
-      apStatus(); apCarlos();
-    }catch(e){ if(e && e.name !== 'AbortError') apStatus('não consegui conectar a pasta'); }
-  }
-  async function apFile(rel){
-    const parts = rel.split('/'); let d = apDir;
-    for(let i = 0; i < parts.length - 1; i++) d = await d.getDirectoryHandle(parts[i]);
-    return (await d.getFileHandle(parts[parts.length - 1])).getFile();
-  }
-  async function apAsk(){
-    apPerm = await apDir.requestPermission({ mode:'read' }); apStatus(); apCarlos();
-  }
-  async function apOpen(ev){
-    const c = ev.target.closest && ev.target.closest('a[data-cdir]');
-    if(c){
-      ev.preventDefault();
-      const h = (carlos[c.dataset.cdir] || [])[Number(c.dataset.ci)]; if(!h) return;
-      const win = window.open('about:blank', '_blank'); if(!win) return;
-      win.opener = null;
-      h.getFile().then(f => { win.location = URL.createObjectURL(f); }).catch(() => { win.close(); apStatus('não achei o arquivo'); });
-      return;
-    }
-    const a = ev.target.closest && ev.target.closest('a[data-ap]'); if(!a) return;
-    const id = a.dataset.ap, rel = APUNTE_LOCAL[id], soLocal = a.getAttribute('href') === '#';
-    if(!apDir || !rel || !apSupported){
-      if(soLocal){ ev.preventDefault(); apStatus(apSupported ? 'esse só existe no PC: toque em "conectar pasta"' : 'esse apunte só abre no PC'); }
-      return; // segue o link do Drive
-    }
-    ev.preventDefault();
-    if(apPerm !== 'granted'){
-      await apAsk();
-      if(apPerm !== 'granted'){ if(!soLocal) window.open(a.href, '_blank'); return; }
-    }
-    const w = window.open('about:blank', '_blank');
-    if(!w){ apStatus('permissão ok: clique de novo'); return; }
-    w.opener = null;
-    try{ w.location = URL.createObjectURL(await apFile(rel)); }
-    catch(e){
-      if(soLocal){ w.close(); apStatus('não achei o arquivo na pasta: ' + rel); }
-      else w.location = a.href;
-    }
-  }
-  document.getElementById('facSecMedint').addEventListener('click', ev => {
-    if(ev.target.closest('#facApPick')){ if(apDir && apPerm !== 'granted') apAsk(); else apPick(); } else apOpen(ev);
-  });
-  if(apSupported){
-    apDb('readonly', st => st.get('dir')).then(async h => {
-      if(h){ apDir = h; apPerm = await h.queryPermission({ mode:'read' }); }
-      apStatus(); apCarlos();
-    }).catch(() => apStatus());
-  } else apStatus();
 
   const medintListEl = document.getElementById('facMedintList');
   let medintSeen = {};
   let _medintSyncing = false;
 
-  const apLink = (id, txt) => `<a data-ap="${id}" href="${/^(si-|semio-)/.test(id) ? '#' : APUNTE_URL(id)}" target="_blank" rel="noopener">${txt}</a>`;
-  const apItem = (id, txt) => `<div class="fac-apit">${apLink(id, txt)}${APUNTE_PAG[id] ? ` <span class="dur">· ${APUNTE_PAG[id]} pág</span>` : ''}</div>`;
-  const apNada = txt => `<div class="fac-apit nada">${txt}</div>`;
-  const apCol = (cls, label, corpo) => `<div class="fac-col ${cls}"><div><span class="fac-col-h">${label}</span></div>${corpo}</div>`;
-  const apCarlosCol = (mi, aula) => apCol('carlos', 'Apunte Carlos', `<div data-carlos-dir="${CARLOS_DIR[mi]}" data-carlos-aula="${aula}"></div>`);
-  // aula = -1: apuntes do módulo inteiro (Fiorito + SI; o SI não é separado por tema, então só aparece aqui).
-  // Em cada aula: uma coluna por fonte que separa por tema. Fonte nova = mais uma coluna.
-  function apCols(mi, aula){
-    const extra = MEDINT[mi].extra;
-    const mats = APUNTE_MOD[mi] || [];
-    const si = mats.filter(a => a[1].startsWith('si-')), res = mats.filter(a => !a[1].startsWith('si-'));
-    let cols;
-    if(aula < 0){
-      cols = apCol('moodle', extra ? 'Semiología' : 'Apunte Fiorito', res.map(a => apItem(a[1], a[0])).join('') || apNada('—'))
-        + apCol('yt', 'SI', si.map(a => apItem(a[1], a[0])).join('') || apNada('— (não tem SI)'))
-        + apCarlosCol(mi, -1); // só aparece se houver arquivo do Carlos que não casou com nenhuma aula
-    } else {
-      const v = APUNTES[mi + '-' + aula];
-      const list = !v ? [] : typeof v === 'string' ? [['', v]] : v;
-      cols = (extra ? '' : apCol('moodle', 'Apunte Fiorito', list.map(a => apItem(a[1], apTitulo(a[1]) || a[0])).join('') || apNada('—')))
-        + apCarlosCol(mi, aula);
-    }
-    return `<div class="fac-cols fac-apcols">${cols}</div>`;
-  }
-
   function renderMedint(){
     if(!medintListEl) return;
-    facCollapsed.a = facCollapsed.a || {};
-    medintListEl.innerHTML = `<div class="fac-apbar">${apunteLinks(APUNTE_TODO, 'Medicina Interna completo')}</div>` + MEDINT.map((m, mi) => {
+    const card = (key, titulo, corpo, btn, fixo) => `<div class="fac-clase${fixo ? ' fac-inteiro' : ''}${facCollapsed.m[key] ? '' : ' open'}">
+        <div class="fac-clase-head"><span class="fac-clase-title" data-medint-togglemod="${key}"><span class="fac-clase-chevron">⌄</span>${titulo}</span>${btn || ''}</div>
+        <div class="fac-clase-body" style="padding:10px 14px">${corpo}</div>
+      </div>`;
+    const linha = (nome, itens) => `<div class="fac-vid fac-comp"><span><span class="name">${nome}</span><div class="fac-fontes">${itens}</div></span></div>`;
+
+    // todos os apuntes completos num lugar só
+    const f = 'Apunte Fiorito', m4 = APUNTE_MOD[3];
+    const si = (mi, id) => fonte('SI', id || APUNTE_MOD[mi].find(a => a[1].startsWith('si-'))[1]);
+    const completos = card('top', 'Apuntes completos', [
+      linha('Medicina interna (tudo)', fonte(f, APUNTE_TODO)),
+      linha('Respiratorio', fonte(f, APUNTE_MOD[0][0][1]) + si(0)),
+      linha('Cardiovascular', fonte(f, APUNTE_MOD[1][0][1]) + si(1)),
+      linha('Digestivo', fonte(f, APUNTE_MOD[2][0][1]) + si(2)),
+      linha('Renal', fonte(f, m4[0][1]) + si(3, 'si-nefro')),
+      linha('Endocrinología', fonte(f, m4[1][1]) + si(3, 'si-endo')),
+      linha('Reumatología', fonte(f, APUNTE_MOD[4][0][1])),
+      linha('Neurología', si(5)),
+      linha('Semiología', fonte('Fernandez', 'semio-fer')),
+    ].join(''), '', true);
+
+    medintListEl.innerHTML = completos + MEDINT.map((m, mi) => {
       const modKey = 'medint-mod-' + mi;
       const modHas = inPend(() => PEND.byClase(modKey));
-      const modBtn = `<button class="fac-addpend${modHas ? ' in' : ''}" data-medint-addmod="${mi}"`
+      const modBtn = `<button class="fac-addpend fac-addpend-clase${modHas ? ' in' : ''}" data-medint-addmod="${mi}"`
         + ` title="${modHas ? 'módulo já está nas pendências' : 'adicionar módulo inteiro às pendências'}">${modHas ? '✓ pendência' : '+ pendência'}</button>`;
-      let prevG = null;
-      const inteiro = `<div class="fac-clase fac-inteiro open"><div class="fac-clase-head"><span class="fac-clase-title" data-medint-togglecard="m${mi}"><span class="fac-clase-chevron">⌄</span>Módulo inteiro</span></div>`
-        + `<div class="fac-clase-body">${apCols(mi, -1)}</div></div>`;
-      const aulas = m.clases.map((c, ci) => {
-        let head = '';
-        if(c.g && c.g !== prevG){
-          head = `<div class="fac-subgrp">${c.g} <small>${m.clases.filter(x => x.g === c.g).length} clases</small></div>`;
-        }
-        prevG = c.g || null;
-        const mk = mi + '-' + ci, key = 'medint-' + mk;
-        const has = inPend(() => PEND.byClase(key));
-        const done = !!medintSeen[mk];
-        return head + `<div class="fac-clase${facCollapsed.a[mk] ? '' : ' open'}">
-          <div class="fac-clase-head"><div class="fac-vid${done ? ' done' : ''}${STAR['m:' + mk] ? ' star' : ''}">`
-          + `<input type="checkbox" data-mk="${mk}"${done ? ' checked' : ''} title="marcar como estudada">`
-          + `<span><span class="fac-clase-title" data-medint-togglecard="${mk}"><span class="fac-clase-chevron">⌄</span><span class="name">${m.extra ? '' : 'Clase ' + (ci + 1) + ' '}<span class="fac-clase-sub">— ${c.x}${c.w ? ' · ' + c.w : ''}</span></span></span>${planBadge('m:' + mk)}</span>`
-          + starBtn('m:' + mk)
-          + planBtn('m:' + mk, c.x)
-          + `<button class="fac-addpend${has ? ' in' : ''}" data-medint-addclase="${mk}"`
-          + ` title="${has ? 'já está nas pendências' : 'adicionar às pendências'}">${has ? '✓ pendência' : '+ pendência'}</button>`
-          + `</div></div>
-          <div class="fac-clase-body">${apCols(mi, ci)}</div>
-        </div>`;
-      }).join('');
-      return `<div class="fac-parcial-group${facCollapsed.m[mi] ? '' : ' open'}">
-        <div class="fac-parcial" data-medint-togglemod="${mi}"><span class="fac-parcial-chevron">⌄</span><div><div class="fac-parcial-t">${m.extra ? 'Módulo extra' : 'Módulo ' + (mi + 1)} · ${m.mod}</div><div class="fac-parcial-s">${m.clases.length} ${m.clases.length === 1 ? 'clase' : 'clases'}</div></div>${modBtn}</div>
-        <div class="fac-parcial-body">${inteiro}${aulas}</div>
-      </div>`;
+      let rows;
+      if(m.extra){
+        rows = `<div class="fac-fontes">${fonte('SI Neurología', 'si-neuro')}</div>`;
+      } else {
+        const cntLine = `<div class="fac-count">${m.clases.length} clases</div>`;
+        let prevG = null;
+        rows = cntLine + m.clases.map((c, ci) => {
+          let head = '';
+          if(c.g && c.g !== prevG){
+            head = `<div class="fac-subgrp">${c.g} <small>${m.clases.filter(x => x.g === c.g).length} clases</small></div>`;
+          }
+          prevG = c.g || null;
+          const mk = mi + '-' + ci, key = 'medint-' + mk;
+          const has = inPend(() => PEND.byClase(key));
+          const done = !!medintSeen[mk];
+          return head + `<div class="fac-vid${done ? ' done' : ''}${STAR['m:' + mk] ? ' star' : ''}">`
+            + `<input type="checkbox" data-mk="${mk}"${done ? ' checked' : ''} title="marcar como estudada">`
+            + `<span><span class="name">${c.x}</span>${c.w ? ` <span class="dur">· ${c.w}</span>` : ''}${planBadge('m:' + mk)}${fontesAula(mk)}</span>`
+            + starBtn('m:' + mk)
+            + planBtn('m:' + mk, c.x)
+            + `<button class="fac-addpend${has ? ' in' : ''}" data-medint-addclase="${mk}"`
+            + ` title="${has ? 'já está nas pendências' : 'adicionar às pendências'}">${has ? '✓' : '+'}</button>`
+            + `</div>`;
+        }).join('');
+      }
+      return card(mi, `${m.extra ? 'Módulo extra' : 'Módulo ' + (mi + 1)} <span class="fac-clase-sub">— ${m.mod}</span>`, rows, modBtn, m.extra);
     }).join('');
 
     medintListEl.querySelectorAll('[data-medint-togglemod]').forEach(el => {
-      el.addEventListener('click', ev => {
-        if(ev.target.closest('button')) return;
-        const g = el.closest('.fac-parcial-group');
-        g.classList.toggle('open');
-        const k = el.dataset.medintTogglemod;
-        if(g.classList.contains('open')) delete facCollapsed.m[k]; else facCollapsed.m[k] = true;
-        saveCollapsed();
-      });
-    });
-    medintListEl.querySelectorAll('[data-medint-togglecard]').forEach(el => {
       el.addEventListener('click', () => {
         const c = el.closest('.fac-clase');
         c.classList.toggle('open');
-        const k = el.dataset.medintTogglecard;
-        if(c.classList.contains('open')) delete facCollapsed.a[k]; else facCollapsed.a[k] = true;
+        const k = el.dataset.medintTogglemod;
+        if(c.classList.contains('open')) delete facCollapsed.m[k]; else facCollapsed.m[k] = true;
         saveCollapsed();
       });
     });
 
-    bindStars(medintListEl); bindPlanBtns(medintListEl); applyStarFilter(); refreshPlanBadges(); carlosPaint();
+    bindStars(medintListEl); bindPlanBtns(medintListEl); applyStarFilter(); refreshPlanBadges();
     medintListEl.querySelectorAll('input[data-mk]').forEach(cb => {
       cb.addEventListener('change', () => setMedintDone(cb.dataset.mk, cb.checked, false));
     });

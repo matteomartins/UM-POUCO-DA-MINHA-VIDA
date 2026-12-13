@@ -1764,8 +1764,11 @@
   #view-faculdade .fac-vid .fac-spacer{ flex:0 0 14px; width:14px; }
   /* ★ "vou ver" — marcador de planejamento, independente de visto/pendência */
   #view-faculdade .fac-star{ flex-shrink:0; background:none; border:none; cursor:pointer; font-size:16px; line-height:1.2; color:#c9bcb6; padding:0 3px; align-self:flex-start; }
-  #view-faculdade .fac-star:hover{ color:var(--fac-brand); }
-  #view-faculdade .fac-star.on{ color:var(--fac-brand); }
+  #view-faculdade .fac-star:hover{ color:#d4941a; }
+  #view-faculdade .fac-star.on{ color:#d4941a; }
+  /* favorito: creme que vai sumindo + nome em negrito */
+  #view-faculdade .fac-vid.star{ background:linear-gradient(90deg,#fbf0d4 0,#fdf8ea 45%,rgba(253,248,234,0) 90%); border-radius:8px; margin:0 -7px; padding-left:7px; padding-right:7px; }
+  #view-faculdade .fac-vid.star .name{ font-weight:800; }
   #view-faculdade .fac-startool{ display:flex; align-items:center; gap:10px; margin:0 0 10px; }
   #view-faculdade .fac-onlystar{ background:none; border:1px solid #d9cfca; color:var(--fac-brand); border-radius:999px; font-size:12px; font-weight:800; cursor:pointer; padding:4px 12px; }
   #view-faculdade .fac-onlystar:hover{ background:#efe2de; }

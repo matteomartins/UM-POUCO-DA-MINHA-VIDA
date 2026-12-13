@@ -1730,7 +1730,7 @@
   #view-faculdade .fac-apunte:hover{ background:var(--fac-brand); color:#fff; }
   #view-faculdade .fac-vid a.fac-apunte:hover{ text-decoration:none; }
   #view-faculdade .fac-apbar{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
-  @media (max-width:640px){ #view-faculdade #facMedintList .fac-vid{ flex-wrap:wrap; } #view-faculdade #facMedintList .fac-vid > span{ flex-basis:calc(100% - 24px); } }
+  @media (max-width:640px){ #view-faculdade #facMedintList .fac-vid{ flex-wrap:wrap; } #view-faculdade #facMedintList .fac-vid > span{ flex-basis:calc(100% - 24px); } #view-faculdade #facMedintList .fac-clase-head{ flex-wrap:wrap; } }
   #view-faculdade .fac-guias{ padding:9px 14px; border-top:1px solid var(--fac-line); background:#faf6f4; font-size:12px; line-height:1.7; }
   #view-faculdade .fac-guias a{ color:var(--fac-brand); font-weight:700; text-decoration:none; }
   #view-faculdade .fac-guias a:hover{ text-decoration:underline; }
@@ -1742,8 +1742,20 @@
   #view-faculdade .fac-col.moodle .fac-col-h{ background:#e5e0f2; color:#453b6b; }
   #view-faculdade .fac-col.yt .fac-col-h{ background:#f6e6c8; color:#7a5a12; }
   #view-faculdade .fac-col.carlos .fac-col-h{ background:#dff0e3; color:#23603a; }
-  #view-faculdade .fac-cols.fac-apcols{ grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); margin:-10px -14px 8px; border-bottom:1px solid var(--fac-line); }
-  #view-faculdade .fac-apcols .fac-vid a{ overflow-wrap:anywhere; }
+  #view-faculdade .fac-cols.fac-apcols{ grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); }
+  #view-faculdade .fac-apcols .fac-col.oculta{ display:none; }
+  #view-faculdade .fac-apcols .fac-col{ padding:8px 12px 9px; }
+  #view-faculdade .fac-apit{ font-size:12px; line-height:1.45; margin-top:5px; overflow-wrap:anywhere; }
+  #view-faculdade .fac-apit a{ color:var(--fac-brand); font-weight:700; text-decoration:none; }
+  #view-faculdade .fac-apit a:hover{ text-decoration:underline; }
+  #view-faculdade .fac-apit .dur, #view-faculdade .fac-apit.nada{ color:var(--fac-muted); font-weight:600; }
+  #view-faculdade .fac-clase-head > .fac-vid{ flex:1; min-width:0; padding:0; font-size:13px; align-items:center; }
+  #view-faculdade .fac-clase-head > .fac-vid > span{ display:block; flex:1 1 auto; }
+  #view-faculdade .fac-clase-head > .fac-vid .fac-star, #view-faculdade .fac-clase-head > .fac-vid .fac-planbtn{ align-self:center; }
+  #view-faculdade .fac-clase-head > .fac-vid > .fac-addpend{ align-self:center; margin:0; }
+  #view-faculdade .fac-parcial .fac-addpend{ margin-left:auto; color:#fff; border-color:rgba(255,255,255,.55); }
+  #view-faculdade .fac-parcial .fac-addpend:hover{ background:rgba(255,255,255,.18); }
+  #view-faculdade .fac-parcial .fac-addpend.in{ background:#fff; color:var(--fac-brand); }
   #view-faculdade .fac-col-total{ font-size:10.5px; color:var(--fac-muted); font-weight:600; margin-left:6px; }
   #view-faculdade .fac-vid{ font-size:12px; line-height:1.5; padding:4px 0; display:flex; gap:6px; align-items:flex-start; }
   #view-faculdade .fac-vid > span{ flex:1 1 auto; min-width:0; }
@@ -1769,6 +1781,7 @@
   #view-faculdade .fac-starcount{ font-size:12px; color:var(--fac-muted); font-weight:700; }
   #view-faculdade .fac-farmaco-list.only-star .fac-vid:not(.star){ display:none; }
   #view-faculdade .fac-farmaco-list.only-star .nostar{ display:none; }
+  #view-faculdade .fac-farmaco-list.only-star .fac-inteiro.nostar{ display:block; }
   /* ===== Plano de estudo (mini calendário fixo à esquerda, Farmaco II + Med. Interna) ===== */
   #view-faculdade .plano-layout{ display:grid; grid-template-columns:270px minmax(0,1fr); gap:18px; align-items:start; }
   #view-faculdade .plano-main{ min-width:0; }
@@ -1876,7 +1889,8 @@
   @media(max-width:640px){
     #view-faculdade .fac-wrap{ padding:58px 12px 50px; }
     #view-faculdade .fac-cols{ grid-template-columns:1fr; }
-    #view-faculdade .fac-cols.fac-apcols{ grid-template-columns:1fr; }
+    #view-faculdade .fac-cols.fac-apcols{ grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); }
+    #view-faculdade .fac-apcols .fac-col + .fac-col{ border-top:none; border-left:1px solid var(--fac-line); }
     #view-faculdade .fac-col + .fac-col{ border-left:none; border-top:1px solid var(--fac-line); }
   }
 </style>
@@ -2111,7 +2125,7 @@ async function storageGetWithRetry(key){
     </section>
 
     <section class="fac-sec" id="facSecMedint">
-      <p class="fac-intro">Aulas de <b>Medicina Interna B</b> por módulo. O <b>📄</b> abre o apunte (da pasta do PC, se conectada; senão, do Drive). Em cada módulo: <b>Resumen</b>, <b>SI</b> e <b>Apunte Carlos</b> (aparece o que for salvo na subpasta "Apunte Carlos"). O <b>+</b> joga a aula (ou o módulo inteiro) nas pendências; ao agendar no cronograma ela entra com a cor de Medicina Interna.</p>
+      <p class="fac-intro">Aulas de <b>Medicina Interna B</b> por módulo. O <b>📄</b> abre o apunte (da pasta do PC, se conectada; senão, do Drive). Em cada aula: <b>Apunte Fiorito</b> e <b>Apunte Carlos</b> (salve na subpasta "Apunte Carlos" começando o nome com o número da clase). Os completos, incluindo o <b>SI</b>, ficam no "Módulo inteiro". O <b>+</b> joga a aula (ou o módulo inteiro) nas pendências; ao agendar no cronograma ela entra com a cor de Medicina Interna.</p>
       <div class="fac-apbar" style="align-items:center"><button type="button" class="fac-onlystar" id="facApPick">📁 conectar pasta dos apuntes</button><span class="fac-starcount" id="facApStatus"></span></div>
       <div class="fac-startool"><button type="button" class="fac-onlystar" data-star-scope="m" title="mostrar só as que marquei com ★">☆ só as que vou ver</button><span class="fac-starcount" data-star-count="m"></span></div>
       <div class="fac-farmaco-list" id="facMedintList"></div>
@@ -11320,31 +11334,39 @@ window.init_faculdade = function(){
     return list.map(a => `<a class="fac-apunte" data-ap="${a[1]}" href="${/^(si-|semio-)/.test(a[1]) ? '#' : APUNTE_URL(a[1])}" target="_blank" rel="noopener">📄 ${a[0]}</a>`).join('');
   }
 
-  function apuntePag(v){
-    if(!v) return '';
-    const n = (typeof v === 'string' ? [['', v]] : v).reduce((t, a) => t + (APUNTE_PAG[a[1]] || 0), 0);
-    return n ? ` <span class="dur">· ${n} pág</span>` : '';
-  }
-
   // Pasta local: o navegador não deixa um site abrir um caminho C:\ direto, então o usuário escolhe a pasta uma vez
   // e o "handle" fica guardado neste navegador (IndexedDB; é por aparelho, não vai pro Supabase).
   let apDir = null, apPerm = '';
   // "Apunte Carlos": o que for salvo nessas subpastas aparece sozinho na coluna do módulo
   const CARLOS_DIR = ["1 Respiratorio", "2 Cardiovascular", "3 Digestivo", "4 Renal y Endocrino", "5 Sangre y Colagenopatías", "6 Neurología"];
   let carlos = {};
+  // arquivo do Carlos vai pra aula se começa com o número dela ("7 - ...") ou tem o nome do tema; senão fica no módulo
+  const apNorm = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\.[a-z0-9]{2,4}$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  function apTitulo(id){ const r = APUNTE_LOCAL[id]; const t = r ? r.split('/').pop().replace(/\.pdf$/i, '').replace(/\.docx$/i, '') : ''; return t.length > 6 && t === t.toUpperCase() ? t[0] + t.slice(1).toLowerCase() : t; }
+  function carlosAula(mi, name){
+    const n = apNorm(name), num = /^(\d{1,2})(?!\d)/.exec(n), cls = MEDINT[mi].clases;
+    if(num && cls[Number(num[1]) - 1]) return Number(num[1]) - 1;
+    const i = cls.findIndex((c, ci) => {
+      const v = APUNTES[mi + '-' + ci];
+      return [c.x.split(/[.—(]/)[0], typeof v === 'string' ? apTitulo(v) : ''].some(t => { t = apNorm(t); return t.length > 3 && (' ' + n + ' ').includes(' ' + t + ' '); });
+    });
+    return i;
+  }
   function carlosPaint(){
     document.querySelectorAll('#facMedintList [data-carlos-dir]').forEach(box => {
-      const k = box.dataset.carlosDir, files = carlos[k] || [];
+      const k = box.dataset.carlosDir, mi = CARLOS_DIR.indexOf(k), aula = Number(box.dataset.carlosAula);
+      const files = (carlos[k] || []).map((h, i) => ({ h, i })).filter(x => carlosAula(mi, x.h.name) === aula);
       box.textContent = '';
+      box.parentElement.classList.toggle('oculta', !files.length && aula < 0);
       const row = cls => { const d = document.createElement('div'); d.className = cls; box.appendChild(d); return d; };
       if(!files.length){
-        row('fac-vid miss').textContent = !apSupported ? '— (só no PC)' : (apDir && apPerm === 'granted') ? '— vazio: salve em "Apunte Carlos / ' + k + '"' : '— conecte a pasta pra ver';
+        row('fac-apit nada').textContent = '—';
         return;
       }
-      files.forEach((h, i) => {
+      files.forEach(({ h, i }) => {
         const a = document.createElement('a');
         a.href = '#'; a.dataset.cdir = k; a.dataset.ci = i; a.textContent = h.name.replace(/\.pdf$/i, '');
-        row('fac-vid').appendChild(a);
+        row('fac-apit').appendChild(a);
       });
     });
   }
@@ -11450,68 +11472,85 @@ window.init_faculdade = function(){
   let medintSeen = {};
   let _medintSyncing = false;
 
+  const apLink = (id, txt) => `<a data-ap="${id}" href="${/^(si-|semio-)/.test(id) ? '#' : APUNTE_URL(id)}" target="_blank" rel="noopener">${txt}</a>`;
+  const apItem = (id, txt) => `<div class="fac-apit">${apLink(id, txt)}${APUNTE_PAG[id] ? ` <span class="dur">· ${APUNTE_PAG[id]} pág</span>` : ''}</div>`;
+  const apNada = txt => `<div class="fac-apit nada">${txt}</div>`;
+  const apCol = (cls, label, corpo) => `<div class="fac-col ${cls}"><div><span class="fac-col-h">${label}</span></div>${corpo}</div>`;
+  const apCarlosCol = (mi, aula) => apCol('carlos', 'Apunte Carlos', `<div data-carlos-dir="${CARLOS_DIR[mi]}" data-carlos-aula="${aula}"></div>`);
+  // aula = -1: apuntes do módulo inteiro (Fiorito + SI; o SI não é separado por tema, então só aparece aqui).
+  // Em cada aula: uma coluna por fonte que separa por tema. Fonte nova = mais uma coluna.
+  function apCols(mi, aula){
+    const extra = MEDINT[mi].extra;
+    const mats = APUNTE_MOD[mi] || [];
+    const si = mats.filter(a => a[1].startsWith('si-')), res = mats.filter(a => !a[1].startsWith('si-'));
+    let cols;
+    if(aula < 0){
+      cols = apCol('moodle', extra ? 'Semiología' : 'Apunte Fiorito', res.map(a => apItem(a[1], a[0])).join('') || apNada('—'))
+        + apCol('yt', 'SI', si.map(a => apItem(a[1], a[0])).join('') || apNada('— (não tem SI)'))
+        + apCarlosCol(mi, -1); // só aparece se houver arquivo do Carlos que não casou com nenhuma aula
+    } else {
+      const v = APUNTES[mi + '-' + aula];
+      const list = !v ? [] : typeof v === 'string' ? [['', v]] : v;
+      cols = (extra ? '' : apCol('moodle', 'Apunte Fiorito', list.map(a => apItem(a[1], apTitulo(a[1]) || a[0])).join('') || apNada('—')))
+        + apCarlosCol(mi, aula);
+    }
+    return `<div class="fac-cols fac-apcols">${cols}</div>`;
+  }
+
   function renderMedint(){
     if(!medintListEl) return;
+    facCollapsed.a = facCollapsed.a || {};
     medintListEl.innerHTML = `<div class="fac-apbar">${apunteLinks(APUNTE_TODO, 'Medicina Interna completo')}</div>` + MEDINT.map((m, mi) => {
       const modKey = 'medint-mod-' + mi;
       const modHas = inPend(() => PEND.byClase(modKey));
-      const modBtn = `<button class="fac-addpend fac-addpend-clase${modHas ? ' in' : ''}" data-medint-addmod="${mi}"`
+      const modBtn = `<button class="fac-addpend${modHas ? ' in' : ''}" data-medint-addmod="${mi}"`
         + ` title="${modHas ? 'módulo já está nas pendências' : 'adicionar módulo inteiro às pendências'}">${modHas ? '✓ pendência' : '+ pendência'}</button>`;
-      let rows;
-      if(!m.clases.length){
-        rows = `<div class="fac-vid miss"><span class="fac-spacer"></span><span class="note" style="font-style:italic">— a cátedra ainda não disponibilizou as aulas deste módulo</span></div>`;
-      } else {
-        const cntLine = `<div class="fac-count">${m.clases.length} ${m.clases.length === 1 ? 'clase' : 'clases'}</div>`;
-        let prevG = null;
-        const mats = APUNTE_MOD[mi] || [];
-        const si = mats.filter(a => a[1].startsWith('si-')), res = mats.filter(a => !a[1].startsWith('si-'));
-        const fileCol = (cls, label, list, vazio) => {
-          const tot = list.reduce((n, a) => n + (APUNTE_PAG[a[1]] || 0), 0);
-          return `<div class="fac-col ${cls}"><div><span class="fac-col-h">${label}</span>${tot ? `<span class="fac-col-total">Total: ${tot} pág</span>` : ''}</div>`
-            + (list.length ? list.map(a => {
-                const k = 'ap:' + a[1], done = !!medintSeen[k];
-                return `<div class="fac-vid${done ? ' done' : ''}"><input type="checkbox" data-mk="${k}"${done ? ' checked' : ''} title="marcar como lido">`
-                  + `<span><a data-ap="${a[1]}" href="${/^(si-|semio-)/.test(a[1]) ? '#' : APUNTE_URL(a[1])}" target="_blank" rel="noopener"><span class="name">${a[0]}</span></a>`
-                  + `${APUNTE_PAG[a[1]] ? ` <span class="dur">· ${APUNTE_PAG[a[1]]} pág</span>` : ''}</span></div>`;
-              }).join('') : `<div class="fac-vid miss">${vazio}</div>`)
-            + `</div>`;
-        };
-        const modAp = `<div class="fac-cols fac-apcols">`
-          + fileCol('moodle', m.extra ? 'Semiología' : 'Resumen', res, '— (sem resumo)')
-          + fileCol('yt', 'SI', si, '— (sem SI)')
-          + `<div class="fac-col carlos"><div><span class="fac-col-h">Apunte Carlos</span></div><div data-carlos-dir="${CARLOS_DIR[mi]}"></div></div></div>`;
-        rows = modAp + cntLine + m.clases.map((c, ci) => {
-          let head = '';
-          if(c.g && c.g !== prevG){
-            head = `<div class="fac-subgrp">${c.g} <small>${m.clases.filter(x => x.g === c.g).length} clases</small></div>`;
-          }
-          prevG = c.g || null;
-          const key = 'medint-' + mi + '-' + ci;
-          const has = inPend(() => PEND.byClase(key));
-          const done = !!medintSeen[mi + '-' + ci];
-          return head + `<div class="fac-vid${done ? ' done' : ''}${STAR['m:' + mi + '-' + ci] ? ' star' : ''}">`
-            + `<input type="checkbox" data-mk="${mi}-${ci}"${done ? ' checked' : ''} title="marcar como estudada">`
-            + `<span><span class="name">${c.x}</span>${c.w ? ` <span class="dur">· ${c.w}</span>` : ''}${apuntePag(APUNTES[mi + '-' + ci])}${planBadge('m:' + mi + '-' + ci)}</span>`
-            + apunteLinks(APUNTES[mi + '-' + ci])
-            + starBtn('m:' + mi + '-' + ci)
-            + planBtn('m:' + mi + '-' + ci, c.x)
-            + `<button class="fac-addpend${has ? ' in' : ''}" data-medint-addclase="${mi}-${ci}"`
-            + ` title="${has ? 'já está nas pendências' : 'adicionar às pendências'}">${has ? '✓' : '+'}</button>`
-            + `</div>`;
-        }).join('');
-      }
-      return `<div class="fac-clase${facCollapsed.m[mi] ? '' : ' open'}">
-        <div class="fac-clase-head"><span class="fac-clase-title" data-medint-togglemod="${mi}"><span class="fac-clase-chevron">⌄</span>${m.extra ? 'Módulo extra' : 'Módulo ' + (mi + 1)} <span class="fac-clase-sub">— ${m.mod}</span></span>${modBtn}</div>
-        <div class="fac-clase-body" style="padding:10px 14px">${rows}</div>
+      let prevG = null;
+      const inteiro = `<div class="fac-clase fac-inteiro open"><div class="fac-clase-head"><span class="fac-clase-title" data-medint-togglecard="m${mi}"><span class="fac-clase-chevron">⌄</span>Módulo inteiro</span></div>`
+        + `<div class="fac-clase-body">${apCols(mi, -1)}</div></div>`;
+      const aulas = m.clases.map((c, ci) => {
+        let head = '';
+        if(c.g && c.g !== prevG){
+          head = `<div class="fac-subgrp">${c.g} <small>${m.clases.filter(x => x.g === c.g).length} clases</small></div>`;
+        }
+        prevG = c.g || null;
+        const mk = mi + '-' + ci, key = 'medint-' + mk;
+        const has = inPend(() => PEND.byClase(key));
+        const done = !!medintSeen[mk];
+        return head + `<div class="fac-clase${facCollapsed.a[mk] ? '' : ' open'}">
+          <div class="fac-clase-head"><div class="fac-vid${done ? ' done' : ''}${STAR['m:' + mk] ? ' star' : ''}">`
+          + `<input type="checkbox" data-mk="${mk}"${done ? ' checked' : ''} title="marcar como estudada">`
+          + `<span><span class="fac-clase-title" data-medint-togglecard="${mk}"><span class="fac-clase-chevron">⌄</span><span class="name">${m.extra ? '' : 'Clase ' + (ci + 1) + ' '}<span class="fac-clase-sub">— ${c.x}${c.w ? ' · ' + c.w : ''}</span></span></span>${planBadge('m:' + mk)}</span>`
+          + starBtn('m:' + mk)
+          + planBtn('m:' + mk, c.x)
+          + `<button class="fac-addpend${has ? ' in' : ''}" data-medint-addclase="${mk}"`
+          + ` title="${has ? 'já está nas pendências' : 'adicionar às pendências'}">${has ? '✓ pendência' : '+ pendência'}</button>`
+          + `</div></div>
+          <div class="fac-clase-body">${apCols(mi, ci)}</div>
+        </div>`;
+      }).join('');
+      return `<div class="fac-parcial-group${facCollapsed.m[mi] ? '' : ' open'}">
+        <div class="fac-parcial" data-medint-togglemod="${mi}"><span class="fac-parcial-chevron">⌄</span><div><div class="fac-parcial-t">${m.extra ? 'Módulo extra' : 'Módulo ' + (mi + 1)} · ${m.mod}</div><div class="fac-parcial-s">${m.clases.length} ${m.clases.length === 1 ? 'clase' : 'clases'}</div></div>${modBtn}</div>
+        <div class="fac-parcial-body">${inteiro}${aulas}</div>
       </div>`;
     }).join('');
 
     medintListEl.querySelectorAll('[data-medint-togglemod]').forEach(el => {
+      el.addEventListener('click', ev => {
+        if(ev.target.closest('button')) return;
+        const g = el.closest('.fac-parcial-group');
+        g.classList.toggle('open');
+        const k = el.dataset.medintTogglemod;
+        if(g.classList.contains('open')) delete facCollapsed.m[k]; else facCollapsed.m[k] = true;
+        saveCollapsed();
+      });
+    });
+    medintListEl.querySelectorAll('[data-medint-togglecard]').forEach(el => {
       el.addEventListener('click', () => {
         const c = el.closest('.fac-clase');
         c.classList.toggle('open');
-        const k = el.dataset.medintTogglemod;
-        if(c.classList.contains('open')) delete facCollapsed.m[k]; else facCollapsed.m[k] = true;
+        const k = el.dataset.medintTogglecard;
+        if(c.classList.contains('open')) delete facCollapsed.a[k]; else facCollapsed.a[k] = true;
         saveCollapsed();
       });
     });

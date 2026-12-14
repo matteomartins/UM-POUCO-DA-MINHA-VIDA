@@ -88,6 +88,42 @@
     #home .app-card:nth-child(5){ margin-right:20px; }
   }
 
+  /* ---------- Hoje ---------- */
+  #home .home-apps > .app-card.hoje-card{ --band:#1e211d; --band-ink:#fff; margin:0 92px 12px 0; }
+  @media(min-width:760px){ #home .home-apps > .app-card.hoje-card{ margin:0 112px 12px 0; } }
+  #view-hoje{ min-height:100vh; background:#fdf6f3; }
+  #view-hoje .hj-wrap{ max-width:620px; margin:0 auto; padding:70px 14px 40px; }
+  #view-hoje .hj-title{ font-family:'Space Grotesk',sans-serif; font-size:30px; text-transform:uppercase; margin:0; color:#6b1c2a; border-bottom:4px solid #6b1c2a; padding-bottom:6px; }
+  #view-hoje .hj-date{ font-size:13px; color:#86716b; margin:8px 2px 14px; text-transform:capitalize; }
+  #view-hoje .hj-card{ background:#fff; border:1px solid #eadfdb; border-radius:14px; padding:12px 14px; margin-bottom:10px; }
+  #view-hoje .hj-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  #view-hoje .hj-head b{ font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:#7a1f2c; }
+  #view-hoje .hj-abrir{ border:none; background:none; color:#7a1f2c; font:700 12px inherit; cursor:pointer; padding:4px 0 4px 10px; }
+  #view-hoje .hj-big{ font-size:24px; font-weight:800; color:#1e211d; font-variant-numeric:tabular-nums; }
+  #view-hoje .hj-big.ruim{ color:#c0392b; }
+  #view-hoje .hj-sub{ font-size:12px; color:#86897F; margin-top:2px; }
+  #view-hoje .hj-ev{ display:flex; gap:10px; padding:6px 0; border-top:1px solid #f4eeec; font-size:13.5px; }
+  #view-hoje .hj-ev:first-child{ border-top:none; }
+  #view-hoje .hj-ev .h{ flex:0 0 42px; text-align:left; font-weight:800; color:#7a1f2c; font-variant-numeric:tabular-nums; }
+  #view-hoje .hj-ev .t{ flex:1; min-width:0; }
+  #view-hoje .hj-ev small{ display:block; color:#9A9C90; font-size:11.5px; }
+  #view-hoje .hj-ev.passou{ opacity:.45; }
+  #view-hoje .hj-temas{ font-size:13.5px; border-top:1px solid #f4eeec; padding:7px 0; }
+  #view-hoje .hj-temas:first-child{ border-top:none; }
+  #view-hoje .hj-temas summary{ cursor:pointer; font-weight:700; }
+  #view-hoje .hj-tema{ padding:4px 0 4px 18px; color:#4A4D45; font-size:13px; }
+  #view-hoje .hj-label{ font-size:11px; font-weight:800; color:#9A9C90; text-transform:uppercase; margin:10px 0 2px; }
+  #view-hoje .hj-prova{ background:#7a1f2c; color:#fff; border-radius:10px; padding:8px 12px; font-size:13px; font-weight:700; margin-bottom:8px; }
+  #view-hoje .hj-pend{ display:flex; gap:10px; align-items:flex-start; padding:6px 0; font-size:13.5px; border-top:1px solid #f4eeec; cursor:pointer; }
+  #view-hoje .hj-pend:first-child{ border-top:none; }
+  #view-hoje .hj-pend input{ width:18px; height:18px; flex:0 0 18px; accent-color:#7a1f2c; margin:0; }
+  #view-hoje .hj-add{ display:flex; gap:6px; margin-top:8px; }
+  #view-hoje .hj-add input{ flex:1; min-width:0; border:1px solid #e3d5d1; border-radius:8px; padding:8px 10px; font:16px inherit; }
+  #view-hoje .hj-add button{ border:none; border-radius:8px; background:#7a1f2c; color:#fff; width:42px; font-size:20px; cursor:pointer; }
+  #view-hoje .hj-barra{ height:7px; border-radius:5px; background:#f0e6e3; overflow:hidden; margin:3px 0 8px; }
+  #view-hoje .hj-barra i{ display:block; height:100%; background:#7a1f2c; }
+  #view-hoje .hj-linha{ display:flex; justify-content:space-between; gap:10px; font-size:12.5px; color:#4A4D45; margin-top:8px; }
+
   /* ---------- Topbar comum (dentro de cada app) ---------- */
   #topbar{
     display:none; position:fixed; top:16px; left:0; right:0; z-index:100;
@@ -1406,6 +1442,19 @@
   #view-treino .wgroup.combined { border:1px solid #F3B7B2; background:#FFF7F6; border-radius:8px; padding:8px 12px 2px; }
   #view-treino .wgroup-tag { font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:#7a1f2c; margin-bottom:4px; }
   #view-treino .wex { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid #F0EFE8; }
+  #view-treino .wex { flex-wrap:wrap; }
+  #view-treino .wsets { flex:0 0 100%; }
+  #view-treino .wsets-last { font-size:11.5px; color:#4A4D45; margin:0 0 6px; line-height:1.45; }
+  #view-treino .wset-row { display:grid; grid-template-columns:18px 1.2fr 1fr .8fr 44px; gap:6px; align-items:center; margin-bottom:5px; }
+  #view-treino .wset-head { margin-bottom:2px; }
+  #view-treino .wset-head span { font-size:9px; font-weight:800; text-transform:uppercase; color:#9A9C90; text-align:center; }
+  #view-treino .wset-n { font-size:11px; font-weight:800; color:#9A9C90; text-align:center; }
+  #view-treino .wset-row input { width:100%; min-width:0; height:38px; padding:0 4px; text-align:center; border:1px solid #d9cfca; border-radius:8px; background:#fff; font-family:inherit; font-size:16px; font-weight:700; color:#1e211d; box-sizing:border-box; }
+  #view-treino .wset-row input::placeholder { color:#c4bfb8; font-weight:600; }
+  #view-treino .wset-ok { height:38px; border-radius:8px; border:1px solid #d9cfca; background:#fff; color:#c4bfb8; font-size:17px; font-weight:800; cursor:pointer; }
+  #view-treino .wset-row.done input { background:#eef7f1; border-color:#bcd9c6; }
+  #view-treino .wset-row.done .wset-ok { background:#2f7d4f; border-color:#2f7d4f; color:#fff; }
+  #view-treino .wset-add { border:none; background:none; color:#7a1f2c; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; padding:4px 0; }
   #view-treino .wgroup:last-child .wex:last-child { border-bottom:none; }
   #view-treino .wex-imgwrap { position:relative; flex:0 0 54px; }
   #view-treino .wex-img { width:54px; height:54px; border-radius:8px; object-fit:cover; object-position:top; border:1px solid #E4E2D9; background:#F0EFE8; cursor:pointer; display:block; }
@@ -1908,7 +1957,28 @@ function showToast(msg){
 const SUPABASE_URL = 'https://rtnvopgrkgwodslmsefd.supabase.co/rest/v1';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0bnZvcGdya2d3b2RzbG1zZWZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgwNTk2OTUsImV4cCI6MjEwMzYzNTY5NX0.cMF1gGf51qCk1GPJlabcEqA-3YdJorwHwOGWZYaJorw';
 
-async function storageSetWithRetry(key, value){
+// Gravações em andamento (a tela Hoje espera elas terminarem antes de ler) e leituras que falharam
+// (pra nunca gravar por cima quando não deu pra ler o que já existe).
+window.__gravando = new Set();
+window.__getFalhou = new Set();
+window.__escritas = 0;
+// Relê os dados de um app; se algo foi gravado no meio da leitura, lê de novo pra não voltar no tempo.
+window.recarregar = async function(carregar){
+  for(let i = 0; i < 3; i++){
+    await Promise.allSettled([...window.__gravando]);
+    const antes = window.__escritas;
+    await carregar();
+    if(antes === window.__escritas) return;
+  }
+};
+function storageSetWithRetry(key, value){
+  const p = storageSetAgora(key, value);
+  window.__escritas++;
+  window.__gravando.add(p);
+  p.finally(() => window.__gravando.delete(p));
+  return p;
+}
+async function storageSetAgora(key, value){
   try{
     const res = await fetch(`${SUPABASE_URL}/app_data`, {
       method: 'POST',
@@ -1946,9 +2016,11 @@ async function storageGetWithRetry(key){
       throw new Error(errText);
     }
     const rows = await res.json();
+    window.__getFalhou.delete(key);
     if(rows.length === 0) return null;
     return { value: rows[0].value };
   }catch(e){
+    window.__getFalhou.add(key);
     showToast('⚠ Não consegui carregar dados salvos (' + key + ').');
     console.error('Supabase get falhou', key, e);
     return null;
@@ -2000,6 +2072,10 @@ async function storageGetWithRetry(key){
   <div class="home-inner">
     <div class="home-brand"><span>um pouco da</span><b>minha vida</b></div>
     <div class="home-apps">
+    <div class="app-card hoje-card" data-app="hoje">
+      <span class="emoji">☀️</span>
+      <div class="app-card-txt"><div class="name">Hoje</div><div class="desc">Agenda, dieta, treino e gastos</div></div>
+    </div>
     <div class="app-grid">
       <div class="app-card" data-app="agenda">
         <span class="emoji">📅</span>
@@ -2031,6 +2107,14 @@ async function storageGetWithRetry(key){
       <button class="global-backup-btn" id="globalImportBtnHome">⬆ Restaurar</button>
     </div>
     </div>
+  </div>
+</div>
+
+<div class="app-view" id="view-hoje">
+  <div class="hj-wrap">
+    <h1 class="hj-title">☀️ Hoje</h1>
+    <div class="hj-date" id="hjData"></div>
+    <div id="hjCorpo"></div>
   </div>
 </div>
 
@@ -2552,7 +2636,7 @@ async function storageGetWithRetry(key){
 
 <script>
 const APP_LABELS = { agenda:"Agenda", cambio:"Financeiro", dieta:"Dieta", treino:"Treino", ideias:"Ideias", faculdade:"Faculdade" };
-const initialized = { agenda:false, cambio:false, dieta:false, treino:false, ideias:false, faculdade:false };
+const initialized = { hoje:false, agenda:false, cambio:false, dieta:false, treino:false, ideias:false, faculdade:false };
 
 // ===================== Pendências: store global (fonte única) =====================
 // Compartilhado pela barra da Agenda e pelo painel lateral global. Chave Supabase: agenda_pendencias.
@@ -2764,7 +2848,12 @@ function showApp(app){
   document.querySelectorAll('.app-view').forEach(v=>v.classList.remove('show'));
   document.getElementById('view-'+app).classList.add('show');
   document.getElementById('topbar').classList.add('show');
-  document.getElementById('pendTab').hidden = false;
+  document.getElementById('pendTab').hidden = (app === 'hoje'); // a tela Hoje já mostra as pendências
+  iniciarApp(app);
+  if(app === 'hoje') renderHoje();
+}
+
+function iniciarApp(app){
   if(!initialized[app] && window['init_'+app]){
     initialized[app] = true;
     window['init_'+app]();
@@ -2779,6 +2868,134 @@ function showHome(){
   closePendPanel();
 }
 
+// ---------- Tela Hoje ----------
+// Só LÊ o que os apps já guardam. A única coisa que ela grava é pendência (marcar/criar), pelo mesmo PEND do painel.
+let hjSeq = 0;
+const hjEsc = t => String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const hjISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const hjNum = (n, c) => (Number(n) || 0).toLocaleString('pt-BR', { minimumFractionDigits: c || 0, maximumFractionDigits: c || 0 });
+
+function hjCard(id, titulo, app){
+  return `<div class="hj-card" id="hj-${id}"><div class="hj-head"><b>${titulo}</b>${app ? `<button class="hj-abrir" data-abre="${app}">abrir ›</button>` : ''}</div><div class="hj-in"><div class="hj-sub">carregando…</div></div></div>`;
+}
+function hjPoe(id, html){ const el = document.querySelector('#hj-' + id + ' .hj-in'); if(el) el.innerHTML = html; }
+
+async function renderHoje(){
+  const seq = ++hjSeq;
+  const agora = new Date(), hoje = hjISO(agora);
+  document.getElementById('hjData').textContent = agora.toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' });
+  const corpo = document.getElementById('hjCorpo');
+  corpo.innerHTML = hjCard('agenda','Compromissos','agenda') + hjCard('pend','Pendências') + hjCard('dieta','Dieta','dieta') + hjCard('treino','Treino','treino') + hjCard('grana','Dinheiro','cambio');
+  corpo.querySelectorAll('[data-abre]').forEach(b => b.addEventListener('click', () => showApp(b.dataset.abre)));
+
+  await Promise.allSettled([...window.__gravando]);
+  // teste de conexão antes de abrir os apps: carregar sem internet deixaria listas vazias
+  await storageGetWithRetry('agenda_user_events');
+  if(window.__getFalhou.has('agenda_user_events')){
+    corpo.innerHTML = '<div class="hj-card">Sem conexão com os seus dados. <button class="hj-abrir" id="hjDeNovo">tentar de novo</button></div>';
+    document.getElementById('hjDeNovo').addEventListener('click', renderHoje);
+    return;
+  }
+  if(seq !== hjSeq) return;
+
+  const blocos = {
+    async agenda(){
+      iniciarApp('agenda');
+      const a = await window.agendaDia(hoje);
+      const hm = agora.getHours() * 60 + agora.getMinutes();
+      const linha = (e, podePassar) => {
+        const p = podePassar && e.t && (Number(e.t.slice(0,2)) * 60 + Number(e.t.slice(3,5))) < hm;
+        return `<div class="hj-ev${p ? ' passou' : ''}">${e.t ? `<span class="h">${hjEsc(e.t)}</span>` : ''}<span class="t">${hjEsc(e.ti)}${e.w ? `<small>${hjEsc(e.w)}</small>` : ''}</span></div>`;
+      };
+      // muitos temas de estudo (📖) viram uma linha só, que abre ao tocar
+      const lista = (itens, podePassar) => {
+        const temas = itens.filter(e => /^📖/.test(e.ti || ''));
+        if(temas.length < 3) return itens.map(e => linha(e, podePassar)).join('');
+        return itens.filter(e => temas.indexOf(e) === -1).map(e => linha(e, podePassar)).join('')
+          + `<details class="hj-temas"><summary>📖 ${temas.length} temas para estudar</summary>${temas.map(e => `<div class="hj-tema">${hjEsc(e.ti.replace(/^📖\s*/, ''))}</div>`).join('')}</details>`;
+      };
+      let h = '';
+      if(a.prova) h += `<div class="hj-prova">${a.prova.dias === 0 ? 'HOJE' : a.prova.dias === 1 ? 'AMANHÃ' : 'Faltam ' + a.prova.dias + ' dias'} · ${hjEsc(a.prova.ti)}</div>`;
+      h += a.hoje.length ? lista(a.hoje, true) : '<div class="hj-sub">Nada marcado pra hoje.</div>';
+      if(a.amanha.length) h += '<div class="hj-label">Amanhã</div>' + lista(a.amanha, false);
+      return h;
+    },
+    async dieta(){
+      iniciarApp('dieta');
+      const d = await window.dietaResumo(hoje);
+      const resta = Math.round(d.metaKcal - (d.kcal - d.gasto));
+      const barra = (v, m) => `<div class="hj-barra"><i style="width:${m > 0 ? Math.min(100, Math.round(v / m * 100)) : 0}%"></i></div>`;
+      let h = `<div class="hj-big${resta < 0 ? ' ruim' : ''}">${resta < 0 ? hjNum(-resta) + ' kcal acima' : 'Faltam ' + hjNum(resta) + ' kcal'}</div>`;
+      h += `<div class="hj-sub">${hjNum(d.kcal)} comidas${d.gasto ? ' − ' + hjNum(d.gasto) + ' de exercício' : ''} · meta ${hjNum(d.metaKcal)}</div>`;
+      h += `<div class="hj-linha"><span>Proteína</span><span>${hjNum(d.prot)} / ${hjNum(d.metaProt)} g</span></div>${barra(d.prot, d.metaProt)}`;
+      h += `<div class="hj-linha"><span>Água</span><span>${hjNum(d.agua)} / ${hjNum(d.metaAgua)} ml</span></div>${barra(d.agua, d.metaAgua)}`;
+      if(d.metas.total) h += `<div class="hj-linha"><span>Metas do dia</span><span>${d.metas.feitas} de ${d.metas.total}</span></div>`;
+      return h;
+    },
+    async treino(){
+      iniciarApp('treino');
+      const t = await window.treinoResumo(hoje);
+      let h = `<div class="hj-big">${t.dia ? hjEsc(t.dia.focus) : 'Descanso'}</div>`;
+      h += `<div class="hj-sub">${t.dia ? t.dia.total + ' exercícios no plano de hoje' : 'Hoje não tem treino no plano.'}</div>`;
+      const feito = [];
+      if(t.sessao) feito.push('⏱ treino em andamento');
+      if(t.treinou) feito.push('✓ treinou hoje (' + t.treinou + ' min)');
+      if(t.series) feito.push(t.series + (t.series === 1 ? ' série anotada' : ' séries anotadas'));
+      if(t.cardio) feito.push(t.cardio + ' min de cardio');
+      h += `<div class="hj-linha"><span>${feito.length ? feito.join(' · ') : (t.dia ? 'ainda não treinou' : '')}</span></div>`;
+      return h;
+    },
+    async grana(){
+      const r = await storageGetWithRetry('livro_cambio_v2');
+      if(window.__getFalhou.has('livro_cambio_v2')) throw new Error('sem conexao');
+      const st = r ? JSON.parse(r.value) : null;
+      if(!st || !st.months) return '<div class="hj-sub">Ainda sem dados.</div>';
+      const c = cambioCalc(() => st);
+      const y = agora.getFullYear(), m = agora.getMonth();
+      const mes = c.getMonthRaw(y, m);
+      const doDia = (mes.gastos || []).filter(g => g.data === hoje);
+      let p = 0, rs = 0;
+      doDia.forEach(g => { const v = c.num(g.custoP); p += v; rs += v / (c.gastoRate(mes, g, y, m).cot || 1); });
+      const tot = c.computeTotals(y, m, {});
+      const dias = c.daysRemainingInMonth(y, m);
+      let h = `<div class="hj-big">$ ${hjNum(p)}</div><div class="hj-sub">gastos hoje · R$ ${hjNum(rs, 2)}</div>`;
+      h += doDia.slice(-5).map(g => `<div class="hj-linha"><span>${hjEsc(g.desc || 'sem descrição')}</span><span>$ ${hjNum(c.num(g.custoP))}</span></div>`).join('');
+      h += `<div class="hj-linha"><span>Caixa em pesos</span><span>$ ${hjNum(tot.caixaP)}</span></div>`;
+      if(dias > 0) h += `<div class="hj-linha"><span>Dá pra gastar por dia até o fim do mês</span><span>$ ${hjNum(tot.caixaP / dias)}</span></div>`;
+      return h;
+    },
+  };
+  hjPendencias();
+  for(const nome of ['agenda','dieta','treino','grana']){
+    blocos[nome]().then(h => { if(seq === hjSeq) hjPoe(nome, h); })
+      .catch(e => { console.error('Hoje', nome, e); if(seq === hjSeq) hjPoe(nome, '<div class="hj-sub">Não consegui carregar essa parte.</div>'); });
+  }
+}
+
+async function hjPendencias(){
+  if(!PEND.loaded || window.__getFalhou.has('agenda_pendencias')) await PEND.load();
+  if(window.__getFalhou.has('agenda_pendencias')){ hjPoe('pend', '<div class="hj-sub">Não consegui carregar.</div>'); return; }
+  const abertas = PEND.list.filter(p => !p.done);
+  const el = document.querySelector('#hj-pend .hj-in');
+  if(!el) return;
+  const rasc = el.querySelector('.hj-add input'), texto = rasc ? rasc.value : '';
+  const todas = el.dataset.todas === '1';
+  let h = abertas.slice(0, todas ? abertas.length : 6).map(p => `<label class="hj-pend"><input type="checkbox" data-hj-pd="${hjEsc(p.id)}"><span>${hjEsc(p.ti)}</span></label>`).join('');
+  if(!abertas.length) h = '<div class="hj-sub">Nenhuma pendência. 🎉</div>';
+  if(!todas && abertas.length > 6) h += `<button class="hj-abrir" data-hj-todas>ver mais ${abertas.length - 6}</button>`;
+  h += '<div class="hj-add"><input type="text" placeholder="nova pendência…" autocomplete="off"><button type="button" title="adicionar">+</button></div>';
+  el.innerHTML = h;
+  const inp = el.querySelector('.hj-add input');
+  inp.value = texto;
+  const add = () => { const v = inp.value.trim(); if(!v) return; inp.value = ''; PEND.add({ ti: v, setor: 'geral' }); };
+  el.querySelector('.hj-add button').addEventListener('click', add);
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); add(); } });
+  el.querySelectorAll('[data-hj-pd]').forEach(cb => cb.addEventListener('change', () => PEND.setDone(cb.dataset.hjPd, cb.checked)));
+  const mais = el.querySelector('[data-hj-todas]');
+  if(mais) mais.addEventListener('click', () => { el.dataset.todas = '1'; hjPendencias(); });
+}
+PEND.on(() => { if(document.getElementById('view-hoje').classList.contains('show') && document.querySelector('#hj-pend .hj-add')) hjPendencias(); });
+
 initPendWidget();
 
 document.querySelectorAll('.app-card').forEach(card=>{
@@ -2791,7 +3008,7 @@ const BACKUP_KEYS = [
   'agenda_pendencias', 'agenda_user_events', 'agenda_routine_overrides', 'agenda_recurring', 'agenda_event_overrides',
   'livro_cambio_v2',
   'dieta_goals', 'dieta_customFoods', 'dieta_dietLog', 'dieta_waterLog', 'dieta_habits', 'dieta_habitLog',
-  'treino_plan', 'treino_workoutLog', 'treino_measurements', 'treino_cargaLog', 'treino_cardioLog', 'treino_gymLog', 'treino_gymMinutes',
+  'treino_plan', 'treino_setLog', 'treino_workoutLog', 'treino_measurements', 'treino_cargaLog', 'treino_cardioLog', 'treino_gymLog', 'treino_gymMinutes',
   'ideias_itens',
   'faculdade_farmaco_status', 'faculdade_farmaco_collapsed', 'faculdade_cortitas_ui', 'faculdade_medint_status', 'faculdade_planejadas', 'faculdade_plano', 'faculdade_notas_medint', 'faculdade_notas_guardias', 'faculdade_verano_plan',
 ];
@@ -4423,6 +4640,42 @@ function bindAgendaDrag(container){
   });
 }
 
+// Tudo que aparece num dia: rotina + recorrentes + eventos, já com as edições daquele dia.
+function itensDoDia(d, allEvents){
+  const dateStr = fmt(d);
+  // refeições fixas (café 7h, almoço 13h, café da tarde 17h, jantar 21h) removidas a pedido do usuário (05/11/2026)
+  const routineRaw = [];
+
+  if(isHaircutDay(d)){
+    routineRaw.push({k:'r:cabelo',t:"11:00",ti:"Cortar o cabelo ✂️",c:"pessoal"});
+  }
+  // psicólogo deixou de ser fixo toda terça 14:00 (16/11/2026): agora é lançado como evento avulso quando houver consulta
+
+  // compromissos recorrentes do usuário (chave agenda_recurring)
+  recurringEvents.forEach(rc=>{
+    let hit = false;
+    if(rc.kind==='weekly'){
+      hit = d.getDay() === Number(rc.weekday);
+    } else if(rc.kind==='everyN' && rc.anchor && Number(rc.everyN) > 0){
+      const an = new Date(rc.anchor+'T00:00:00');
+      const dd = Math.round((d - an) / 86400000);
+      hit = dd >= 0 && dd % Number(rc.everyN) === 0;
+    }
+    if(hit) routineRaw.push({ k: 'rc:' + (rc.id || (rc.ti + '@' + (rc.weekday !== undefined ? rc.weekday : rc.anchor))), t: rc.t || "", ti: rc.ti, c: rc.c || "pessoal" });
+  });
+
+  const routine = [];
+  routineRaw.forEach(it => { const r = applyDayOverride(it, it.k, dateStr); if(r) routine.push(r); });
+  eventOverrides.forEach(o => {
+    if((o.key.indexOf('r:')===0 || o.key.indexOf('rc:')===0) && !o.hide && o.d2 === dateStr && o.d !== dateStr)
+      routine.push({ t: o.t || '', ti: o.ti, w: o.w, c: o.c || 'pessoal', _base: { key: o.key, d: o.d, overridden: true } });
+  });
+
+  const dayEvents = allEvents.filter(e=>e.d===dateStr);
+  const all = [...routine, ...dayEvents].sort((a,b)=> sortVal(a)-sortVal(b));
+  return all;
+}
+
 function renderDays(){
   const endDate = new Date(today); endDate.setDate(endDate.getDate()+29);
   document.getElementById("rangeLabel").textContent =
@@ -4440,37 +4693,7 @@ function renderDays(){
     const isToday = i===0;
     const isTomorrow = i===1;
 
-    const ovr = activeOverrideFor(dateStr);
-    // refeições fixas (café 7h, almoço 13h, café da tarde 17h, jantar 21h) removidas a pedido do usuário (05/11/2026)
-    const routineRaw = [];
-
-    if(isHaircutDay(d)){
-      routineRaw.push({k:'r:cabelo',t:"11:00",ti:"Cortar o cabelo ✂️",c:"pessoal"});
-    }
-    // psicólogo deixou de ser fixo toda terça 14:00 (16/11/2026): agora é lançado como evento avulso quando houver consulta
-
-    // compromissos recorrentes do usuário (chave agenda_recurring)
-    recurringEvents.forEach(rc=>{
-      let hit = false;
-      if(rc.kind==='weekly'){
-        hit = d.getDay() === Number(rc.weekday);
-      } else if(rc.kind==='everyN' && rc.anchor && Number(rc.everyN) > 0){
-        const an = new Date(rc.anchor+'T00:00:00');
-        const dd = Math.round((d - an) / 86400000);
-        hit = dd >= 0 && dd % Number(rc.everyN) === 0;
-      }
-      if(hit) routineRaw.push({ k: 'rc:' + (rc.id || (rc.ti + '@' + (rc.weekday !== undefined ? rc.weekday : rc.anchor))), t: rc.t || "", ti: rc.ti, c: rc.c || "pessoal" });
-    });
-
-    const routine = [];
-    routineRaw.forEach(it => { const r = applyDayOverride(it, it.k, dateStr); if(r) routine.push(r); });
-    eventOverrides.forEach(o => {
-      if((o.key.indexOf('r:')===0 || o.key.indexOf('rc:')===0) && !o.hide && o.d2 === dateStr && o.d !== dateStr)
-        routine.push({ t: o.t || '', ti: o.ti, w: o.w, c: o.c || 'pessoal', _base: { key: o.key, d: o.d, overridden: true } });
-    });
-
-    const dayEvents = allEvents.filter(e=>e.d===dateStr);
-    const all = [...routine, ...dayEvents].sort((a,b)=> sortVal(a)-sortVal(b));
+    const all = itensDoDia(d, allEvents);
 
     html += `<div class="day-card${isToday?' today':''}${isTomorrow?' tomorrow':''}" data-day="${dateStr}">`;
     html += `<div class="day-top"><div class="day-title"><span class="day-weekday">${weekdayNames[d.getDay()]}</span><span class="day-num">${d.getDate()} ${monthNames[d.getMonth()]}</span></div>`;
@@ -4607,7 +4830,7 @@ function setupQuickAdd(){
   titleEl.addEventListener('keydown', e=>{ if(e.key==='Enter') btn.click(); });
 }
 
-loadAll().then(()=>{
+const pronto = loadAll().then(()=>{
   setupForm();
   setupQuickAdd();
   setupAgendaToggle();
@@ -4632,25 +4855,46 @@ loadAll().then(()=>{
   };
 });
 
+// usado pela tela Hoje
+window.agendaDia = async function(dataISO){
+  await pronto;
+  const d = new Date(dataISO + 'T00:00:00');
+  const todos = effectiveAcademic().concat(userEvents);
+  const amanha = new Date(d); amanha.setDate(amanha.getDate()+1);
+  const limpa = e => ({ t: e.t || '', ti: e.ti, w: e.w || '', c: e.c });
+  // próximo parcial/final em até 30 dias
+  const prox = todos.filter(e => !/^📖/.test(e.ti || '') && /\b(parcial|final|recuperatorio|recup)\b/i.test(e.ti || ''))
+    .concat(EXAMES_UBA).filter(e => e.d >= dataISO).sort((x,y)=> x.d.localeCompare(y.d))[0];
+  const dias = prox ? Math.round((new Date(prox.d + 'T00:00:00') - d) / 86400000) : null;
+  return {
+    hoje: itensDoDia(d, todos).map(limpa),
+    amanha: itensDoDia(amanha, todos).map(limpa),
+    prova: prox && dias <= 30 ? { ti: prox.ti, dias } : null,
+  };
+};
+
 };
 
 
-window.init_cambio = function(){
-  "use strict";
+// ===== Provas (parciais, recuperatorios e finais) — mesmas datas da Agenda =====
+const EXAMES_UBA = [
+  { d:'2026-08-28', ti:'PARCIAL — Respiratorio', m:'b' },
+  { d:'2026-09-07', ti:'1er PARCIAL Farmacología II', m:'f' },
+  { d:'2026-09-16', ti:'PARCIAL — Cardiovascular', m:'b' },
+  { d:'2026-10-07', ti:'PARCIAL — Digestivo', m:'b' },
+  { d:'2026-10-19', ti:'2do PARCIAL Farmacología II', m:'f' },
+  { d:'2026-11-04', ti:'PARCIAL — Renal, Endocrino y Metabolismo', m:'b' },
+  { d:'2026-11-16', ti:'3er PARCIAL Farmacología II', m:'f' },
+  { d:'2026-12-01', ti:'PARCIAL — Sangre y Colagenopatías', m:'b' },
+  { d:'2026-12-09', ti:'FINAL Farmacología II — opción 1', m:'f', fin:true },
+  { d:'2026-10-30', ti:'FINAL — Psiquiatría', m:'p', fin:true },
+  { d:'2026-12-28', ti:'Segundo Final de Medicina Interna B', m:'b', fin:true },
+];
 
-  var STORAGE_KEY = "livro_cambio_v2";
+// Contas do livro de câmbio (só leitura). O Financeiro e a tela Hoje usam as mesmas.
+function cambioCalc(getState){
   var FLOOR_YEAR = 2000;
-  var MONTH_NAMES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-  var MONTH_ABBR = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
 
-  var today = new Date();
-  var state = {
-    year: today.getFullYear(),
-    currentMonth: today.getMonth(),
-    months: {}
-  };
-
-  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
   function monthKey(year, idx){ return year + "-" + idx; }
   function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
 
@@ -4660,17 +4904,9 @@ window.init_cambio = function(){
     return {year: py, idx: pidx};
   }
 
-  function ensureMonth(year, idx){
-    var key = monthKey(year, idx);
-    if(!state.months[key]){
-      state.months[key] = { sobraOverride: null, trocas: [], gastos: [] };
-    }
-    return state.months[key];
-  }
-
   function getMonthRaw(year, idx){
     var key = monthKey(year, idx);
-    return state.months[key] || { sobraOverride: null, trocas: [], gastos: [] };
+    return getState().months[key] || { sobraOverride: null, trocas: [], gastos: [] };
   }
 
   function sortedTrocasWithDates(monthData){
@@ -4761,9 +4997,6 @@ window.init_cambio = function(){
     return result;
   }
 
-  function fmtR(n){ return "R$ " + (Math.round(n*100)/100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
-  function fmtP(n){ return "$ " + (Math.round(n*100)/100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
-  function fmtPlain(n){ return (Math.round(n*100)/100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
   function daysInMonth(year, idx){ return new Date(year, idx+1, 0).getDate(); }
 
   function daysRemainingInMonth(year, idx){
@@ -4780,6 +5013,43 @@ window.init_cambio = function(){
     return 0; // month already ended
   }
 
+  return { monthKey: monthKey, num: num, prevMonthOf: prevMonthOf, getMonthRaw: getMonthRaw, sortedTrocasWithDates: sortedTrocasWithDates,
+    vigenteAtEndOf: vigenteAtEndOf, findApplicableTroca: findApplicableTroca, gastoRate: gastoRate, computeTotals: computeTotals,
+    daysInMonth: daysInMonth, daysRemainingInMonth: daysRemainingInMonth };
+}
+
+window.init_cambio = function(){
+  "use strict";
+
+  var STORAGE_KEY = "livro_cambio_v2";
+  var FLOOR_YEAR = 2000;
+  var MONTH_NAMES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  var MONTH_ABBR = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+
+  var today = new Date();
+  var state = {
+    year: today.getFullYear(),
+    currentMonth: today.getMonth(),
+    months: {}
+  };
+
+  var _calc = cambioCalc(function(){ return state; });
+  var monthKey = _calc.monthKey, num = _calc.num, prevMonthOf = _calc.prevMonthOf, getMonthRaw = _calc.getMonthRaw,
+      sortedTrocasWithDates = _calc.sortedTrocasWithDates, vigenteAtEndOf = _calc.vigenteAtEndOf, findApplicableTroca = _calc.findApplicableTroca,
+      gastoRate = _calc.gastoRate, computeTotals = _calc.computeTotals, daysInMonth = _calc.daysInMonth, daysRemainingInMonth = _calc.daysRemainingInMonth;
+
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function ensureMonth(year, idx){
+    var key = monthKey(year, idx);
+    if(!state.months[key]){
+      state.months[key] = { sobraOverride: null, trocas: [], gastos: [] };
+    }
+    return state.months[key];
+  }
+
+  function fmtR(n){ return "R$ " + (Math.round(n*100)/100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function fmtP(n){ return "$ " + (Math.round(n*100)/100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function fmtPlain(n){ return (Math.round(n*100)/100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
   function fmtDateShort(d){
     if(!d) return "";
     var parts = d.split('-');
@@ -7950,7 +8220,25 @@ document.addEventListener('input', e => {
 
 
   setupMenu();
-  loadDBFromStorage().then(function(){ renderAll(); });
+  const pronto = loadDBFromStorage().then(function(){ renderAll(); });
+  let primeiraVez = true;
+
+  // usado pela tela Hoje: recarrega (leitura que falha mantém o que já estava na memória) e resume o dia
+  window.dietaResumo = async function(data){
+    await pronto;
+    if (!primeiraVez) { await window.recarregar(loadDBFromStorage); renderAll(); }
+    primeiraVez = false;
+    const itens = DB.dietLog.filter(e => e.date === data);
+    const metas = DB.habits || [];
+    return {
+      kcal: itens.reduce((t, e) => t + (e.kcal || 0), 0),
+      prot: itens.reduce((t, e) => t + (e.protein || 0), 0),
+      gasto: exerciseKcalForDate(data),
+      metaKcal: DB.goals.kcal, metaProt: DB.goals.protein,
+      agua: (DB.waterLog || {})[data] || 0, metaAgua: DB.goals.water,
+      metas: { total: metas.length, feitas: metas.filter(h => habitDone(data, h.id, h)).length },
+    };
+  };
 };
 
 window.init_treino = function(){
@@ -8287,6 +8575,7 @@ const DB = {
   workoutLog: [],
   measurements: [],
   cargaLog: [],
+  setLog: [],        // séries anotadas: {exId, date, sets:[{n, w, r, rir}]} (chave treino_setLog)
   cardioLog: [],
   gymLog: [],        // idas à academia: {id, date, minutes, kcal|null}
   gymMinutes: 60,    // duração padrão de uma sessão de musculação
@@ -8309,6 +8598,12 @@ async function loadDBFromStorage() {
   DB.workoutLog = await loadWS('workoutLog', DB.workoutLog);
   DB.measurements = await loadWS('measurements', DB.measurements);
   DB.cargaLog = await loadWS('cargaLog', DB.cargaLog) || [];
+  DB.setLog = await loadWS('setLog', DB.setLog) || [];
+  setDirty.forEach((entry, k) => { // o que ainda não gravou continua valendo
+    const [exId, date] = k.split('|');
+    DB.setLog = DB.setLog.filter(s => !(s.exId === exId && s.date === date));
+    if (entry) DB.setLog.push(JSON.parse(JSON.stringify(entry)));
+  });
   DB.cardioLog = await loadWS('cardioLog', DB.cardioLog) || [];
   DB.gymLog = await loadWS('gymLog', DB.gymLog) || [];
   DB.gymMinutes = await loadWS('gymMinutes', DB.gymMinutes) || 60;
@@ -9483,6 +9778,170 @@ function attachSessionHandlers(){
 }
 if(SESS) requestWake();
 
+// ---------- Séries × repetições × carga ----------
+const SET_KEY = LS_PREFIX + 'setLog';
+const setDraft = {};        // digitado e ainda não marcado: setDraft[exId][n] = {w, r, rir}
+const setExtra = {};        // linhas a mais pedidas em "+ série"
+const setDirty = new Map(); // 'exId|data' -> registro que falta gravar (null = apagar)
+let setChain = Promise.resolve();
+
+function plannedSets(ex){ const m = String((ex && ex.scheme) || '').match(/^\s*(\d+)\s*x/i); return m ? Number(m[1]) : 3; }
+function setEntry(exId, date){ return (DB.setLog || []).find(s => s.exId === exId && s.date === date) || null; }
+function lastSetEntry(exId){ const t = todayStr(); return (DB.setLog || []).filter(s => s.exId === exId && s.date < t && s.sets.length).sort((a, b) => (a.date < b.date ? 1 : -1))[0] || null; }
+function setTxt(s){ return (s.w ? esc(s.w) + ' kg × ' + s.r : s.r + ' reps') + (s.rir == null ? '' : ' (RIR ' + s.rir + ')'); }
+
+function setsHtml(ex){
+  const hoje = setEntry(ex.id, todayStr()), ult = lastSetEntry(ex.id);
+  const feitas = hoje ? hoje.sets : [];
+  const linhas = Math.max(plannedSets(ex), setExtra[ex.id] || 0, ...feitas.map(s => s.n + 1));
+  const rasc = setDraft[ex.id] || {};
+  let anterior = null, html = '';
+  for (let n = 0; n < linhas; n++) {
+    const s = feitas.find(x => x.n === n), d = rasc[n] || {};
+    const u = ult ? (ult.sets.find(x => x.n === n) || ult.sets[ult.sets.length - 1]) : null;
+    const w = s ? s.w : (d.w !== undefined ? d.w : (anterior != null ? anterior : (cargaForEdit(ex) || (u && u.w) || '')));
+    anterior = w;
+    const r = s ? s.r : (d.r || ''), rir = s ? (s.rir == null ? '' : s.rir) : (d.rir || '');
+    html += `<div class="wset-row${s ? ' done' : ''}" data-ex="${ex.id}" data-n="${n}">
+      <span class="wset-n">${n + 1}</span>
+      <input data-set-f="w" inputmode="decimal" value="${esc(w)}" placeholder="—" aria-label="carga da série ${n + 1}">
+      <input data-set-f="r" inputmode="numeric" value="${esc(r)}" placeholder="${u ? u.r : ''}" aria-label="repetições da série ${n + 1}">
+      <input data-set-f="rir" inputmode="numeric" value="${esc(rir)}" placeholder="—" aria-label="RIR da série ${n + 1}">
+      <button type="button" class="wset-ok" data-set-ok aria-label="marcar série ${n + 1}">✓</button>
+    </div>`;
+  }
+  const resumo = ult
+    ? `<b>Da última vez</b> (${fmtShortDate(ult.date)}): ${ult.sets.map(setTxt).join(' · ')}`
+    : 'Ainda sem registro anterior: anote as séries de hoje.';
+  return `<div class="wsets" data-wsets="${ex.id}">
+    <div class="wsets-last">${resumo}</div>
+    <div class="wset-row wset-head"><span></span><span>kg</span><span>reps</span><span>RIR</span><span></span></div>
+    ${html}
+    <button type="button" class="wset-add" data-set-add="${ex.id}">+ série</button>
+  </div>`;
+}
+
+function setsHistHtml(ex){
+  const h = (DB.setLog || []).filter(s => s.exId === ex.id && s.sets.length).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8);
+  if (!h.length) return '';
+  return `<div style="margin-top:12px;border-top:1px solid #EEEDE6;padding-top:8px">
+    <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#9A9C90;margin-bottom:4px">Séries anotadas</div>
+    ${h.map(e => `<div style="font-size:12px;color:#4A4D45;padding:3px 0"><b>${fmtShortDate(e.date)}</b> — ${e.sets.map(setTxt).join(' · ')}</div>`).join('')}
+  </div>`;
+}
+
+function redrawSets(ex){
+  const el = document.querySelector(`#contentTreino [data-wsets="${ex.id}"]`);
+  if (el) el.outerHTML = setsHtml(ex);
+  const b = document.querySelector(`#contentTreino [data-ex-carga="${ex.id}"]`);
+  if (b) b.textContent = (ex.carga ? ex.carga + ' kg' : '—') + ' ✎';
+}
+
+// Grava só o exercício mexido, por cima do que estiver salvo (não apaga o que veio de outro aparelho).
+function queueSetSave(exId, date){
+  const e = setEntry(exId, date);
+  setDirty.set(exId + '|' + date, e ? JSON.parse(JSON.stringify(e)) : null);
+  setChain = setChain.then(flushSets).catch(e => console.error('setLog', e));
+}
+async function flushSets(){
+  if (!setDirty.size) return;
+  const r = await storageGetWithRetry(SET_KEY);
+  if (window.__getFalhou.has(SET_KEY)) { showToast('⚠ Sem conexão: as séries ficam na tela e eu gravo na próxima.'); return; }
+  let list = r ? JSON.parse(r.value) : [];
+  const lote = [...setDirty.entries()];
+  lote.forEach(([k, entry]) => {
+    const [exId, date] = k.split('|');
+    list = list.filter(s => !(s.exId === exId && s.date === date));
+    if (entry) list.push(entry);
+  });
+  if (await storageSetWithRetry(SET_KEY, JSON.stringify(list)))
+    lote.forEach(([k, entry]) => { if (setDirty.get(k) === entry) setDirty.delete(k); });
+}
+window.addEventListener('online', () => { setChain = setChain.then(flushSets).catch(e => console.error('setLog', e)); });
+
+// A carga do exercício acompanha a série mais pesada do dia (alimenta o gráfico de Progresso).
+function syncCarga(ex){
+  const e = setEntry(ex.id, todayStr()); if (!e) return;
+  const pesos = e.sets.map(s => ({ s: s.w, v: parseWeight(s.w) })).filter(x => x.v != null);
+  if (!pesos.length) return;
+  const top = pesos.reduce((a, b) => (b.v > a.v ? b : a));
+  const atual = parseWeight(ex.carga), completo = e.sets.length >= plannedSets(ex);
+  const mudou = atual == null || top.v > atual || (completo && top.v !== atual);
+  if (mudou) { ex.carga = cargaFromInput(ex, top.s); saveWS('plan', DB.plan); }
+  const w = parseWeight(ex.carga);
+  if ((mudou || completo) && w != null) {
+    DB.cargaLog = (DB.cargaLog || []).filter(l => !(l.exId === ex.id && l.date === todayStr()));
+    DB.cargaLog.push({ exId: ex.id, name: ex.name, date: todayStr(), weight: w, raw: ex.carga });
+    saveWS('cargaLog', DB.cargaLog);
+  }
+}
+
+function toggleSet(row){
+  const ex = findExercise(row.dataset.ex); if (!ex) return;
+  const n = Number(row.dataset.n), hoje = todayStr();
+  const campo = f => row.querySelector(`[data-set-f="${f}"]`);
+  let e = setEntry(ex.id, hoje);
+  if (e && e.sets.some(s => s.n === n)) { // desmarcar: os números ficam na linha
+    const s = e.sets.find(x => x.n === n);
+    (setDraft[ex.id] = setDraft[ex.id] || {})[n] = { w: s.w, r: String(s.r), rir: s.rir == null ? '' : String(s.rir) };
+    e.sets = e.sets.filter(x => x.n !== n);
+    if (!e.sets.length) DB.setLog = DB.setLog.filter(x => x !== e);
+    queueSetSave(ex.id, hoje); redrawSets(ex); return;
+  }
+  const w = normalizeCarga(campo('w').value);
+  const r = parseInt(campo('r').value || campo('r').placeholder, 10); // vazio = repetiu o da última vez
+  if (!(r > 0)) { campo('r').focus(); showToast('Escreva quantas repetições fez.'); return; }
+  const rirTxt = campo('rir').value.trim();
+  const rir = rirTxt === '' ? null : (parseInt(rirTxt, 10) || 0);
+  if (!e) { e = { exId: ex.id, date: hoje, sets: [] }; (DB.setLog = DB.setLog || []).push(e); }
+  e.sets.push({ n, w, r, rir });
+  e.sets.sort((a, b) => a.n - b.n);
+  if (setDraft[ex.id]) delete setDraft[ex.id][n];
+  queueSetSave(ex.id, hoje);
+  syncCarga(ex);
+  const completo = e.sets.length >= plannedSets(ex);
+  if (!completo) startRest(ex.name.replace(/\s*\(.*\)\s*$/, ''), restSecOf(ex));
+  if (completo && SESS && sessExIds().indexOf(ex.id) !== -1 && !(SESS.done && SESS.done[ex.id])) {
+    SESS.done = SESS.done || {}; SESS.done[ex.id] = true; saveSess(); renderAll(); tickTreino(); return;
+  }
+  redrawSets(ex);
+}
+
+function setupSets(){
+  const host = document.getElementById('contentTreino');
+  host.addEventListener('click', ev => {
+    const ok = ev.target.closest('[data-set-ok]');
+    if (ok) { toggleSet(ok.closest('.wset-row')); return; }
+    const add = ev.target.closest('[data-set-add]');
+    if (add) {
+      const ex = findExercise(add.dataset.setAdd); if (!ex) return;
+      setExtra[ex.id] = add.closest('.wsets').querySelectorAll('.wset-row[data-n]').length + 1;
+      redrawSets(ex);
+    }
+  });
+  host.addEventListener('input', ev => {
+    const inp = ev.target.closest('[data-set-f]'); if (!inp) return;
+    const f = inp.dataset.setF;
+    inp.value = inp.value.replace(f === 'w' ? /[^\d.,/\s]/g : /\D/g, '');
+    const row = inp.closest('.wset-row');
+    if (row.classList.contains('done')) return;
+    const d = (setDraft[row.dataset.ex] = setDraft[row.dataset.ex] || {});
+    (d[row.dataset.n] = d[row.dataset.n] || {})[f] = inp.value;
+  });
+  host.addEventListener('change', ev => { // corrigir uma série já marcada
+    const inp = ev.target.closest('[data-set-f]'); if (!inp) return;
+    const row = inp.closest('.wset-row'); if (!row || !row.classList.contains('done')) return;
+    const ex = findExercise(row.dataset.ex), e = ex && setEntry(ex.id, todayStr());
+    const s = e && e.sets.find(x => x.n === Number(row.dataset.n)); if (!s) return;
+    const f = inp.dataset.setF;
+    if (f === 'w') s.w = normalizeCarga(inp.value);
+    else if (f === 'r') { const r = parseInt(inp.value, 10); if (!(r > 0)) { inp.value = s.r; return; } s.r = r; }
+    else s.rir = inp.value === '' ? null : (parseInt(inp.value, 10) || 0);
+    queueSetSave(ex.id, todayStr());
+    if (f === 'w') syncCarga(ex);
+  });
+}
+
 function exerciseRowHtml(ex) {
   const img = ex.img
     ? `<div class="wex-imgwrap"><img class="wex-img" src="${ex.img}" data-ex-zoom="${ex.id}" alt=""><button class="wex-img-del" data-ex-imgdel="${ex.id}" title="voltar pra imagem original">✕</button></div>`
@@ -9502,6 +9961,7 @@ function exerciseRowHtml(ex) {
           <button type="button" class="wex-rest" data-ex-rest="${ex.id}">⏱ descanso ${restSecOf(ex)}s</button>
         </div>
       </div>
+      ${setsHtml(ex)}
     </div>`;
 }
 
@@ -9982,6 +10442,7 @@ function progressHtml() {
         <div class="card-title" style="margin:0 0 2px">📈 ${esc(ex.name)}</div>
         <div style="font-size:10.5px;color:#9A9C90;margin-bottom:8px">${log.length} registro(s)${log.length ? ` · carga atual: ${esc(log[log.length-1].raw)} kg` : ''}</div>
         ${chart}
+        ${setsHistHtml(ex)}
         ${log.length ? `<table style="margin-top:10px"><thead><tr><th>Data</th><th>Carga</th><th></th></tr></thead><tbody>
           ${log.slice().reverse().map(l => `<tr><td>${l.date}</td><td class="scoreboard">${esc(l.raw)} kg</td><td><button class="icon-btn" data-del-carga="${l.exId}|${l.date}" title="apagar registro">🗑</button></td></tr>`).join('')}
         </tbody></table>` : ''}
@@ -10213,7 +10674,7 @@ function setupMenu() {
       exportedAt: new Date().toISOString(),
       goals: DB.goals, customFoods: DB.customFoods, dietLog: DB.dietLog,
       plan: DB.plan, workoutLog: DB.workoutLog, measurements: DB.measurements, waterLog: DB.waterLog,
-      cargaLog: DB.cargaLog, cardioLog: DB.cardioLog, gymLog: DB.gymLog, gymMinutes: DB.gymMinutes,
+      cargaLog: DB.cargaLog, setLog: DB.setLog, cardioLog: DB.cardioLog, gymLog: DB.gymLog, gymMinutes: DB.gymMinutes,
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -10253,6 +10714,7 @@ function setupMenu() {
       DB.measurements = data.measurements || [];
       DB.waterLog = data.waterLog || {};
       DB.cargaLog = data.cargaLog || [];
+      if (data.setLog) { DB.setLog = data.setLog; setDirty.clear(); storageSetWithRetry(SET_KEY, JSON.stringify(DB.setLog)); }
       DB.cardioLog = data.cardioLog || [];
       DB.gymLog = data.gymLog || [];
       if (data.gymMinutes) DB.gymMinutes = data.gymMinutes;
@@ -10273,7 +10735,26 @@ document.addEventListener('input', e => {
 
 
   setupMenu();
-  loadDBFromStorage().then(function(){ renderAll(); });
+  setupSets();
+  const pronto = loadDBFromStorage().then(function(){ renderAll(); });
+  let primeiraVez = true;
+
+  // usado pela tela Hoje
+  window.treinoResumo = async function(data){
+    await pronto;
+    if (!primeiraVez) { await window.recarregar(loadDBFromStorage); renderAll(); }
+    primeiraVez = false;
+    const wd = new Date(data + 'T00:00:00').getDay();
+    const dia = ((DB.plan && DB.plan.days) || []).find(d => d.weekday === wd) || null;
+    const g = gymEntryFor(data);
+    return {
+      dia: dia && { focus: dia.focus, total: dia.groups.reduce((t, x) => t + x.exercises.length, 0) },
+      series: (DB.setLog || []).filter(s => s.date === data).reduce((t, s) => t + s.sets.length, 0),
+      treinou: g ? (g.minutes || 60) : 0,
+      cardio: (DB.cardioLog || []).filter(c => c.date === data).reduce((t, c) => t + (Number(c.minutes) || 0), 0),
+      sessao: !!SESS,
+    };
+  };
 };
 
 window.init_ideias = function(){
@@ -11624,20 +12105,7 @@ window.init_faculdade = function(){
   const MIAS = [ { hosp:'Htal Borda', esp:'Psiquiatría', curIni:'2026-10-05' } ];
   function dmy(iso){ const [y,m,d]=iso.split('-'); return d+'/'+m; }
   const escCort = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  // ===== Provas (parciais, recuperatorios e finais) — mesmas datas da Agenda =====
-  const EXAMES = [
-    { d:'2026-08-28', ti:'PARCIAL — Respiratorio', m:'b' },
-    { d:'2026-09-07', ti:'1er PARCIAL Farmacología II', m:'f' },
-    { d:'2026-09-16', ti:'PARCIAL — Cardiovascular', m:'b' },
-    { d:'2026-10-07', ti:'PARCIAL — Digestivo', m:'b' },
-    { d:'2026-10-19', ti:'2do PARCIAL Farmacología II', m:'f' },
-    { d:'2026-11-04', ti:'PARCIAL — Renal, Endocrino y Metabolismo', m:'b' },
-    { d:'2026-11-16', ti:'3er PARCIAL Farmacología II', m:'f' },
-    { d:'2026-12-01', ti:'PARCIAL — Sangre y Colagenopatías', m:'b' },
-    { d:'2026-12-09', ti:'FINAL Farmacología II — opción 1', m:'f', fin:true },
-    { d:'2026-10-30', ti:'FINAL — Psiquiatría', m:'p', fin:true },
-    { d:'2026-12-28', ti:'Segundo Final de Medicina Interna B', m:'b', fin:true },
-  ];
+  const EXAMES = EXAMES_UBA;
   function renderExamenes(){
     const el = document.getElementById('cortExamList');
     if(!el) return;

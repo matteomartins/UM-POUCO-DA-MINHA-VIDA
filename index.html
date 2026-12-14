@@ -1776,9 +1776,16 @@
   #view-faculdade .fac-addpend.in{ background:var(--fac-brand); color:#fff; border-color:var(--fac-brand); cursor:default; }
   #view-faculdade .fac-vid > .fac-addpend{ align-self:flex-start; margin-top:1px; }
   #view-faculdade .fac-cols.fac-quatro{ grid-template-columns:repeat(4,minmax(0,1fr)); margin:-10px -14px; }
-  #view-faculdade .fac-tres .fac-todo .fac-fontes{ font-size:12px; margin:7px 0 6px; }
-  #view-faculdade .fac-tres .fac-sub{ border-left:2px solid var(--fac-line); padding-left:9px; margin-left:2px; }
-  #view-faculdade .fac-tres .fac-sub .fac-fontes{ padding:1px 0; }
+  /* o completo é o título da coluna; as partes são subitens, com as páginas alinhadas à direita */
+  #view-faculdade .fac-quatro .fac-fontes{ display:block; margin:0; }
+  #view-faculdade .fac-quatro .fac-fontes > span{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:0; }
+  #view-faculdade .fac-quatro .fac-todo{ margin:12px 0 7px; padding-bottom:8px; border-bottom:1px solid var(--fac-line); }
+  #view-faculdade .fac-quatro .fac-todo .fac-fontes a{ font-size:15px; font-weight:800; }
+  #view-faculdade .fac-quatro .fac-sub .fac-fontes > span{ padding:3px 0; }
+  #view-faculdade .fac-quatro .fac-sub .fac-fontes a{ font-size:11.5px; font-weight:500; color:inherit; }
+  #view-faculdade .fac-quatro .fac-fontes small{ font-weight:500; font-size:10px; white-space:nowrap; }
+  #view-faculdade .fac-quatro .fac-col-h{ white-space:nowrap; }
+  @media (max-width:800px) and (min-width:641px){ #view-faculdade .fac-cols.fac-quatro{ grid-template-columns:repeat(2,minmax(0,1fr)); } #view-faculdade .fac-quatro .fac-col{ border-left:none; border-top:1px solid var(--fac-line); } #view-faculdade .fac-quatro .fac-col:nth-child(even){ border-left:1px solid var(--fac-line); } }
   #view-faculdade .fac-col.meu .fac-col-h{ background:#f7dfe2; color:#8a2432; }
   #view-faculdade .fac-col.fer .fac-col-h{ background:#dff0e3; color:#23603a; }
   #view-faculdade .fac-fontes{ display:flex; flex-wrap:wrap; row-gap:2px; margin-top:2px; font-size:11px; line-height:1.6; }

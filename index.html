@@ -3979,6 +3979,25 @@
     background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 30%,rgba(190,215,255,.75) 50%,rgba(255,200,230,.55) 70%,transparent); animation:fxVarre 1.25s cubic-bezier(.3,.6,.3,1) forwards; }
   @keyframes fxVarre{ to{ transform:translateX(360%) skewX(-18deg); } }
   .fx-borda{ box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 30px 70px rgba(80,70,200,.22) !important; transition:box-shadow .6s; }
+
+  /* ---------- pendências no mesmo desenho das janelas novas ---------- */
+  #pendPanel#pendPanel .pend-panel-head{ padding:22px 22px 8px; font-size:30px; font-weight:800; letter-spacing:-.05em; border:0; }
+  #pendPanel#pendPanel .pend-panel-head button{ width:36px; height:36px; border-radius:50%; background:rgba(0,0,0,.06); font-size:14px; color:#1d1d1f; }
+  #pendPanel#pendPanel .pend-grp-t{ display:flex; align-items:center; gap:9px; margin:18px 2px 10px; font-size:14px; letter-spacing:-.01em; text-transform:none; color:#1d1d1f; }
+  #pendPanel#pendPanel .pend-grp-t::before{ content:""; width:9px; height:9px; border-radius:3px; background:var(--accent); }
+  #pendPanel#pendPanel .pend-add-inp{ border-radius:999px; padding:11px 18px; }
+  #pendPanel#pendPanel .pend-add-btn{ width:42px; height:42px; border-radius:50%; font-size:20px; font-weight:700; box-shadow:0 8px 16px color-mix(in srgb,var(--accent) 32%,transparent); transition:transform .3s cubic-bezier(.3,2,.5,1); }
+  #pendPanel#pendPanel .pend-add-btn:hover{ transform:scale(1.12) rotate(90deg); }
+  #pendPanel#pendPanel .pend-row{ margin-top:8px; padding:12px 12px 12px 14px; border:0; border-radius:20px; background:#fff; box-shadow:0 4px 14px rgba(0,0,0,.06); transition:transform .3s cubic-bezier(.3,1.7,.5,1); }
+  #pendPanel#pendPanel .pend-row:hover{ transform:translateX(-4px); }
+  #pendPanel#pendPanel .pend-row.done{ background:rgba(255,255,255,.55); box-shadow:none; }
+  #pendPanel#pendPanel .pend-row[data-subj]{ padding-left:14px; border:0; box-shadow:inset 4px 0 0 var(--accent), 0 4px 14px rgba(0,0,0,.06); }
+  #pendPanel#pendPanel .pend-row-txt{ font-weight:600; }
+  #pendPanel#pendPanel .pend-row-acts{ gap:4px; }
+  #pendPanel#pendPanel .pend-row-acts button{ width:30px; height:30px; padding:0; border-radius:50%; background:#f2f2f6; font-size:12.5px; }
+  #pendPanel#pendPanel .pend-panel-foot{ display:none; }
+  #pendSchedBox .pend-sched-card{ border-radius:30px; padding:24px; }
+  #pendSchedBox .pend-sched-title{ color:#1d1d1f; font-size:22px; font-weight:800; letter-spacing:-.04em; }
 </style>
 <script>
 function showToast(msg){

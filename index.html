@@ -2931,87 +2931,93 @@
   .nv .ag-novo:hover{ transform:translateY(-3px); }
   .ag-novo svg{ width:20px; height:20px; }
 
-  .ag-tela{ display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; align-items:start; }
-  .ag-lado{ display:flex; flex-direction:column; gap:16px; min-width:0; }
-  /* cuadrimestre: seis meses */
-  .ag-meses{ display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; align-content:start; min-width:0; }
-  .n-cartao.ag-mesc{ padding:16px 12px 12px; }
-  .ag-mesc .n-cab{ margin-bottom:8px; }
-  .ag-7{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; }
-  .ag-7 em{ font-style:normal; text-align:center; font-size:10px; font-weight:800; color:var(--muted); padding-bottom:3px; }
-  .nv .ag-d{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; height:42px; min-width:0; padding:0; border-radius:11px; background:#f7f7fa; transition:transform .25s cubic-bezier(.3,1.9,.5,1), box-shadow .25s; }
-  .nv .ag-d:hover{ transform:scale(1.14); box-shadow:0 8px 16px color-mix(in srgb,var(--accent) 24%,transparent); }
-  .nv .ag-d.fds{ background:transparent; }
-  .nv .ag-d.prova{ background:#ffe3e9; }
-  .nv .ag-d.hoje b{ color:var(--accent); }
-  .nv .ag-d.sel, .nv .ag-d.alvo{ background:var(--accent); color:#fff; }
-  .nv .ag-d.sel b{ color:#fff; }
-  .ag-d b{ font-size:12.5px; font-weight:800; line-height:1; }
-  .ag-d > span{ display:flex; flex-direction:column; gap:1.5px; width:100%; padding:0 5px; min-height:9px; }
-  .ag-d u{ display:block; height:3px; border-radius:3px; text-decoration:none; }
-  .ag-d.sel u{ box-shadow:0 0 0 1px rgba(255,255,255,.8); }
-  .ag-verao .ag-nota{ margin:0 0 4px; }
-  .ag-logo > i{ flex:0 0 8px; align-self:stretch; border-radius:6px; background:var(--c); }
-  .ag-ev.cursada{ display:flex; gap:10px; padding:10px 12px; border-radius:16px; background:color-mix(in srgb,var(--c) 9%,#fff); box-shadow:inset 4px 0 0 var(--c); }
+  .ag-tela{ display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:16px; align-items:start; }
+  .ag-col{ min-width:0; }
+  .ag-lado{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .nv .ag-mais{ width:100%; min-height:42px; margin-top:10px; border-radius:12px; font-size:13px; font-weight:700; color:var(--accent); background:#fff; box-shadow:inset 0 0 0 1px var(--linha); }
+  .nv .ag-mais:hover{ background:color-mix(in srgb,var(--accent) 8%,#fff); }
 
-  /* chegando */
-  .nv .ag-logo{ display:flex; align-items:center; gap:12px; width:100%; min-width:0; margin-top:6px; padding:9px 12px; border-radius:16px; text-align:left; background:color-mix(in srgb,var(--c) 9%,#fff); transition:transform .25s cubic-bezier(.3,1.7,.5,1); }
-  .nv .ag-logo:hover{ transform:translateX(4px); }
-  .ag-logo b{ flex:0 0 46px; display:flex; flex-direction:column; align-items:center; line-height:1; font-size:11px; font-weight:800; color:var(--c); }
-  .ag-logo b em{ font-style:normal; font-size:24px; letter-spacing:-.04em; }
-  .ag-logo span{ min-width:0; font-size:13px; font-weight:700; line-height:1.3; overflow-wrap:anywhere; }
-  .ag-logo small{ display:block; font-size:11.5px; font-weight:600; color:var(--muted); }
-  .nv .ag-logo.ja{ background:var(--c); color:#fff; }
-  .ag-logo.ja b, .ag-logo.ja small{ color:rgba(255,255,255,.85); }
+  /* mensal: a lista dos dias */
+  .ag-duas{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
+  .ag-lista{ min-width:0; padding:4px 14px 6px; border-radius:18px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.045); }
+  .ag-lista h3{ margin:0; padding:12px 0 7px; font-size:15px; font-weight:800; letter-spacing:-.02em; border-bottom:1px solid var(--linha); }
+  .ag-lista h3 small{ font-weight:600; color:var(--muted); }
+  .ag-dc{ display:flex; align-items:center; gap:12px; min-height:41px; padding:5px 0; border-bottom:1px solid #f0f0f3; }
+  .ag-dc:last-child{ border-bottom:0; }
+  .ag-dc.semana{ border-top:1px solid #d9d9e0; margin-top:-1px; }
+  .ag-dc.fds{ background:#f8f8fb; margin:0 -14px; padding-left:14px; padding-right:14px; }
+  .ag-dc.achado, .ag-dc.alvo{ background:color-mix(in srgb,var(--accent) 12%,#fff); }
+  .ag-quando{ flex:0 0 62px; display:flex; align-items:baseline; gap:6px; }
+  .ag-quando strong{ min-width:24px; font-size:17px; font-weight:800; letter-spacing:-.03em; text-align:right; }
+  .ag-quando small{ font-size:11.5px; font-weight:600; color:var(--muted); }
+  .ag-dc.hoje .ag-quando strong, .ag-dc.hoje .ag-quando small{ color:var(--accent); font-weight:800; }
+  .ag-its{ flex:1; min-width:0; display:flex; flex-wrap:wrap; gap:3px 16px; }
+  .nv .ag-it{ display:flex; align-items:baseline; gap:7px; max-width:100%; min-width:0; padding:3px 6px; margin-left:-6px; border-radius:7px; text-align:left; font-size:13px; font-weight:600; line-height:1.35; }
+  .nv .ag-it:hover{ background:color-mix(in srgb,var(--c) 10%,#fff); }
+  .nv .ag-it.passou{ opacity:.45; }
+  .ag-it u{ flex:0 0 7px; align-self:center; width:7px; height:7px; border-radius:50%; background:var(--c); text-decoration:none; }
+  .ag-it i{ flex:0 0 auto; font-style:normal; font-weight:800; font-size:12px; color:var(--muted); }
+  .ag-it span{ min-width:0; overflow-wrap:anywhere; }
+  .ag-it small{ font-size:11.5px; font-weight:500; color:var(--muted); }
+  .nv .ag-mini-b{ flex:0 0 26px; width:26px; height:26px; border-radius:50%; font-size:15px; font-weight:600; color:#b4b4bc; }
+  .nv .ag-mini-b:hover{ background:var(--accent); color:#fff; }
 
-  .ag-data{ display:flex; align-items:center; gap:14px; margin-bottom:14px; }
-  .ag-data strong{ font-size:64px; font-weight:800; letter-spacing:-.06em; line-height:.9; color:var(--accent); }
-  .ag-data b{ display:block; font-size:17px; font-weight:800; letter-spacing:-.02em; }
-  .ag-data small{ display:block; font-size:13px; font-weight:600; color:var(--muted); }
-  .ag-evs{ display:flex; flex-direction:column; gap:6px; min-width:0; }
-  .ag-dia .ag-evs{ max-height:430px; overflow-y:auto; scrollbar-width:thin; }
-  .nv .ag-ev{ display:flex; align-items:flex-start; gap:10px; width:100%; min-width:0; padding:10px 12px; border-radius:16px; text-align:left; background:color-mix(in srgb,var(--c) 9%,#fff); box-shadow:inset 4px 0 0 var(--c); transition:transform .25s cubic-bezier(.3,1.7,.5,1); }
-  .nv .ag-ev:hover{ transform:translateX(4px); }
-  .nv .ag-ev.passou{ opacity:.45; }
-  .ag-hora{ flex:0 0 40px; font-size:12.5px; font-weight:800; color:var(--c); line-height:1.45; }
-  .ag-txt{ min-width:0; }
-  .ag-txt b{ display:block; font-size:13.5px; font-weight:700; line-height:1.3; overflow-wrap:anywhere; }
-  .ag-txt small{ display:block; margin-top:1px; font-size:11.5px; font-weight:600; color:var(--muted); overflow-wrap:anywhere; }
-  .nv .ag-mais{ width:100%; min-height:44px; margin-top:10px; border-radius:16px; font-size:13.5px; font-weight:800; color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,#fff); transition:background .25s, color .25s; }
-  .nv .ag-mais:hover{ background:var(--accent); color:#fff; }
+  /* cuadrimestre: escolha do mês */
+  .ag-setas{ display:flex; align-items:center; gap:8px; }
+  .ag-setas b{ min-width:150px; text-align:center; }
+  .nv .ag-setas button{ width:32px; height:32px; border-radius:50%; font-size:18px; font-weight:700; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.07); }
+  .nv .ag-setas button:disabled{ opacity:.3; }
+  .ag-meses{ display:flex; flex-wrap:wrap; gap:8px 22px; margin:0 0 10px; }
+  .ag-meses > div{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+  .ag-meses small{ margin-right:4px; font-size:12px; font-weight:800; color:var(--muted); }
+  .nv .ag-meses button{ height:32px; padding:0 13px; border-radius:9px; font-size:13px; font-weight:700; text-transform:capitalize; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.06); }
+  .nv .ag-meses button.sel{ background:var(--accent); color:#fff; box-shadow:none; }
+  .ag-verao{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; margin:0 0 10px; font-size:12.5px; font-weight:700; }
+  .ag-verao > b{ color:var(--muted); }
+  .ag-verao span{ display:flex; align-items:center; gap:6px; }
+  .ag-verao u{ width:9px; height:9px; border-radius:3px; background:var(--c); text-decoration:none; }
+  .ag-verao small{ font-weight:500; color:var(--muted); }
+  .nv .ag-verao button{ font-size:12.5px; font-weight:800; color:var(--accent); }
+
+  /* cuadrimestre: o mês inteiro, escrito */
+  .ag-mes{ overflow:hidden; border-radius:16px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.06); }
+  .ag-semana, .ag-cels{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.55fr)); }
+  .ag-semana span{ padding:9px 8px 7px; font-size:11.5px; font-weight:700; color:var(--muted); border-bottom:1px solid #e6e6ea; }
+  .ag-cels{ grid-auto-rows:minmax(max(96px, calc((100vh - 300px) / 5)), auto); gap:1px; background:#e9e9ee; }
+  .ag-d{ display:flex; flex-direction:column; gap:3px; min-width:0; padding:5px 5px 7px; background:#fff; cursor:pointer; }
+  .ag-fora{ background:#fafafb; }
+  .ag-d.fds{ background:#fafafc; }
+  .ag-d:hover{ background:#f6f6fd; }
+  .ag-d.alvo{ background:color-mix(in srgb,var(--accent) 14%,#fff); }
+  .ag-d > b{ align-self:flex-start; min-width:22px; height:22px; display:flex; align-items:center; justify-content:center; border-radius:999px; font-size:12.5px; font-weight:700; }
+  .ag-d > b small{ display:none; }
+  .ag-d.hoje > b{ background:var(--accent); color:#fff; }
+  .ag-d.prova{ background:#fff0f3; }
+  .nv .ag-pl, .ag-pl{ display:block; width:100%; min-width:0; padding:3px 6px; border-radius:5px; text-align:left; font-size:11.5px; font-weight:600; line-height:1.3; overflow-wrap:anywhere; background:color-mix(in srgb,var(--c) 11%,#fff); box-shadow:inset 3px 0 0 var(--c); }
+  .ag-pl i{ font-style:normal; font-weight:800; }
+
+  /* lado da lista */
+  .ag-lado .n-cartao{ border-radius:18px; padding:16px; }
+  .nv .ag-logo{ display:flex; align-items:center; gap:10px; width:100%; min-width:0; padding:8px 0; text-align:left; border-bottom:1px solid var(--linha); }
+  .ag-logo b{ flex:0 0 42px; display:flex; flex-direction:column; align-items:center; line-height:1.05; font-size:11px; font-weight:700; color:var(--c); }
+  .ag-logo b em{ font-style:normal; font-size:19px; font-weight:800; }
+  .ag-logo span{ min-width:0; font-size:13px; font-weight:600; line-height:1.3; overflow-wrap:anywhere; }
+  .ag-logo small{ display:block; font-size:11.5px; color:var(--muted); }
+  .ag-depois > div:last-child{ max-height:300px; overflow-y:auto; scrollbar-width:thin; }
   .ag-rc{ display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--linha); }
   .ag-rc > div{ flex:1; min-width:0; }
   .ag-rc b{ display:block; font-size:13.5px; font-weight:700; overflow-wrap:anywhere; }
   .ag-rc small{ display:block; font-size:11.5px; font-weight:600; color:var(--muted); }
-  .nv .ag-rc button{ min-width:32px; height:32px; padding:0 8px; border-radius:999px; font-size:12px; font-weight:800; color:var(--muted); background:var(--fraco); }
+  .nv .ag-rc button{ min-width:30px; height:30px; padding:0 8px; border-radius:999px; font-size:12px; font-weight:800; color:var(--muted); background:var(--fraco); }
   .nv .ag-rc button.certeza{ background:#d70015; color:#fff; }
 
-  /* mensal: a lista de dias em colunas */
-  .ag-col{ min-width:0; }
-  .ag-grade{ display:grid; grid-template-columns:repeat(auto-fill,minmax(208px,1fr)); gap:10px; }
-  .ag-dc{ display:flex; flex-direction:column; gap:8px; min-width:0; padding:10px; border-radius:20px; background:rgba(255,255,255,.9); box-shadow:0 4px 16px rgba(0,0,0,.055), inset 0 0 0 1px rgba(0,0,0,.045); transition:transform .3s cubic-bezier(.3,1.7,.5,1), box-shadow .3s; }
-  .ag-dc:hover{ transform:translateY(-3px); box-shadow:0 14px 28px color-mix(in srgb,var(--accent) 16%,transparent), inset 0 0 0 1px color-mix(in srgb,var(--accent) 26%,transparent); }
-  .ag-dc.fds{ background:#f3f3fc; }
-  .ag-dc.prova{ background:#ffeef2; }
-  .ag-dc.hoje{ box-shadow:inset 0 0 0 2.5px var(--accent), 0 14px 30px color-mix(in srgb,var(--accent) 22%,transparent); }
-  .ag-dc.achado, .ag-dc.alvo{ transform:scale(1.04); box-shadow:inset 0 0 0 3px var(--accent), 0 16px 32px color-mix(in srgb,var(--accent) 30%,transparent); }
-  .ag-dc > header{ display:flex; align-items:center; gap:8px; }
-  .ag-dc > header strong{ min-width:34px; font-size:29px; font-weight:800; letter-spacing:-.06em; line-height:1; text-align:center; }
-  .ag-dc.hoje > header strong{ color:var(--accent); }
-  .ag-dc > header > div{ flex:1; min-width:0; line-height:1.15; }
-  .ag-dc > header b{ display:block; font-size:12.5px; font-weight:800; text-transform:capitalize; }
-  .ag-dc > header small{ display:block; font-size:11px; font-weight:700; color:var(--muted); }
-  .nv .ag-dc > header button{ flex:0 0 28px; width:28px; height:28px; border-radius:50%; font-size:15px; font-weight:800; color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,#fff); transition:background .2s, color .2s; }
-  .nv .ag-dc > header button:hover{ background:var(--accent); color:#fff; }
-  .ag-its{ display:flex; flex-direction:column; gap:4px; }
-  .nv .ag-it{ display:flex; align-items:flex-start; gap:6px; width:100%; min-width:0; padding:5px 8px; border-radius:11px; text-align:left; font-size:12px; font-weight:700; line-height:1.35; background:color-mix(in srgb,var(--c) 11%,#fff); box-shadow:inset 3px 0 0 var(--c); }
-  .nv .ag-it:hover{ background:color-mix(in srgb,var(--c) 22%,#fff); }
-  .nv .ag-it.passou{ opacity:.45; }
-  .ag-it i{ flex:0 0 auto; font-style:normal; font-weight:800; color:var(--c); }
-  .ag-it span{ min-width:0; overflow-wrap:anywhere; }
-  .ag-it small{ display:block; font-size:10.5px; font-weight:600; color:var(--muted); }
-  .ag-depois > div:last-child{ max-height:320px; overflow-y:auto; scrollbar-width:thin; }
-
+  /* janelas */
+  .ag-evs{ display:flex; flex-direction:column; gap:6px; min-width:0; margin-top:8px; }
+  .n-fundo .ag-ev{ display:flex; align-items:flex-start; gap:10px; width:100%; min-width:0; padding:10px 12px; border-radius:12px; text-align:left; background:color-mix(in srgb,var(--c) 9%,#fff); box-shadow:inset 4px 0 0 var(--c); }
+  .ag-hora{ flex:0 0 40px; font-size:12.5px; font-weight:800; color:var(--c); line-height:1.45; }
+  .ag-txt{ min-width:0; }
+  .ag-txt b{ display:block; font-size:13.5px; font-weight:700; line-height:1.3; overflow-wrap:anywhere; }
+  .ag-txt small{ display:block; margin-top:1px; font-size:11.5px; font-weight:600; color:var(--muted); overflow-wrap:anywhere; }
   .ag-previa{ margin:14px 0 0; font-size:20px; font-weight:800; letter-spacing:-.03em; }
   .ag-nota{ margin:12px 0 0 4px; font-size:12.5px; font-weight:600; color:var(--muted); }
   .ag-pends{ max-height:96px; overflow-y:auto; }
@@ -3021,29 +3027,28 @@
   .n-fundo .ag-fim button.certeza{ background:#d70015; color:#fff; }
   .n-fundo .n-janela-corpo > .n-seg{ align-self:flex-start; }
 
-  @media(min-width:961px) and (max-width:1400px){ .ag-tela{ grid-template-columns:minmax(0,1fr) 270px; } .ag-grade{ grid-template-columns:repeat(auto-fill,minmax(186px,1fr)); } }
-  /* no computador os dias e os meses esticam para ocupar a tela */
-  @media(min-width:961px){
-    .ag-grade{ grid-auto-rows:minmax(max(96px, calc((100vh - 240px) / 5)), auto); }
-    .ag-meses{ grid-template-columns:repeat(3,minmax(0,1fr)); }
-    .nv .ag-d{ height:clamp(34px, calc((100vh - 350px) / 12), 58px); }
-  }
-  @media(max-width:960px){
-    .ag-tela{ grid-template-columns:minmax(0,1fr); }
-  }
+  @media(max-width:1199px){ .ag-duas{ grid-template-columns:minmax(0,1fr); } }
+  @media(max-width:960px){ .ag-tela{ grid-template-columns:minmax(0,1fr); } }
   @media(max-width:640px){
     #view-agenda.app-view.nv-view{ padding-top:74px; }
     .ag-barra{ gap:10px; }
     .ag-barra .n-nome{ font-size:40px; margin-right:auto; }
     .ag-periodo{ order:3; width:100%; justify-content:space-between; margin:0; }
-    .ag-periodo:empty{ display:none; }
+    .ag-setas{ width:100%; justify-content:space-between; }
     .ag-vistas{ order:4; width:100%; }
     .nv .ag-vistas button{ flex:1; padding:0 6px; }
     .nv .ag-novo{ width:46px; height:46px; padding:0; justify-content:center; }
     .ag-novo span{ display:none; }
-    .ag-dia .ag-evs{ max-height:none; }
-    .ag-grade{ grid-template-columns:minmax(0,1fr); gap:8px; }
-    .nv .ag-it{ font-size:13.5px; padding:7px 10px; }
+    .nv .ag-it{ font-size:13.5px; }
+    .ag-meses > div{ width:100%; }
+    /* no celular o mês vira lista: só os dias que têm alguma coisa, por extenso */
+    .ag-semana{ display:none; }
+    .ag-cels{ display:block; background:none; }
+    .ag-fora, .ag-d.vazio{ display:none; }
+    .ag-d{ padding:10px 12px; border-bottom:1px solid var(--linha); }
+    .ag-d > b{ border-radius:8px; padding:0 8px; }
+    .ag-d > b small{ display:inline; margin-left:5px; font-weight:600; }
+    .nv .ag-pl, .ag-pl{ font-size:13px; padding:6px 9px; }
   }
 
   /* ---------- financeiro ---------- */
@@ -3974,13 +3979,7 @@
   @media(max-width:420px){ #nav{ padding:0 10px; gap:8px; } #nav .nav-acts{ gap:5px; } #nav .nav-acts button{ height:36px; min-width:36px; padding:0 8px; } #nav .nav-logo{ gap:7px; } #nav .nav-logo i{ font-size:27px; } #nav .nav-logo b:first-child{ font-size:17px; } #nav .nav-logo b:last-child{ font-size:10px; } }
   @media(max-width:359px){ #nav .nav-logo i{ display:none; } }
 
-  /* ---------- efeitos de vidro ao rolar ---------- */
   html.fx-ligado .hj-card, html.fx-ligado .app-tile{ animation:none !important; }
-  .fx-reflexo{ position:absolute; inset:0; overflow:hidden; border-radius:inherit; pointer-events:none; z-index:5; }
-  .fx-reflexo::before{ content:""; position:absolute; top:-30%; bottom:-30%; left:0; width:42%; transform:translateX(-140%) skewX(-18deg);
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 30%,rgba(190,215,255,.75) 50%,rgba(255,200,230,.55) 70%,transparent); animation:fxVarre 1.25s cubic-bezier(.3,.6,.3,1) forwards; }
-  @keyframes fxVarre{ to{ transform:translateX(360%) skewX(-18deg); } }
-  .fx-borda{ box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 30px 70px rgba(80,70,200,.22) !important; transition:box-shadow .6s; }
 
   /* ---------- pendências no mesmo desenho das janelas novas ---------- */
   #pendPanel#pendPanel .pend-panel-head{ padding:22px 22px 8px; font-size:30px; font-weight:800; letter-spacing:-.05em; border:0; }
@@ -4000,6 +3999,11 @@
   #pendPanel#pendPanel .pend-panel-foot{ display:none; }
   #pendSchedBox .pend-sched-card{ border-radius:30px; padding:24px; }
   #pendSchedBox .pend-sched-title{ color:#1d1d1f; font-size:22px; font-weight:800; letter-spacing:-.04em; }
+
+  /* o topo tem fundo: o que rola passa por baixo sem se misturar com o nome */
+  #nav::before{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0; background:rgba(245,245,247,.9); -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); box-shadow:0 1px 0 rgba(0,0,0,.07); transition:opacity .2s; }
+  body.rolou #nav::before{ opacity:1; }
+  @media(max-width:860px){ #nav{ background:none; } }
 </style>
 <script>
 function showToast(msg){
@@ -5092,60 +5096,16 @@ document.addEventListener('pointermove', e => {
   c.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }, { passive:true });
 
-// ---------- efeitos de vidro: os painéis entram girando e ganhando foco, e saem afundando ----------
+// ---------- efeito ao chegar: um aparecer curto e limpo, uma vez só ----------
+// (nada borrado, torto ou voando: o que está na tela fica sempre nítido)
 (function(){
   if(document.getElementById('semanim') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('fx-ligado');
-  const BLOCOS = '#home.show :is(.hj-card, .app-tile), .app-view.show :is(.n-cartao, .ag-dc, .n-carteiras, .n-atalhos, .n-fichas, .n-esportes, .n-medidas, .card:not(.card-plan), .ledger-block, .info-bar, .balance-card, .flipboard-card, .ideias-col, .wex, .day-card, .fac-clase, .vr-opt, .vr-plan, .fac-app, details.grd, .nutri-box, .water-block, .pg-sec, .pg-mes)';
-  const SUAVE = 'cubic-bezier(.16,1,.3,1)', MOLA = 'cubic-bezier(.3,1.55,.5,1)';
-  let lista = [], pedido = false;
-  // posição sem contar o deslocamento do próprio efeito
-  const altura = el => { let y = 0; for(let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
+  const BLOCOS = '#home.show :is(.hj-card, .app-tile), .app-view.show:not(#view-agenda) :is(.n-cartao, .n-carteiras, .n-atalhos, .n-fichas, .n-esportes, .n-medidas, .card:not(.card-plan), .ledger-block, .info-bar, .balance-card, .flipboard-card, .ideias-col, .wex, .day-card, .fac-clase, .vr-opt, .vr-plan, .fac-app, details.grd, .nutri-box, .water-block, .pg-sec, .pg-mes)';
+  const SUAVE = 'cubic-bezier(.16,1,.3,1)';
   const entre = v => v < 0 ? 0 : v > 1 ? 1 : v;
 
-  function pinta(){
-    pedido = false;
-    const vh = innerHeight, vw = document.documentElement.clientWidth, y = scrollY;
-    const sobra = document.documentElement.scrollHeight - vh - y;
-    const fim = entre(1 - sobra / (vh * .3));               // no fim da página tudo termina de chegar
-    const med = lista.map(el => {
-      if(!el.isConnected) return null;
-      let x = 0; for(let e = el; e; e = e.offsetParent) x += e.offsetLeft;
-      return { topo: altura(el) - y, h: el.offsetHeight, meio: x + el.offsetWidth / 2, largo: el.offsetWidth > vw * .6 };
-    });
-    lista.forEach((el, i) => {
-      const m = med[i]; if(!m) return;
-      const entra = Math.max(entre((vh - m.topo) / (vh * .48)), fim);
-      const sai = y > 4 ? entre((vh * .34 - (m.topo + m.h)) / (vh * .34)) : 0;
-      const chave = entra.toFixed(3) + '|' + sai.toFixed(3);
-      if(el._fx === chave) return;
-      el._fx = chave;
-      const s = el.style;
-      if(entra >= 1 && sai <= 0){ s.transform = s.opacity = s.filter = s.transformOrigin = ''; return; }
-      if(sai > 0){
-        s.transformOrigin = '50% 0';
-        s.transform = `perspective(1100px) translateY(${(sai * 60).toFixed(1)}px) rotateX(${(sai * 26).toFixed(2)}deg) scale(${(1 - .18 * sai).toFixed(4)})`;
-        s.opacity = (1 - .85 * sai).toFixed(3); s.filter = `blur(${(sai * 10).toFixed(1)}px)`;
-        return;
-      }
-      const q = 1 - Math.pow(1 - entra, 3), f = 1 - q;
-      const lado = m.largo ? 0 : (m.meio < vw / 2 ? -1 : 1);
-      s.transformOrigin = '50% 100%';
-      s.transform = `perspective(1100px) translate3d(${(lado * 140 * f).toFixed(1)}px, ${(170 * f).toFixed(1)}px, 0) rotateX(${(-38 * f).toFixed(2)}deg) rotateY(${(lado * -16 * f).toFixed(2)}deg) scale(${(.74 + .26 * q).toFixed(4)})`;
-      s.opacity = (.05 + .95 * q).toFixed(3); s.filter = `blur(${(16 * f).toFixed(1)}px)`;
-    });
-    // o título fica para trás e encolhe
-    const h = document.querySelector('.app-view.show .n-heroi > div:first-child, #home.show .dash-hero > div:first-child');
-    if(h){
-      const t = Math.min(y, 320);
-      h.style.transform = t ? `translateY(${t * .42}px) scale(${1 - t / 1300})` : '';
-      h.style.opacity = t ? Math.max(0, 1 - t / 260) : '';
-      h.style.filter = t > 20 ? `blur(${(t - 20) / 40}px)` : ''; h.style.transformOrigin = '0 50%';
-    }
-  }
-  const agenda = () => { if(!pedido){ pedido = true; requestAnimationFrame(pinta); setTimeout(() => { if(pedido) pinta(); }, 120); } };
-
-  // quando um painel chega: reflexo passando no vidro, peças pulando para o lugar, números contando
+  // números contando e barras enchendo na primeira vez que o painel aparece
   function contar(b){
     const no = b.firstChild; if(!no || no.nodeType !== 3) return;
     const certo = no.nodeValue, m = certo.trim().match(/^([+−-]?)(\d{1,3}(?:\.\d{3})*|\d+)(,\d+)?$/);
@@ -5156,65 +5116,49 @@ document.addEventListener('pointermove', e => {
     let ultimo = certo;
     (function passo(t){
       if(!no.isConnected || no.nodeValue !== ultimo) return;   // a tela foi redesenhada
-      const p = entre((t - t0) / 1100), v = alvo * (1 - Math.pow(1 - p, 4));
+      const p = entre((t - t0) / 700), v = alvo * (1 - Math.pow(1 - p, 4));
       ultimo = p >= 1 ? certo : m[1] + v.toLocaleString('pt-BR', { minimumFractionDigits:casas, maximumFractionDigits:casas });
       no.nodeValue = ultimo;
       if(p < 1) requestAnimationFrame(passo);
     })(t0);
   }
-  function festa(el){
-    const r = document.createElement('span'); r.className = 'fx-reflexo'; r.setAttribute('aria-hidden', 'true');
-    if(getComputedStyle(el).position === 'static') el.style.position = 'relative';
-    el.append(r); el.classList.add('fx-borda');
-    setTimeout(() => { r.remove(); el.classList.remove('fx-borda'); }, 1400);
-    const anima = (sel, quadros, dur, passo, curva) => [...el.querySelectorAll(sel)].slice(0, 70).forEach((x, i) =>
-      x.animate(quadros, { duration:dur, delay:140 + i * passo, easing:curva || MOLA, fill:'backwards' }));
-    anima('.n-prato, .n-bolha, .hj-pend > *, .n-item, .n-bloco, .n-etiqueta, .n-carteira, .n-atalho, .n-mov, .n-ficha-dia, .n-serie, .n-esporte, .n-medida, .n-diaok', [{ opacity:0, translate:'0 50px', scale:'.4' }, { opacity:1, translate:'0 0', scale:'1' }], 750, 60);
-    anima('.n-macro, .n-exerc, .n-trio > div, .n-numeros > div, .n-ficha dl > div, .n-mapa-linha, .n-linha', [{ opacity:0, translate:'-40px 0' }, { opacity:1, translate:'0 0' }], 800, 70, SUAVE);
-    anima('.n-col i, .n-mescol i', [{ scale:'1 0' }, { scale:'1 1' }], 900, 26);
-    anima('.n-trilho i', [{ width:'0%' }, {}], 1200, 90, SUAVE);
-    anima('.n-roda .valor, .n-dia circle.v, .n-louca circle.v', [{ strokeDashoffset:'100' }, {}], 1400, 60, SUAVE);
-    anima('.n-copos button', [{ opacity:0, translate:'0 30px' }, { opacity:1, translate:'0 0' }], 600, 55);
+  function enche(el){
+    const anima = (sel, quadros, dur) => [...el.querySelectorAll(sel)].slice(0, 70).forEach(x => x.animate(quadros, { duration:dur, easing:SUAVE, fill:'backwards' }));
+    anima('.n-col i, .n-mescol i', [{ scale:'1 0' }, { scale:'1 1' }], 600);
+    anima('.n-trilho i', [{ width:'0%' }, {}], 700);
+    anima('.n-roda .valor, .n-dia circle.v, .n-louca circle.v', [{ strokeDashoffset:'100' }, {}], 800);
     el.querySelectorAll('.n-roda b, .n-litros b, .n-numeros b, .n-trio b, .hj-big, .n-conta-sobe').forEach(contar);
   }
-  let toque = 0, chegada = 0;
+  const vistos = new WeakSet();
+  let chegada = Date.now(), toque = 0, ordem = 0, zera;
   addEventListener('pointerdown', () => { toque = Date.now(); }, true);
-  const olho = 'IntersectionObserver' in window ? new IntersectionObserver(vistos => vistos.forEach(v => {
+  const olho = 'IntersectionObserver' in window ? new IntersectionObserver(lista => lista.forEach(v => {
+    if(!v.isIntersecting) return;
     const el = v.target;
-    if(v.isIntersecting){ if(!el._viu){ el._viu = true; if(Date.now() - toque > 900 || Date.now() - chegada < 1500) festa(el); } }
-    else if(v.boundingClientRect.top > innerHeight * .7 || v.boundingClientRect.bottom < 0) el._viu = false;   // voltou: acontece de novo
-  }), { rootMargin:'0px 0px -16% 0px', threshold:0 }) : null;
+    olho.unobserve(el);
+    // redesenhado por causa de um toque: troca no lugar, sem repetir a entrada
+    if(Date.now() - toque < 900 && Date.now() - chegada > 1500) return;
+    el.animate([{ opacity:0, translate:'0 14px' }, { opacity:1, translate:'0 0' }], { duration:380, delay:Math.min(ordem++, 6) * 40, easing:SUAVE, fill:'backwards' });
+    clearTimeout(zera); zera = setTimeout(() => { ordem = 0; }, 80);
+    enche(el);
+  }), { rootMargin:'0px 0px -4% 0px', threshold:0 }) : null;
 
   let acha = false;
-  const vistos = new WeakSet();
   function procura(){
     acha = false;
-    lista = [...document.querySelectorAll(BLOCOS)].filter(el => el.offsetParent && !el.parentElement.closest('.n-cartao, .card, .ledger-block'));
-    lista.forEach(el => { el._fx = undefined; if(olho && !vistos.has(el)){ vistos.add(el); olho.observe(el); } });
-    agenda();
+    if(!olho) return;
+    [...document.querySelectorAll(BLOCOS)].filter(el => el.offsetParent && !el.parentElement.closest('.n-cartao, .card, .ledger-block'))
+      .forEach(el => { if(!vistos.has(el)){ vistos.add(el); olho.observe(el); } });
   }
-  const redescobre = () => { if(!acha){ acha = true; setTimeout(procura, 60); } };
-  new MutationObserver(m => { if(m.some(x => x.type === 'childList' ? !(x.addedNodes.length === 1 && x.addedNodes[0].className === 'fx-reflexo') : x.target.matches('#home, .app-view'))) redescobre(); })
-    .observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['class'] });
-  addEventListener('scroll', agenda, { passive:true });
-  addEventListener('resize', redescobre);
-
-  // entrando numa página, tudo que está na tela chega em cascata
-  let ultima = null;
-  function chega(){
-    const tela = document.querySelector('.app-view.show') || document.getElementById('home');
-    if(tela === ultima) return;
-    ultima = tela;
+  const redescobre = () => { if(!acha){ acha = true; setTimeout(procura, 40); } };
+  new MutationObserver(redescobre).observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['class'] });
+  new MutationObserver(() => {
     chegada = Date.now();
-    tela.querySelectorAll(BLOCOS.replace(/#home\.show |\.app-view\.show /g, '')).forEach(el => el._viu = false);
-    [...tela.querySelectorAll('.n-heroi, .dash-hero, .n-cartao, .hj-card, .app-tile')].slice(0, 10).forEach((el, i) => el.animate(
-      [{ opacity:0, transform:'perspective(1100px) translateY(120px) rotateX(-32deg) scale(.8)', filter:'blur(14px)' },
-       { opacity:1, transform:'perspective(1100px) translateY(0) rotateX(0deg) scale(1)', filter:'blur(0px)' }],
-      { duration:1000, delay:i * 110, easing:SUAVE, fill:'backwards' }));
+    const tela = document.querySelector('.app-view.show') || document.getElementById('home');
+    tela.animate([{ opacity:0 }, { opacity:1 }], { duration:220, easing:'ease-out' });
     redescobre();
-  }
-  new MutationObserver(chega).observe(document.body, { attributes:true, attributeFilter:['data-app'] });
-  setTimeout(() => { redescobre(); chega(); }, 0);
+  }).observe(document.body, { attributes:true, attributeFilter:['data-app'] });
+  setTimeout(redescobre, 0);
 })();
 
 // ---------- recarregar volta exatamente para onde estava ----------
@@ -5925,7 +5869,7 @@ const FOOD_DB = [
 ];
 
 window.init_agenda = function(){
-// ---------- Agenda: Mensal = a lista de dias em colunas; Cuadrimestre = o calendário ----------
+// ---------- Agenda: Mensal = a lista dos dias; Cuadrimestre = um mês inteiro, escrito dia a dia ----------
 const academicEvents = [
   {d:"2026-08-25",t:"08:00",ti:"Distress respiratorio",w:"Dra. Julieta González",c:"medb"},
   {d:"2026-08-25",t:"11:00",ti:"SAOS",w:"Dr. Fabio Leone",c:"medb"},
@@ -6235,12 +6179,6 @@ const salvaRepete = () => grava(CHAVES.repete, recurringEvents);
 const salvaAjustes = () => grava(CHAVES.ajustes, eventOverrides);
 
 // ---------- o que acontece em cada dia ----------
-// corte de cabelo: sábados de 14 em 14 dias (a série mudou de semana em 25/10/2026)
-function diaDeCabelo(s){
-  const base = s < '2026-10-25' ? '2026-08-29' : '2026-10-31';
-  const n = Math.round((data(s) - data(base)) / 86400000);
-  return n >= 0 && n % 14 === 0;
-}
 const chaveFixo = e => 'a:' + e.d + '|' + (e.t || '') + '|' + e.ti;
 const ajusteDe = (chave, d0) => eventOverrides.find(o => o.key === chave && o.d === d0);
 function comAjuste(e, chave, d0){
@@ -6261,10 +6199,9 @@ const FIXOS = (() => {
 const fixos = () => FIXOS.map(e => comAjuste(e, chaveFixo(e), e.d)).filter(Boolean);
 const valorHora = e => e.t ? Number(e.t.replace(':', '')) || 0 : (e.sortKey !== undefined ? e.sortKey : -1);
 
-// rotina (cabelo + o que se repete), já com as mudanças feitas só naquele dia
+// o que se repete, já com as mudanças feitas só naquele dia
 function rotinaDo(s){
   const dia = data(s), bruto = [];
-  if(diaDeCabelo(s)) bruto.push({ k:'r:cabelo', t:'11:00', ti:'Cortar o cabelo ✂️', c:'pessoal' });
   recurringEvents.forEach(rc => {
     let sim = false;
     if(rc.kind === 'weekly') sim = dia.getDay() === Number(rc.weekday);
@@ -6278,7 +6215,7 @@ function rotinaDo(s){
   bruto.forEach(it => { const r = comAjuste(Object.assign({}, it, { d:s }), it.k, s); if(r && r.d === s) lista.push(r); });
   // o que foi movido de outro dia para este
   eventOverrides.forEach(o => {
-    if((o.key.indexOf('r:') === 0 || o.key.indexOf('rc:') === 0) && !o.hide && o.d2 === s && o.d !== s)
+    if(o.key.indexOf('rc:') === 0 && !o.hide && o.d2 === s && o.d !== s)
       lista.push({ k:o.key, d:s, t:o.t || '', ti:o.ti, w:o.w, c:o.c || 'pessoal', _base:{ key:o.key, d:o.d, ajustado:true } });
   });
   return lista;
@@ -6362,68 +6299,69 @@ const cursadasDe = s => {
   const wd = data(s).getDay();
   return verao.itens.map((r, i) => ({ r, cor:CORES_CURSADA[i % CORES_CURSADA.length] })).filter(x => x.r.a <= s && x.r.b >= s && x.r.d.includes(wd));
 };
-// começa no mês atual; na última semana do mês já começa no seguinte
-function seisMeses(){
-  const b = data(soma(hojeIso(), 7));
-  return Array.from({ length:6 }, (_, i) => new Date(b.getFullYear(), b.getMonth() + i, 1));
+// os dois semestres: o que passou e o que vem
+const MESES_C = ['2026-08','2026-09','2026-10','2026-11','2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06'];
+function mesAtual(){
+  if(MESES_C.includes(tela.mes)) return tela.mes;
+  const m = soma(hojeIso(), 7).slice(0, 7);
+  return MESES_C.includes(m) ? m : MESES_C[MESES_C.length - 1];
 }
 // o período mostrado, na barra de cima
 function periodo(){
   if(tela.vista === 'mensal') return `<b>${curta(hojeIso())} – ${curta(soma(hojeIso(), tela.dias - 1))}</b>`;
-  const m = seisMeses(), a = m[0], b = m[5];
-  return `<b>${maiuscula(MES[a.getMonth()])}${a.getFullYear() !== b.getFullYear() ? ' ' + a.getFullYear() : ''} – ${MES[b.getMonth()]} ${b.getFullYear()}</b>`;
+  const m = mesAtual(), i = MESES_C.indexOf(m);
+  return `<div class="ag-setas"><button type="button" data-a="anda-mes" data-n="-1" aria-label="Mês anterior" ${i <= 0 ? 'disabled' : ''}>‹</button>
+    <b>${maiuscula(MES[Number(m.slice(5)) - 1])} ${m.slice(0, 4)}</b>
+    <button type="button" data-a="anda-mes" data-n="1" aria-label="Próximo mês" ${i >= MESES_C.length - 1 ? 'disabled' : ''}>›</button></div>`;
 }
-function mesCal(ini, todos){
-  const ano = ini.getFullYear(), mes = ini.getMonth(), h = hojeIso();
-  const vazios = (ini.getDay() + 6) % 7, ultimo = new Date(ano, mes + 1, 0).getDate();
-  let cels = '<i></i>'.repeat(vazios);
+function seletorMes(){
+  const atual = mesAtual();
+  const grupo = (titulo, lista) => `<div><small>${titulo}</small>${lista.map(m => `<button type="button" class="${m === atual ? 'sel' : ''}" data-a="ver-mes" data-k="${m}">${MES[Number(m.slice(5)) - 1].slice(0, 3)}</button>`).join('')}</div>`;
+  return `<nav class="ag-meses">${grupo('2026', MESES_C.slice(0, 5))}${grupo('2027', MESES_C.slice(5))}</nav>`;
+}
+const doDia = (s, todos) => itensDoDia(s, todos).filter(passaFiltro);
+function mesGrande(m, todos){
+  const ano = Number(m.slice(0, 4)), mes = Number(m.slice(5)) - 1, h = hojeIso();
+  const vazios = (new Date(ano, mes, 1).getDay() + 6) % 7, ultimo = new Date(ano, mes + 1, 0).getDate();
+  let cels = '<i class="ag-fora"></i>'.repeat(vazios);
   for(let n = 1; n <= ultimo; n++){
-    const s = iso(new Date(ano, mes, n)), itens = itensDoDia(s, todos).filter(passaFiltro), curs = cursadasDe(s);
+    const s = iso(new Date(ano, mes, n)), itens = doDia(s, todos), curs = cursadasDe(s);
     const wd = data(s).getDay(), prova = itens.some(e => /-strong$/.test(e.c || ''));
-    const marcas = curs.map(x => x.cor).concat(itens.map(e => tipo(e).cor)).slice(0, 4);
-    const titulo = curs.map(x => x.r.m + ' · ' + x.r.s).concat(itens.map(e => e.ti)).join(' | ');
-    cels += `<button type="button" class="ag-d${wd === 0 || wd === 6 ? ' fds' : ''}${s === h ? ' hoje' : ''}${s === tela.sel ? ' sel' : ''}${prova ? ' prova' : ''}" data-a="sel" data-dia="${s}" title="${esc(titulo)}" aria-label="${porExtenso(s)}"><b>${n}</b><span>${marcas.map(c => `<u style="background:${c}"></u>`).join('')}</span></button>`;
+    const escritos = curs.map(x => `<div class="ag-pl" style="--c:${x.cor}"><i>${esc(x.r.h.slice(0, 5))}</i> ${esc(x.r.m)}</div>`).join('')
+      + itens.map(e => { const r = guarda(e, s); return `<button type="button" class="ag-pl" style="--c:${tipo(e).cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}">${e.t ? `<i>${esc(e.t)}</i> ` : ''}${esc(e.ti)}</button>`; }).join('');
+    cels += `<div class="ag-d${wd === 0 || wd === 6 ? ' fds' : ''}${s === h ? ' hoje' : ''}${prova ? ' prova' : ''}${escritos ? '' : ' vazio'}" data-a="sel" data-dia="${s}">
+      <b>${n}<small> ${SEM[wd]}</small></b>${escritos}</div>`;
   }
-  return `<section class="n-cartao ag-mesc"><div class="n-cab"><b>${maiuscula(MES[mes])} ${ano}</b></div>
-    <div class="ag-7">${['S','T','Q','Q','S','S','D'].map(x => `<em>${x}</em>`).join('')}${cels}</div></section>`;
+  cels += '<i class="ag-fora"></i>'.repeat((7 - (vazios + ultimo) % 7) % 7);
+  return `<section class="ag-mes">
+    <div class="ag-semana">${['Segunda','Terça','Quarta','Quinta','Sexta','Sáb','Dom'].map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="ag-cels">${cels}</div></section>`;
 }
-function painelVerao(){
+function faixaVerao(){
   if(!verao || !verao.itens.length) return '';
-  return `<section class="n-cartao ag-verao"><div class="n-cab"><b>Plano de verão</b></div>
-    <p class="ag-nota">${esc(verao.nome)}</p>
-    ${verao.itens.map((r, i) => `<button type="button" class="ag-logo" style="--c:${CORES_CURSADA[i % CORES_CURSADA.length]}" data-a="ir" data-dia="${r.a}"><i></i><span>${esc(r.m)}<small>${esc(r.s)} · ${curta(r.a)} a ${curta(r.b)} · ${esc(r.h)}</small></span></button>`).join('')}
-    <button type="button" class="ag-mais" data-a="ver-verao">Mudar o plano</button>
-  </section>`;
+  const m = mesAtual(), no = verao.itens.map((r, i) => ({ r, cor:CORES_CURSADA[i % CORES_CURSADA.length] })).filter(x => x.r.a.slice(0, 7) <= m && x.r.b.slice(0, 7) >= m);
+  if(!no.length) return '';
+  return `<div class="ag-verao"><b>Plano de verão · ${esc(verao.nome)}</b>${no.map(x => `<span style="--c:${x.cor}"><u></u>${esc(x.r.m)} <small>${esc(x.r.s)} · ${curta(x.r.a)} a ${curta(x.r.b)}</small></span>`).join('')}<button type="button" data-a="ver-verao">Mudar o plano</button></div>`;
 }
 function vistaCuadri(){
   refs = [];
-  const todos = todosEventos();
-  return `<div class="ag-tela">
-    <div class="ag-meses">${seisMeses().map(m => mesCal(m, todos)).join('')}</div>
-    <div class="ag-lado">${painelDia(todos)}${painelVerao()}</div>
-  </div>`;
+  const todos = todosEventos(), m = mesAtual();
+  return `${seletorMes()}${faixaVerao()}${mesGrande(m, todos)}`;
 }
-
-function linhaEvento(e, s){
-  const r = guarda(e, s), t = tipo(e), agora = new Date();
-  const passou = s === hojeIso() && e.t && valorHora(e) < agora.getHours() * 100 + agora.getMinutes();
-  return `<button type="button" class="ag-ev${passou ? ' passou' : ''}" style="--c:${t.cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}">
-    <span class="ag-hora">${e.t ? esc(e.t) : '·'}</span>
-    <span class="ag-txt"><b>${esc(e.ti)}</b><small>${t.nome}${e.w ? ' · ' + esc(e.w) : ''}</small></span>
-  </button>`;
-}
-
-function painelDia(todos){
-  const s = tela.sel, d = data(s), h = hojeIso();
-  const itens = itensDoDia(s, todos).filter(passaFiltro);
-  const escondidos = eventOverrides.filter(o => o.hide && o.d === s);
-  const dif = Math.round((d - data(h)) / 86400000);
-  return `<section class="n-cartao ag-dia">
-    <div class="ag-data"><strong>${d.getDate()}</strong><div><b>${maiuscula(d.toLocaleDateString('pt-BR', { weekday:'long' }))}</b><small>${dif === 0 ? 'hoje' : dif === 1 ? 'amanhã' : dif === -1 ? 'ontem' : curta(s) + ' ' + d.getFullYear()}</small></div></div>
-    <div class="ag-evs">${cursadasDe(s).map(x => `<div class="ag-ev cursada" style="--c:${x.cor}"><span class="ag-hora">${esc(x.r.h.slice(0, 5))}</span><span class="ag-txt"><b>${esc(x.r.m)}</b><small>${esc(x.r.s)}</small></span></div>`).join('')}${itens.map(e => linhaEvento(e, s)).join('')}</div>
-    <button type="button" class="ag-mais" data-a="novo" data-dia="${s}">＋ Marcar neste dia</button>
-    ${escondidos.length ? `<button type="button" class="n-link" data-a="voltar-escondidos">Trazer de volta ${escondidos.length === 1 ? 'o item apagado' : 'os itens apagados'}</button>` : ''}
-  </section>`;
+// tocar num dia do mês abre o dia inteiro
+function janelaDia(s){
+  const todos = todosEventos(), itens = doDia(s, todos), curs = cursadasDe(s);
+  const minhas = itens.map(e => guarda(e, s));
+  janela({
+    titulo:porExtenso(s), cor:COR,
+    desenha:() => `<div class="ag-evs">${curs.map(x => `<div class="ag-ev cursada" style="--c:${x.cor}"><span class="ag-hora">${esc(x.r.h.slice(0, 5))}</span><span class="ag-txt"><b>${esc(x.r.m)}</b><small>${esc(x.r.s)}</small></span></div>`).join('')}${itens.map((e, i) => `<button type="button" class="ag-ev" style="--c:${tipo(e).cor}" data-a="ed" data-i="${i}"><span class="ag-hora">${e.t ? esc(e.t) : '·'}</span><span class="ag-txt"><b>${esc(e.ti)}</b><small>${tipo(e).nome}${e.w ? ' · ' + esc(e.w) : ''}</small></span></button>`).join('')}</div>
+      ${itens.length || curs.length ? '' : '<p class="ag-nota">Nada marcado neste dia.</p>'}
+      <button type="button" class="n-cheio" data-a="marcar">＋ Marcar neste dia</button>`,
+    clique:(a, b, api) => {
+      if(a === 'marcar'){ api.fechar(); setTimeout(() => novo(s), 60); }
+      else if(a === 'ed'){ const r = refs[minhas[Number(b.dataset.i)]]; api.fechar(); setTimeout(() => editar(r), 60); }
+    },
+  });
 }
 
 const DIAS_PL = ['Todo domingo','Toda segunda','Toda terça','Toda quarta','Toda quinta','Toda sexta','Todo sábado'];
@@ -6435,22 +6373,31 @@ function painelRepete(){
   </section>`;
 }
 
-// ---------- mensal: a lista de dias, um cartão por dia, lado a lado ----------
-function cartaoDia(s, todos){
+// ---------- mensal: a lista dos dias, uma linha por dia ----------
+function linhaDia(s, todos){
   const d = data(s), h = hojeIso(), itens = itensDoDia(s, todos), agora = new Date();
   const dif = Math.round((d - data(h)) / 86400000);
-  const apagados = eventOverrides.some(o => o.hide && o.d === s);
+  const apagados = eventOverrides.some(o => o.hide && o.d === s && o.key !== 'r:cabelo');
   const linha = e => {
     const r = guarda(e, s), ti = tipo(e);
     const passou = s === h && e.t && valorHora(e) < agora.getHours() * 100 + agora.getMinutes();
-    return `<button type="button" class="ag-it${passou ? ' passou' : ''}" style="--c:${ti.cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc(ti.nome + (e.w ? ' · ' + e.w : ''))}">${e.t ? `<i>${esc(e.t)}</i>` : ''}<span>${esc(e.ti)}${e.w ? `<small>${esc(e.w)}</small>` : ''}</span></button>`;
+    return `<button type="button" class="ag-it${passou ? ' passou' : ''}" style="--c:${ti.cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc(ti.nome)}"><u></u>${e.t ? `<i>${esc(e.t)}</i>` : ''}<span>${esc(e.ti)}${e.w ? ` <small>${esc(e.w)}</small>` : ''}</span></button>`;
   };
-  return `<article class="ag-dc${dif === 0 ? ' hoje' : ''}${d.getDay() === 0 || d.getDay() === 6 ? ' fds' : ''}${itens.some(e => /-strong$/.test(e.c || '')) ? ' prova' : ''}${itens.length ? '' : ' vazio'}" data-dia="${s}">
-    <header><strong>${d.getDate()}</strong><div><b>${d.toLocaleDateString('pt-BR', { weekday:'long' }).replace('-feira', '')}</b><small>${dif === 0 ? 'hoje' : dif === 1 ? 'amanhã' : MES[d.getMonth()]}</small></div>
-      ${apagados ? `<button type="button" data-a="voltar-escondidos" data-dia="${s}" title="Trazer de volta o que foi apagado" aria-label="Trazer de volta o que foi apagado">↺</button>` : ''}
-      <button type="button" data-a="novo" data-dia="${s}" aria-label="Marcar em ${curta(s)}">＋</button></header>
-    ${itens.length ? `<div class="ag-its">${itens.map(linha).join('')}</div>` : ''}
-  </article>`;
+  return `<div class="ag-dc${dif === 0 ? ' hoje' : ''}${d.getDay() === 0 || d.getDay() === 6 ? ' fds' : ''}${d.getDay() === 1 ? ' semana' : ''}" data-dia="${s}">
+    <div class="ag-quando"><strong>${d.getDate()}</strong><small>${dif === 0 ? 'hoje' : SEM[d.getDay()]}</small></div>
+    <div class="ag-its">${itens.map(linha).join('')}</div>
+    ${apagados ? `<button type="button" class="ag-mini-b" data-a="voltar-escondidos" data-dia="${s}" title="Trazer de volta o que foi apagado" aria-label="Trazer de volta o que foi apagado">↺</button>` : ''}
+    <button type="button" class="ag-mini-b" data-a="novo" data-dia="${s}" aria-label="Marcar em ${curta(s)}">＋</button>
+  </div>`;
+}
+// uma coluna da lista, com o nome do mês onde ele começa
+function colunaDias(lista, todos){
+  let mes = '';
+  return `<section class="ag-lista">${lista.map(s => {
+    const m = s.slice(0, 7), titulo = m !== mes ? `<h3>${maiuscula(MES[data(s).getMonth()])} <small>${s.slice(0, 4)}</small></h3>` : '';
+    mes = m;
+    return titulo + linhaDia(s, todos);
+  }).join('')}</section>`;
 }
 // o que já está marcado depois do último dia mostrado
 function painelDepois(){
@@ -6465,9 +6412,9 @@ function painelDepois(){
 function vistaMensal(){
   refs = [];
   const h = hojeIso(), todos = todosEventos();
-  const dias = Array.from({ length:tela.dias }, (_, i) => cartaoDia(soma(h, i), todos)).join('');
+  const dias = Array.from({ length:tela.dias }, (_, i) => soma(h, i)), meio = Math.ceil(dias.length / 2);
   return `<div class="ag-tela">
-    <div class="ag-col"><div class="ag-grade">${dias}</div>
+    <div class="ag-col"><div class="ag-duas">${colunaDias(dias.slice(0, meio), todos)}${colunaDias(dias.slice(meio), todos)}</div>
       <button type="button" class="ag-mais" data-a="mais-dias">Mostrar mais 30 dias</button></div>
     <div class="ag-lado">${painelChegando(todos)}${painelDepois()}${painelRepete()}</div>
   </div>`;
@@ -6484,7 +6431,7 @@ function desenhar(){
 // escolhe um dia; se ele estiver fora do que está na tela, leva a tela até lá
 function irPara(s){
   tela.sel = s;
-  if(tela.vista !== 'mensal') return;
+  if(tela.vista !== 'mensal'){ tela.mes = s.slice(0, 7); return; }
   const n = Math.round((data(s) - data(hojeIso())) / 86400000);
   if(n >= tela.dias) tela.dias = Math.ceil((n + 1) / 30) * 30;
 }
@@ -6680,20 +6627,11 @@ raiz.addEventListener('click', ev => {
   const b = ev.target.closest('[data-a]');
   if(!b || !carregado) return;
   const a = b.dataset.a;
-  if(a === 'vista'){
-    tela.vista = b.dataset.k;
-    const primeiro = iso(seisMeses()[0]);
-    tela.sel = tela.vista === 'cuadri' && primeiro > hojeIso() ? primeiro : hojeIso();
-    desenhar();
-  }
-  else if(a === 'sel'){
-    const s = b.dataset.dia;
-    if(s === tela.sel && ev.detail === 2) return novo(s);
-    tela.sel = s; desenhar();
-    if(innerWidth <= 960) raiz.querySelector('.ag-dia').scrollIntoView({ behavior:'smooth', block:'nearest' });
-  }
-  else if(a === 'ver-verao') clicaDepois('faculdade', '[data-sec="cortitas"]');
-  else if(a === 'ir'){ irPara(b.dataset.dia); desenhar(); if(tela.vista === 'mensal') mostraDia(b.dataset.dia); else scrollTo({ top:0, behavior:'smooth' }); }
+  if(a === 'vista'){ tela.vista = b.dataset.k; tela.sel = hojeIso(); tela.mes = ''; desenhar(); }
+  else if(a === 'ver-mes'){ tela.mes = b.dataset.k; desenhar(); }
+  else if(a === 'anda-mes'){ tela.mes = MESES_C[MESES_C.indexOf(mesAtual()) + Number(b.dataset.n)] || mesAtual(); desenhar(); }
+  else if(a === 'sel'){ tela.sel = b.dataset.dia; janelaDia(b.dataset.dia); }
+  else if(a === 'ir'){ irPara(b.dataset.dia); desenhar(); if(tela.vista === 'mensal') mostraDia(b.dataset.dia); }
   else if(a === 'mais-dias'){ tela.dias += 30; desenhar(); }
   else if(a === 'novo') novo(b.dataset.dia, b.dataset.tipo);
   else if(a === 'editar') editar(refs[Number(b.dataset.ref)]);

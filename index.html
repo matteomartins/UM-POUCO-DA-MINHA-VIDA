@@ -2933,33 +2933,26 @@
 
   .ag-tela{ display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; align-items:start; }
   .ag-lado{ display:flex; flex-direction:column; gap:16px; min-width:0; }
-  .n-cartao.ag-mes{ padding:10px 10px 10px; }
-  .ag-setas{ display:flex; align-items:center; gap:2px; padding:3px; border-radius:999px; background:var(--fraco); }
-  .nv .ag-setas button{ width:34px; height:34px; border-radius:999px; font-size:18px; font-weight:700; }
-  .nv .ag-setas button.ag-hoje{ width:auto; padding:0 12px; font-size:12.5px; }
-  .nv .ag-setas button:hover{ background:#fff; }
-  /* fim de semana mais estreito: sobra espaço para os dias cheios */
-  .ag-semana, .ag-cels{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.7fr)); gap:4px; }
-  .ag-semana span{ padding:0 0 5px 8px; font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
-  .ag-semana span.fds{ color:var(--accent); }
-  .ag-cels{ grid-auto-rows:var(--alt); }
-  .ag-cel{ min-width:0; min-height:0; display:flex; flex-direction:column; gap:2px; padding:4px 4px; border-radius:12px; background:#fff; box-shadow:inset 0 0 0 1px rgba(0,0,0,.055); cursor:pointer; overflow:hidden; transition:transform .25s cubic-bezier(.3,1.7,.5,1), box-shadow .25s, background .25s; }
-  .ag-cel.par{ background:#f4f4fd; }
-  .ag-cel.fds{ background:#fafafc; } .ag-cel.fds.par{ background:#efeffa; }
-  .ag-cel:hover{ transform:translateY(-2px) scale(1.015); box-shadow:0 10px 20px color-mix(in srgb,var(--accent) 18%,transparent), inset 0 0 0 1px color-mix(in srgb,var(--accent) 34%,transparent); }
-  .ag-cel > b{ align-self:flex-start; min-width:22px; height:20px; flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:3px; padding:0 4px; border-radius:999px; font-size:12.5px; font-weight:800; }
-  .ag-cel > b em{ font-style:normal; font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
-  .ag-cel.passou > b{ color:var(--muted); }
-  .ag-cel.passou .ag-minis{ opacity:.5; }
-  .ag-cel.hoje > b{ background:var(--accent); color:#fff; }
-  .ag-cel.prova, .ag-cel.prova.par, .ag-cel.prova.fds{ background:#ffeef2; }
-  .ag-cel.sel{ box-shadow:inset 0 0 0 2.5px var(--accent), 0 10px 22px color-mix(in srgb,var(--accent) 20%,transparent); }
-  .ag-cel.alvo{ background:color-mix(in srgb,var(--accent) 16%,#fff); transform:scale(1.05); }
-  .ag-minis{ display:flex; flex-direction:column; gap:2px; min-width:0; }
-  .ag-mini{ display:block; flex:0 0 auto; height:15px; min-width:0; padding:0 5px; border-radius:5px; font-size:10.5px; font-weight:700; line-height:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:color-mix(in srgb,var(--c) 80%,#000); background:color-mix(in srgb,var(--c) 13%,#fff); }
-  .ag-mini i{ font-style:normal; font-weight:800; }
-  .ag-minis small{ padding-left:5px; font-size:10px; font-weight:800; color:var(--muted); line-height:13px; }
-  .ag-pontos{ display:none; }
+  /* cuadrimestre: seis meses */
+  .ag-meses{ display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; align-content:start; min-width:0; }
+  .n-cartao.ag-mesc{ padding:16px 12px 12px; }
+  .ag-mesc .n-cab{ margin-bottom:8px; }
+  .ag-7{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; }
+  .ag-7 em{ font-style:normal; text-align:center; font-size:10px; font-weight:800; color:var(--muted); padding-bottom:3px; }
+  .nv .ag-d{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; height:42px; min-width:0; padding:0; border-radius:11px; background:#f7f7fa; transition:transform .25s cubic-bezier(.3,1.9,.5,1), box-shadow .25s; }
+  .nv .ag-d:hover{ transform:scale(1.14); box-shadow:0 8px 16px color-mix(in srgb,var(--accent) 24%,transparent); }
+  .nv .ag-d.fds{ background:transparent; }
+  .nv .ag-d.prova{ background:#ffe3e9; }
+  .nv .ag-d.hoje b{ color:var(--accent); }
+  .nv .ag-d.sel, .nv .ag-d.alvo{ background:var(--accent); color:#fff; }
+  .nv .ag-d.sel b{ color:#fff; }
+  .ag-d b{ font-size:12.5px; font-weight:800; line-height:1; }
+  .ag-d > span{ display:flex; flex-direction:column; gap:1.5px; width:100%; padding:0 5px; min-height:9px; }
+  .ag-d u{ display:block; height:3px; border-radius:3px; text-decoration:none; }
+  .ag-d.sel u{ box-shadow:0 0 0 1px rgba(255,255,255,.8); }
+  .ag-verao .ag-nota{ margin:0 0 4px; }
+  .ag-logo > i{ flex:0 0 8px; align-self:stretch; border-radius:6px; background:var(--c); }
+  .ag-ev.cursada{ display:flex; gap:10px; padding:10px 12px; border-radius:16px; background:color-mix(in srgb,var(--c) 9%,#fff); box-shadow:inset 4px 0 0 var(--c); }
 
   /* chegando */
   .nv .ag-logo{ display:flex; align-items:center; gap:12px; width:100%; min-width:0; margin-top:6px; padding:9px 12px; border-radius:16px; text-align:left; background:color-mix(in srgb,var(--c) 9%,#fff); transition:transform .25s cubic-bezier(.3,1.7,.5,1); }
@@ -2993,14 +2986,31 @@
   .nv .ag-rc button{ min-width:32px; height:32px; padding:0 8px; border-radius:999px; font-size:12px; font-weight:800; color:var(--muted); background:var(--fraco); }
   .nv .ag-rc button.certeza{ background:#d70015; color:#fff; }
 
-  .n-cartao.ag-bloco .ag-linha{ display:flex; gap:16px; padding:10px 0; border-bottom:1px solid var(--linha); }
-  .n-cartao.ag-bloco .ag-linha:last-child{ border-bottom:0; }
-  .nv .ag-quando{ flex:0 0 52px; align-self:flex-start; display:flex; flex-direction:column; align-items:center; padding:4px 0; border-radius:16px; }
-  .ag-quando strong{ font-size:25px; font-weight:800; letter-spacing:-.04em; line-height:1.05; }
-  .ag-quando small{ font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted); }
-  .ag-linha.hoje .ag-quando{ background:var(--accent); color:#fff; }
-  .ag-linha.hoje .ag-quando small{ color:rgba(255,255,255,.8); }
-  .ag-linha .ag-evs{ flex:1; }
+  /* mensal: a lista de dias em colunas */
+  .ag-col{ min-width:0; }
+  .ag-grade{ display:grid; grid-template-columns:repeat(auto-fill,minmax(208px,1fr)); gap:10px; }
+  .ag-dc{ display:flex; flex-direction:column; gap:8px; min-width:0; padding:10px; border-radius:20px; background:rgba(255,255,255,.9); box-shadow:0 4px 16px rgba(0,0,0,.055), inset 0 0 0 1px rgba(0,0,0,.045); transition:transform .3s cubic-bezier(.3,1.7,.5,1), box-shadow .3s; }
+  .ag-dc:hover{ transform:translateY(-3px); box-shadow:0 14px 28px color-mix(in srgb,var(--accent) 16%,transparent), inset 0 0 0 1px color-mix(in srgb,var(--accent) 26%,transparent); }
+  .ag-dc.fds{ background:#f3f3fc; }
+  .ag-dc.prova{ background:#ffeef2; }
+  .ag-dc.hoje{ box-shadow:inset 0 0 0 2.5px var(--accent), 0 14px 30px color-mix(in srgb,var(--accent) 22%,transparent); }
+  .ag-dc.achado, .ag-dc.alvo{ transform:scale(1.04); box-shadow:inset 0 0 0 3px var(--accent), 0 16px 32px color-mix(in srgb,var(--accent) 30%,transparent); }
+  .ag-dc > header{ display:flex; align-items:center; gap:8px; }
+  .ag-dc > header strong{ min-width:34px; font-size:29px; font-weight:800; letter-spacing:-.06em; line-height:1; text-align:center; }
+  .ag-dc.hoje > header strong{ color:var(--accent); }
+  .ag-dc > header > div{ flex:1; min-width:0; line-height:1.15; }
+  .ag-dc > header b{ display:block; font-size:12.5px; font-weight:800; text-transform:capitalize; }
+  .ag-dc > header small{ display:block; font-size:11px; font-weight:700; color:var(--muted); }
+  .nv .ag-dc > header button{ flex:0 0 28px; width:28px; height:28px; border-radius:50%; font-size:15px; font-weight:800; color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,#fff); transition:background .2s, color .2s; }
+  .nv .ag-dc > header button:hover{ background:var(--accent); color:#fff; }
+  .ag-its{ display:flex; flex-direction:column; gap:4px; }
+  .nv .ag-it{ display:flex; align-items:flex-start; gap:6px; width:100%; min-width:0; padding:5px 8px; border-radius:11px; text-align:left; font-size:12px; font-weight:700; line-height:1.35; background:color-mix(in srgb,var(--c) 11%,#fff); box-shadow:inset 3px 0 0 var(--c); }
+  .nv .ag-it:hover{ background:color-mix(in srgb,var(--c) 22%,#fff); }
+  .nv .ag-it.passou{ opacity:.45; }
+  .ag-it i{ flex:0 0 auto; font-style:normal; font-weight:800; color:var(--c); }
+  .ag-it span{ min-width:0; overflow-wrap:anywhere; }
+  .ag-it small{ display:block; font-size:10.5px; font-weight:600; color:var(--muted); }
+  .ag-depois > div:last-child{ max-height:320px; overflow-y:auto; scrollbar-width:thin; }
 
   .ag-previa{ margin:14px 0 0; font-size:20px; font-weight:800; letter-spacing:-.03em; }
   .ag-nota{ margin:12px 0 0 4px; font-size:12.5px; font-weight:600; color:var(--muted); }
@@ -3011,12 +3021,13 @@
   .n-fundo .ag-fim button.certeza{ background:#d70015; color:#fff; }
   .n-fundo .n-janela-corpo > .n-seg{ align-self:flex-start; }
 
-  /* tela grande: letra maior dentro dos dias */
-  @media(min-width:1500px){
-    .ag-mini{ height:19px; line-height:19px; font-size:12.5px; padding:0 6px; border-radius:6px; }
-    .ag-cel > b{ font-size:14px; height:22px; }
+  @media(min-width:961px) and (max-width:1400px){ .ag-tela{ grid-template-columns:minmax(0,1fr) 270px; } .ag-grade{ grid-template-columns:repeat(auto-fill,minmax(186px,1fr)); } }
+  /* no computador os dias e os meses esticam para ocupar a tela */
+  @media(min-width:961px){
+    .ag-grade{ grid-auto-rows:minmax(max(96px, calc((100vh - 240px) / 5)), auto); }
+    .ag-meses{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .nv .ag-d{ height:clamp(34px, calc((100vh - 350px) / 12), 58px); }
   }
-  @media(min-width:961px) and (max-width:1180px){ .ag-tela{ grid-template-columns:minmax(0,1fr) 260px; } }
   @media(max-width:960px){
     .ag-tela{ grid-template-columns:minmax(0,1fr); }
   }
@@ -3030,18 +3041,9 @@
     .nv .ag-vistas button{ flex:1; padding:0 6px; }
     .nv .ag-novo{ width:46px; height:46px; padding:0; justify-content:center; }
     .ag-novo span{ display:none; }
-    .n-cartao.ag-mes{ padding:10px 6px; }
-    .ag-semana, .ag-cels{ grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px; }
-    .ag-semana span{ padding:0 0 4px; text-align:center; font-size:9.5px; }
-    .ag-cel{ align-items:center; padding:4px 0; border-radius:12px; gap:4px; }
-    .ag-cel > b{ align-self:center; padding:0 2px; }
-    .ag-cel > b em{ font-size:8.5px; }
-    .ag-minis{ display:none; }
-    .ag-pontos{ display:flex; gap:3px; }
-    .ag-pontos u{ width:5px; height:5px; border-radius:50%; text-decoration:none; }
     .ag-dia .ag-evs{ max-height:none; }
-    .n-cartao.ag-bloco .ag-linha{ gap:10px; }
-    .nv .ag-quando{ flex-basis:42px; }
+    .ag-grade{ grid-template-columns:minmax(0,1fr); gap:8px; }
+    .nv .ag-it{ font-size:13.5px; padding:7px 10px; }
   }
 
   /* ---------- financeiro ---------- */
@@ -5094,7 +5096,7 @@ document.addEventListener('pointermove', e => {
 (function(){
   if(document.getElementById('semanim') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('fx-ligado');
-  const BLOCOS = '#home.show :is(.hj-card, .app-tile), .app-view.show :is(.n-cartao, .n-carteiras, .n-atalhos, .n-fichas, .n-esportes, .n-medidas, .card:not(.card-plan), .ledger-block, .info-bar, .balance-card, .flipboard-card, .ideias-col, .wex, .day-card, .fac-clase, .vr-opt, .vr-plan, .fac-app, details.grd, .nutri-box, .water-block, .pg-sec, .pg-mes)';
+  const BLOCOS = '#home.show :is(.hj-card, .app-tile), .app-view.show :is(.n-cartao, .ag-dc, .n-carteiras, .n-atalhos, .n-fichas, .n-esportes, .n-medidas, .card:not(.card-plan), .ledger-block, .info-bar, .balance-card, .flipboard-card, .ideias-col, .wex, .day-card, .fac-clase, .vr-opt, .vr-plan, .fac-app, details.grd, .nutri-box, .water-block, .pg-sec, .pg-mes)';
   const SUAVE = 'cubic-bezier(.16,1,.3,1)', MOLA = 'cubic-bezier(.3,1.55,.5,1)';
   let lista = [], pedido = false;
   // posição sem contar o deslocamento do próprio efeito
@@ -5923,7 +5925,7 @@ const FOOD_DB = [
 ];
 
 window.init_agenda = function(){
-// ---------- Agenda: o mês inteiro num calendário, o dia escolhido ao lado ----------
+// ---------- Agenda: Mensal = a lista de dias em colunas; Cuadrimestre = o calendário ----------
 const academicEvents = [
   {d:"2026-08-25",t:"08:00",ti:"Distress respiratorio",w:"Dra. Julieta González",c:"medb"},
   {d:"2026-08-25",t:"11:00",ti:"SAOS",w:"Dr. Fabio Leone",c:"medb"},
@@ -6193,6 +6195,7 @@ const cuadriEvents = [
     {d:"2026-12-09",t:"",ti:"FINAL Farmacología II — opción 1",c:"farmaco-strong"},
     {d:"2026-12-28",t:"",ti:"Segundo Final de Medicina Interna B",c:"medb-strong"},
   ];
+const VERANO = [{"m":"Dermatología","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-01-29","hs":420,"he":720,"c":"c"},{"m":"Dermatología","s":"San Isidro","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-01-29","hs":420,"he":720,"c":"c"},{"m":"Dermatología","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-11","b":"2027-01-29","hs":720,"he":1020,"c":"c"},{"m":"Dermatología","s":"Fernández","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-18","b":"2027-02-05","hs":420,"he":720,"c":"c"},{"m":"Dermatología","s":"De Clínicas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-03-05","hs":420,"he":720,"c":"c"},{"m":"Dx por imágenes","s":"San Miguel","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-01-22","hs":420,"he":720,"c":"c"},{"m":"Dx por imágenes","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-25","b":"2027-02-05","hs":720,"he":1020,"c":"c"},{"m":"Dx por imágenes","s":"FADIM","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-01","b":"2027-02-12","hs":420,"he":720,"c":"c"},{"m":"Dx por imágenes","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-22","b":"2027-03-05","hs":720,"he":1020,"c":"c"},{"m":"Enfermedades infecciosas","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-11","b":"2027-02-05","hs":720,"he":1020,"c":"c"},{"m":"Enfermedades infecciosas","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-03-05","hs":420,"he":720,"c":"c"},{"m":"Enfermedades infecciosas","s":"Español","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-10","b":"2027-03-05","hs":720,"he":1020,"c":"c"},{"m":"Ginecología","s":"Mar del Plata","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-02-05","hs":420,"he":720,"c":"q"},{"m":"Ginecología","s":"Naval","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-02-05","hs":420,"he":720,"c":"q"},{"m":"Ginecología","s":"De Clínicas","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-02-12","hs":420,"he":720,"c":"q"},{"m":"Ginecología","s":"Marie Curie","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-18","b":"2027-02-19","hs":420,"he":720,"c":"q"},{"m":"Ginecología","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-25","b":"2027-02-26","hs":720,"he":1020,"c":"q"},{"m":"Ginecología","s":"Posadas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-01","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Ginecología","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-01","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Ginecología","s":"Álvarez","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-15","b":"2027-03-19","hs":720,"he":1020,"c":"q"},{"m":"Medicina Familiar I","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-04","b":"2027-01-22","hs":720,"he":1020,"c":"n"},{"m":"Medicina Familiar I","s":"Sommer","o":"P","d":[1,3],"dt":"Lun y mié","h":"08:00–12:00","a":"2027-01-04","b":"2027-01-27","hs":480,"he":720,"c":"n"},{"m":"Medicina Familiar I","s":"Escuela de Salud Pública","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"17:00–20:00","a":"2027-01-26","b":"2027-02-05","hs":1020,"he":1200,"c":"n"},{"m":"Medicina Familiar I","s":"Piñero","o":"S","d":[1,3],"dt":"Lun y mié","h":"12:00–16:00","a":"2027-02-01","b":"2027-03-01","hs":720,"he":960,"c":"n"},{"m":"Medicina Familiar I","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"18:00–22:00","a":"2027-02-08","b":"2027-02-26","hs":1080,"he":1320,"c":"n"},{"m":"Medicina Familiar I","s":"Moreno","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"13:00–17:00","a":"2027-02-10","b":"2027-02-19","hs":780,"he":1020,"c":"n"},{"m":"Medicina Familiar I","s":"Narciso López","o":"V","d":[1,2,3,4,5],"dt":"Lun a vie","h":"Lun–jue 12:00–15:00 · vie 12:00–16:00","a":"2027-02-15","b":"2027-02-26","hs":720,"he":960,"c":"n"},{"m":"Medicina Familiar I","s":"O.S. de la Construcción","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"16:00–19:00","a":"2027-02-22","b":"2027-03-02","hs":960,"he":1140,"c":"n"},{"m":"Medicina Familiar I","s":"Álvarez","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"17:30–20:30","a":"2027-02-22","b":"2027-03-02","hs":1050,"he":1230,"c":"n"},{"m":"Medicina Legal","s":"Facultad","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"17:00–22:00","a":"2027-01-18","b":"2027-02-05","hs":1020,"he":1320,"c":"n"},{"m":"Medicina Legal","s":"Facultad (2ª cátedra)","o":"P","d":[2,3,4,5],"dt":"Mar a vie","h":"14:00–19:15","a":"2027-02-02","b":"2027-02-26","hs":840,"he":1155,"c":"n"},{"m":"Neumo","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-11","b":"2027-01-22","hs":720,"he":1020,"c":"c"},{"m":"Neumo","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-25","b":"2027-02-05","hs":720,"he":1020,"c":"c"},{"m":"Neumo","s":"Piñero","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"c"},{"m":"Neumo","s":"Muñiz","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-22","b":"2027-03-05","hs":420,"he":720,"c":"c"},{"m":"Neurocirugía","s":"Fernández","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-01","b":"2027-02-12","hs":420,"he":720,"c":"q"},{"m":"Neurocirugía","s":"Eva Perón (San Martín)","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"08:00–12:00","a":"2027-02-08","b":"2027-02-19","hs":480,"he":720,"c":"q"},{"m":"Neurocirugía","s":"Bicentenario (Ituzaingó)","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Neurocirugía","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Neurocirugía","s":"San Miguel","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-15","b":"2027-02-26","hs":720,"he":1020,"c":"q"},{"m":"Neurología","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-11","b":"2027-01-29","hs":720,"he":1020,"c":"c"},{"m":"Neurología","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-18","b":"2027-02-05","hs":420,"he":720,"c":"c"},{"m":"Neurología","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-08","b":"2027-02-26","hs":720,"he":1020,"c":"c"},{"m":"Neurología","s":"Eneri – Sagrada Familia","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-15","b":"2027-03-05","hs":720,"he":1020,"c":"c"},{"m":"Neurología","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-03-05","hs":420,"he":720,"c":"c"},{"m":"Nutrición","s":"De Clínicas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-01-15","hs":420,"he":720,"c":"c"},{"m":"Nutrición","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-01-22","hs":420,"he":720,"c":"c"},{"m":"Nutrición","s":"Español","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-02-19","hs":420,"he":720,"c":"c"},{"m":"Obstetricia","s":"Durand","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-02-05","hs":420,"he":720,"c":"q"},{"m":"Obstetricia","s":"Mar del Plata","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-02-05","hs":420,"he":720,"c":"q"},{"m":"Obstetricia","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-02-05","hs":420,"he":720,"c":"q"},{"m":"Obstetricia","s":"Fernández","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-18","b":"2027-02-19","hs":420,"he":720,"c":"q"},{"m":"Obstetricia","s":"Santojanni","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-25","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Obstetricia","s":"Posadas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-01","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Otorrino","s":"Álvarez","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-01-15","hs":420,"he":720,"c":"q"},{"m":"Otorrino","s":"Durand","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-01-22","hs":420,"he":720,"c":"q"},{"m":"Otorrino","s":"Fernández","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Otorrino","s":"Milstein","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Otorrino","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Toxicología","s":"De Clínicas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"13:00–16:00","a":"2027-02-01","b":"2027-03-10","hs":780,"he":960,"c":"n"},{"m":"Toxicología","s":"Facultad","o":"P","d":[1,2,3,4],"dt":"Lun a jue","h":"14:00–18:00","a":"2027-02-01","b":"2027-03-29","hs":840,"he":1080,"c":"n"},{"m":"Toxicología","s":"Fernández","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"13:00–16:00","a":"2027-02-01","b":"2027-03-05","hs":780,"he":960,"c":"n"},{"m":"Toxicología","s":"De Niños","o":"P","d":[3,4,5],"dt":"Mié, jue y vie","h":"12:00–17:00","a":"2027-02-04","b":"2027-03-18","hs":720,"he":1020,"c":"n"},{"m":"Traumato","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-04","b":"2027-01-22","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Milstein","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-11","b":"2027-01-29","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Fernández","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-01-18","b":"2027-02-05","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-01-25","b":"2027-02-12","hs":720,"he":1020,"c":"q"},{"m":"Traumato","s":"Adrogué","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Ezeiza","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Penna","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"San Isidro","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Álvarez","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-08","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"De Clínicas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Traumato","s":"Sanatorio Santa Bárbara","o":"S","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-15","b":"2027-03-05","hs":720,"he":1020,"c":"q"},{"m":"Urología","s":"De Clínicas","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"12:00–17:00","a":"2027-02-08","b":"2027-02-19","hs":720,"he":1020,"c":"q"},{"m":"Urología","s":"Ramos Mejía","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Urología","s":"San Isidro","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-15","b":"2027-02-26","hs":420,"he":720,"c":"q"},{"m":"Urología","s":"De Clínicas (Comisión 1)","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-22","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Urología","s":"De Clínicas (Comisión 2)","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-22","b":"2027-03-05","hs":420,"he":720,"c":"q"},{"m":"Urología","s":"Durand","o":"P","d":[1,2,3,4,5],"dt":"Lun a vie","h":"07:00–12:00","a":"2027-02-22","b":"2027-03-05","hs":420,"he":720,"c":"q"}];
 
 const { MES, SEM, esc, data, iso, porExtenso, curta, calendario, janela, aviso, doisToques, chips, seg, campo, icone } = window.NV;
 const raiz = document.getElementById('nvAgenda');
@@ -6202,7 +6205,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const maiuscula = t => t.charAt(0).toUpperCase() + t.slice(1);
 
 // ---------- dados ----------
-let userEvents = [], recurringEvents = [], eventOverrides = [], planoTreino = null, carregado = false;
+let userEvents = [], recurringEvents = [], eventOverrides = [], planoTreino = null, verao = null, carregado = false;
 const CHAVES = { eventos:'agenda_user_events', repete:'agenda_recurring', ajustes:'agenda_event_overrides' };
 const falhou = k => !!(window.__getFalhou && window.__getFalhou.has(k));
 async function ler(chave){
@@ -6213,6 +6216,12 @@ async function carregar(){
   if(window.PEND) await PEND.ensure();
   [userEvents, recurringEvents, eventOverrides] = await Promise.all([ler(CHAVES.eventos), ler(CHAVES.repete), ler(CHAVES.ajustes)]);
   try{ const r = await storageGetWithRetry('treino_plan'); planoTreino = r && r.value ? JSON.parse(r.value) : null; }catch(e){}
+  // cursadas do plano de verão escolhido em Faculdade › Cortitas (aqui só para ver)
+  try{
+    const r = await storageGetWithRetry('faculdade_verano_plan'), v = r && r.value ? JSON.parse(r.value) : null;
+    const p = v && v.planes && (v.planes.find(x => x.id === v.activo) || v.planes[0]);
+    if(p) verao = { nome:p.nome, itens:(p.ids || []).map(id => VERANO.find(x => x.m + '|' + x.s + '|' + x.a === id)).filter(Boolean).sort((a, b) => a.a.localeCompare(b.a)) };
+  }catch(e){}
   carregado = true;
 }
 // não grava por cima do que não conseguiu ler
@@ -6308,8 +6317,9 @@ function guarda(e, s){
 }
 
 // ---------- estado da tela ----------
-const tela = { vista:'semanas', ini:'', sel:hojeIso() };
+const tela = { vista:'mensal', ini:'', sel:hojeIso(), dias:30 };
 try{ const g = JSON.parse(sessionStorage.getItem('tela_agenda') || 'null'); if(g && g.dia === hojeIso()) Object.assign(tela, g.tela); }catch(e){}
+if(tela.vista !== 'cuadri') tela.vista = 'mensal';
 const lembrar = () => { try{ sessionStorage.setItem('tela_agenda', JSON.stringify({ dia:hojeIso(), tela })); }catch(e){} };
 const segunda = s => soma(s, -((data(s).getDay() + 6) % 7));
 
@@ -6345,57 +6355,52 @@ function painelChegando(todos){
   </section>`;
 }
 
-// ---------- calendário corrido: quantas semanas couberem na tela ----------
-const semanas = () => innerWidth <= 640 ? 5 : Math.min(9, Math.max(4, Math.floor((innerHeight - 196) / 96)));
-function inicio(){
-  if(tela.ini) return tela.ini;
-  if(tela.vista === 'cuadri'){
-    // termina na última semana que teve aula
-    const aulas = todosEventos().filter(daFaculdade).map(e => e.d).sort();
-    if(aulas.length && aulas[aulas.length - 1] < hojeIso()) return soma(segunda(aulas[aulas.length - 1]), -7 * (semanas() - 1));
-  }
-  return segunda(hojeIso());
+// ---------- cuadrimestre: os próximos 6 meses, um calendário por mês ----------
+const CORES_CURSADA = ['#0a7ea4','#c2255c','#e0590b','#07875a','#8b3fd9','#4b50d8'];
+const cursadasDe = s => {
+  if(!verao) return [];
+  const wd = data(s).getDay();
+  return verao.itens.map((r, i) => ({ r, cor:CORES_CURSADA[i % CORES_CURSADA.length] })).filter(x => x.r.a <= s && x.r.b >= s && x.r.d.includes(wd));
+};
+// começa no mês atual; na última semana do mês já começa no seguinte
+function seisMeses(){
+  const b = data(soma(hojeIso(), 7));
+  return Array.from({ length:6 }, (_, i) => new Date(b.getFullYear(), b.getMonth() + i, 1));
 }
-let porDia = 3;
-function vistaCalendario(){
-  refs = [];
-  const h = hojeIso(), todos = todosEventos(), n = semanas(), ini = inicio();
-  // altura de cada semana para o calendário fechar certinho na tela
-  const alt = innerWidth <= 640 ? 54 : Math.max(80, Math.floor((innerHeight - 196 - (n - 1) * 4) / n));
-  porDia = Math.max(2, Math.floor((alt - 30) / (innerWidth >= 1500 ? 21 : 17)));
-  let celulas = '';
-  for(let i = 0; i < n * 7; i++){
-    const s = soma(ini, i), d = data(s);
-    const itens = itensDoDia(s, todos).filter(passaFiltro);
-    const cabe = itens.length > porDia ? porDia - 1 : porDia;
-    const prova = itens.some(e => /-strong$/.test(e.c || ''));
-    const nomeia = i === 0 || d.getDate() === 1;
-    celulas += `<div class="ag-cel${d.getMonth() % 2 ? ' par' : ''}${d.getDay() === 0 || d.getDay() === 6 ? ' fds' : ''}${s === h ? ' hoje' : ''}${s === tela.sel ? ' sel' : ''}${s < h ? ' passou' : ''}${prova ? ' prova' : ''}" data-a="sel" data-dia="${s}" role="button" tabindex="0" aria-label="${porExtenso(s)}">
-      <b>${d.getDate()}${nomeia ? ` <em>${MES[d.getMonth()].slice(0, 3)}</em>` : ''}</b>
-      <div class="ag-minis">${itens.slice(0, cabe).map(e => { const r = guarda(e, s); return `<span class="ag-mini" style="--c:${tipo(e).cor}" draggable="${r >= 0}" data-ref="${r}" title="${esc(e.ti)}">${e.t ? `<i>${esc(e.t)}</i> ` : ''}${esc(e.ti)}</span>`; }).join('')}${itens.length > cabe ? `<small>mais ${itens.length - cabe}</small>` : ''}</div>
-      ${itens.length ? `<div class="ag-pontos">${itens.slice(0, 4).map(e => `<u style="background:${tipo(e).cor}"></u>`).join('')}</div>` : ''}
-    </div>`;
-  }
-  return `
-    <div class="ag-tela">
-      <section class="n-cartao ag-mes">
-        <div class="ag-semana">${['seg','ter','qua','qui','sex','sáb','dom'].map((x, i) => `<span class="${i > 4 ? 'fds' : ''}">${x}</span>`).join('')}</div>
-        <div class="ag-cels" style="--alt:${alt}px">${celulas}</div>
-      </section>
-      <div class="ag-lado">${painelDia(todos)}${painelChegando(todos)}${painelRepete()}</div>
-    </div>`;
-}
-// o nome do período e as setas, na barra de cima
+// o período mostrado, na barra de cima
 function periodo(){
-  if(tela.vista === 'lista') return '';
-  const a = data(inicio()), b = data(soma(inicio(), semanas() * 7 - 1));
-  const nome = d => maiuscula(MES[d.getMonth()].slice(0, 3));
-  const txt = a.getMonth() === b.getMonth() ? `${maiuscula(MES[a.getMonth()])} ${a.getFullYear()}`
-    : a.getFullYear() === b.getFullYear() ? `${nome(a)} – ${nome(b)} ${b.getFullYear()}` : `${nome(a)} ${a.getFullYear()} – ${nome(b)} ${b.getFullYear()}`;
-  return `<b>${txt}</b><div class="ag-setas">
-    <button type="button" data-a="anda" data-n="-1" aria-label="Semanas anteriores">‹</button>
-    <button type="button" class="ag-hoje" data-a="hoje">Hoje</button>
-    <button type="button" data-a="anda" data-n="1" aria-label="Próximas semanas">›</button>
+  if(tela.vista === 'mensal') return `<b>${curta(hojeIso())} – ${curta(soma(hojeIso(), tela.dias - 1))}</b>`;
+  const m = seisMeses(), a = m[0], b = m[5];
+  return `<b>${maiuscula(MES[a.getMonth()])}${a.getFullYear() !== b.getFullYear() ? ' ' + a.getFullYear() : ''} – ${MES[b.getMonth()]} ${b.getFullYear()}</b>`;
+}
+function mesCal(ini, todos){
+  const ano = ini.getFullYear(), mes = ini.getMonth(), h = hojeIso();
+  const vazios = (ini.getDay() + 6) % 7, ultimo = new Date(ano, mes + 1, 0).getDate();
+  let cels = '<i></i>'.repeat(vazios);
+  for(let n = 1; n <= ultimo; n++){
+    const s = iso(new Date(ano, mes, n)), itens = itensDoDia(s, todos).filter(passaFiltro), curs = cursadasDe(s);
+    const wd = data(s).getDay(), prova = itens.some(e => /-strong$/.test(e.c || ''));
+    const marcas = curs.map(x => x.cor).concat(itens.map(e => tipo(e).cor)).slice(0, 4);
+    const titulo = curs.map(x => x.r.m + ' · ' + x.r.s).concat(itens.map(e => e.ti)).join(' | ');
+    cels += `<button type="button" class="ag-d${wd === 0 || wd === 6 ? ' fds' : ''}${s === h ? ' hoje' : ''}${s === tela.sel ? ' sel' : ''}${prova ? ' prova' : ''}" data-a="sel" data-dia="${s}" title="${esc(titulo)}" aria-label="${porExtenso(s)}"><b>${n}</b><span>${marcas.map(c => `<u style="background:${c}"></u>`).join('')}</span></button>`;
+  }
+  return `<section class="n-cartao ag-mesc"><div class="n-cab"><b>${maiuscula(MES[mes])} ${ano}</b></div>
+    <div class="ag-7">${['S','T','Q','Q','S','S','D'].map(x => `<em>${x}</em>`).join('')}${cels}</div></section>`;
+}
+function painelVerao(){
+  if(!verao || !verao.itens.length) return '';
+  return `<section class="n-cartao ag-verao"><div class="n-cab"><b>Plano de verão</b></div>
+    <p class="ag-nota">${esc(verao.nome)}</p>
+    ${verao.itens.map((r, i) => `<button type="button" class="ag-logo" style="--c:${CORES_CURSADA[i % CORES_CURSADA.length]}" data-a="ir" data-dia="${r.a}"><i></i><span>${esc(r.m)}<small>${esc(r.s)} · ${curta(r.a)} a ${curta(r.b)} · ${esc(r.h)}</small></span></button>`).join('')}
+    <button type="button" class="ag-mais" data-a="ver-verao">Mudar o plano</button>
+  </section>`;
+}
+function vistaCuadri(){
+  refs = [];
+  const todos = todosEventos();
+  return `<div class="ag-tela">
+    <div class="ag-meses">${seisMeses().map(m => mesCal(m, todos)).join('')}</div>
+    <div class="ag-lado">${painelDia(todos)}${painelVerao()}</div>
   </div>`;
 }
 
@@ -6415,7 +6420,7 @@ function painelDia(todos){
   const dif = Math.round((d - data(h)) / 86400000);
   return `<section class="n-cartao ag-dia">
     <div class="ag-data"><strong>${d.getDate()}</strong><div><b>${maiuscula(d.toLocaleDateString('pt-BR', { weekday:'long' }))}</b><small>${dif === 0 ? 'hoje' : dif === 1 ? 'amanhã' : dif === -1 ? 'ontem' : curta(s) + ' ' + d.getFullYear()}</small></div></div>
-    <div class="ag-evs">${itens.map(e => linhaEvento(e, s)).join('')}</div>
+    <div class="ag-evs">${cursadasDe(s).map(x => `<div class="ag-ev cursada" style="--c:${x.cor}"><span class="ag-hora">${esc(x.r.h.slice(0, 5))}</span><span class="ag-txt"><b>${esc(x.r.m)}</b><small>${esc(x.r.s)}</small></span></div>`).join('')}${itens.map(e => linhaEvento(e, s)).join('')}</div>
     <button type="button" class="ag-mais" data-a="novo" data-dia="${s}">＋ Marcar neste dia</button>
     ${escondidos.length ? `<button type="button" class="n-link" data-a="voltar-escondidos">Trazer de volta ${escondidos.length === 1 ? 'o item apagado' : 'os itens apagados'}</button>` : ''}
   </section>`;
@@ -6430,40 +6435,64 @@ function painelRepete(){
   </section>`;
 }
 
-// ---------- lista corrida (só os dias que têm alguma coisa) ----------
-function vistaLista(){
+// ---------- mensal: a lista de dias, um cartão por dia, lado a lado ----------
+function cartaoDia(s, todos){
+  const d = data(s), h = hojeIso(), itens = itensDoDia(s, todos), agora = new Date();
+  const dif = Math.round((d - data(h)) / 86400000);
+  const apagados = eventOverrides.some(o => o.hide && o.d === s);
+  const linha = e => {
+    const r = guarda(e, s), ti = tipo(e);
+    const passou = s === h && e.t && valorHora(e) < agora.getHours() * 100 + agora.getMinutes();
+    return `<button type="button" class="ag-it${passou ? ' passou' : ''}" style="--c:${ti.cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc(ti.nome + (e.w ? ' · ' + e.w : ''))}">${e.t ? `<i>${esc(e.t)}</i>` : ''}<span>${esc(e.ti)}${e.w ? `<small>${esc(e.w)}</small>` : ''}</span></button>`;
+  };
+  return `<article class="ag-dc${dif === 0 ? ' hoje' : ''}${d.getDay() === 0 || d.getDay() === 6 ? ' fds' : ''}${itens.some(e => /-strong$/.test(e.c || '')) ? ' prova' : ''}${itens.length ? '' : ' vazio'}" data-dia="${s}">
+    <header><strong>${d.getDate()}</strong><div><b>${d.toLocaleDateString('pt-BR', { weekday:'long' }).replace('-feira', '')}</b><small>${dif === 0 ? 'hoje' : dif === 1 ? 'amanhã' : MES[d.getMonth()]}</small></div>
+      ${apagados ? `<button type="button" data-a="voltar-escondidos" data-dia="${s}" title="Trazer de volta o que foi apagado" aria-label="Trazer de volta o que foi apagado">↺</button>` : ''}
+      <button type="button" data-a="novo" data-dia="${s}" aria-label="Marcar em ${curta(s)}">＋</button></header>
+    ${itens.length ? `<div class="ag-its">${itens.map(linha).join('')}</div>` : ''}
+  </article>`;
+}
+// o que já está marcado depois do último dia mostrado
+function painelDepois(){
+  const fim = soma(hojeIso(), tela.dias - 1), ja = new Set();
+  const lista = todosEventos().filter(e => e.d > fim).sort((a, b) => a.d.localeCompare(b.d))
+    .filter(e => { const k = e.d + e.ti.split('—')[0]; if(ja.has(k)) return false; ja.add(k); return true; });
+  if(!lista.length) return '';
+  return `<section class="n-cartao ag-depois"><div class="n-cab"><b>Mais pra frente</b></div>
+    <div>${lista.map(e => `<button type="button" class="ag-logo" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${e.d}"><b><em>${data(e.d).getDate()}</em>${MES[data(e.d).getMonth()].slice(0, 3)}</b><span>${esc(e.ti)}</span></button>`).join('')}</div>
+  </section>`;
+}
+function vistaMensal(){
   refs = [];
-  const h = hojeIso(), todos = todosEventos().filter(e => e.d >= h);
-  const ultimo = todos.reduce((m, e) => e.d > m ? e.d : m, soma(h, 60));
-  let html = '', mesAtual = '';
-  for(let s = h, n = 0; s <= ultimo && n < 420; s = soma(s, 1), n++){
-    // depois de 60 dias só aparece o que foi marcado; o que se repete não enche a lista
-    const itens = (n < 60 ? itensDoDia(s, todos) : todos.filter(e => e.d === s).sort((a, b) => valorHora(a) - valorHora(b))).filter(passaFiltro);
-    if(!itens.length) continue;
-    const d = data(s), chave = s.slice(0, 7);
-    if(chave !== mesAtual){
-      if(mesAtual) html += '</section>';
-      mesAtual = chave;
-      html += `<section class="n-cartao n-c12 ag-bloco"><div class="n-cab"><b>${maiuscula(MES[d.getMonth()])} ${d.getFullYear()}</b></div>`;
-    }
-    html += `<div class="ag-linha${s === h ? ' hoje' : ''}"><button type="button" class="ag-quando" data-a="ir" data-dia="${s}"><strong>${d.getDate()}</strong><small>${SEM[d.getDay()]}</small></button><div class="ag-evs">${itens.map(e => linhaEvento(e, s)).join('')}</div></div>`;
-  }
-  return html ? html + '</section>' : `<section class="n-cartao n-c12"><div class="n-oco"><i>🌤️</i><p>Nada marcado.</p></div></section>`;
+  const h = hojeIso(), todos = todosEventos();
+  const dias = Array.from({ length:tela.dias }, (_, i) => cartaoDia(soma(h, i), todos)).join('');
+  return `<div class="ag-tela">
+    <div class="ag-col"><div class="ag-grade">${dias}</div>
+      <button type="button" class="ag-mais" data-a="mais-dias">Mostrar mais 30 dias</button></div>
+    <div class="ag-lado">${painelChegando(todos)}${painelDepois()}${painelRepete()}</div>
+  </div>`;
 }
 
 function desenhar(){
   if(!carregado) return;
   lembrar();
   V('periodo').innerHTML = periodo();
-  V('vistas').innerHTML = [['semanas','mensal','Calendário'],['lista','lista','Lista'],['cuadri','cuadri','Cuadrimestre']]
+  V('vistas').innerHTML = [['mensal','mensal','Mensal'],['cuadri','cuadri','Cuadrimestre']]
     .map(([k, v, t]) => `<button type="button" class="${tela.vista === k ? 'sel' : ''}" data-a="vista" data-k="${k}" data-view="${v}">${t}</button>`).join('');
-  V('corpo').innerHTML = tela.vista === 'lista' ? vistaLista() : vistaCalendario();
+  V('corpo').innerHTML = tela.vista === 'mensal' ? vistaMensal() : vistaCuadri();
 }
-// escolhe um dia e, se ele estiver fora da tela, leva o calendário até lá
+// escolhe um dia; se ele estiver fora do que está na tela, leva a tela até lá
 function irPara(s){
   tela.sel = s;
-  const ini = inicio();
-  if(s < ini || s > soma(ini, semanas() * 7 - 1)) tela.ini = segunda(s);
+  if(tela.vista !== 'mensal') return;
+  const n = Math.round((data(s) - data(hojeIso())) / 86400000);
+  if(n >= tela.dias) tela.dias = Math.ceil((n + 1) / 30) * 30;
+}
+function mostraDia(s){
+  const c = raiz.querySelector(`.ag-dc[data-dia="${s}"]`);
+  if(!c) return;
+  c.scrollIntoView({ behavior:'smooth', block:'center' });
+  c.classList.add('achado'); setTimeout(() => c.classList.remove('achado'), 1800);
 }
 
 // ---------- hora digitada ----------
@@ -6507,7 +6536,7 @@ function tituloAcademia(s){
   return 'Academia 🏋️' + (dia && dia.focus ? ' — ' + dia.focus : '');
 }
 function novo(dia, qual){
-  const s = dia || (tela.vista === 'lista' ? hojeIso() : tela.sel);
+  const s = dia || (tela.vista === 'mensal' ? hojeIso() : tela.sel);
   const st = { tipo:qual || 'evento', d:s, mes:s.slice(0, 7), t:'', ti:'', w:'', cal:false, rep:'weekly', wd:data(s).getDay(), n:'14' };
   const abertas = window.PEND ? PEND.list.filter(p => !p.done) : [];
   janela({
@@ -6558,6 +6587,8 @@ function novo(dia, qual){
       if(!salvaRepete()){ recurringEvents.pop(); return; }
     } else {
       const ev = { id:uid(), d:st.d, t, ti, c:st.tipo === 'academia' || st.pend ? 'pessoal' : 'evento' };
+      // marcado olhando o cuadrimestre: aparece nos dois
+      if(tela.vista === 'cuadri' && st.tipo === 'evento') ev.scope = 'cuadri';
       if(st.w.trim() && st.tipo === 'evento') ev.w = st.w.trim();
       if(st.pend) ev.fromPend = true;
       userEvents.push(ev);
@@ -6649,21 +6680,27 @@ raiz.addEventListener('click', ev => {
   const b = ev.target.closest('[data-a]');
   if(!b || !carregado) return;
   const a = b.dataset.a;
-  if(a === 'vista'){ tela.vista = b.dataset.k; tela.ini = ''; if(tela.vista === 'cuadri') tela.sel = soma(inicio(), semanas() * 7 - 7); else tela.sel = hojeIso(); desenhar(); }
-  else if(a === 'anda'){ tela.ini = soma(inicio(), Number(b.dataset.n) * 7 * Math.max(1, semanas() - 1)); tela.sel = tela.ini; desenhar(); }
-  else if(a === 'hoje'){ tela.ini = segunda(hojeIso()); tela.sel = hojeIso(); desenhar(); }
+  if(a === 'vista'){
+    tela.vista = b.dataset.k;
+    const primeiro = iso(seisMeses()[0]);
+    tela.sel = tela.vista === 'cuadri' && primeiro > hojeIso() ? primeiro : hojeIso();
+    desenhar();
+  }
   else if(a === 'sel'){
     const s = b.dataset.dia;
     if(s === tela.sel && ev.detail === 2) return novo(s);
     tela.sel = s; desenhar();
     if(innerWidth <= 960) raiz.querySelector('.ag-dia').scrollIntoView({ behavior:'smooth', block:'nearest' });
   }
-  else if(a === 'ir'){ if(tela.vista === 'lista') tela.vista = 'semanas'; irPara(b.dataset.dia); desenhar(); scrollTo({ top:0, behavior:'smooth' }); }
+  else if(a === 'ver-verao') clicaDepois('faculdade', '[data-sec="cortitas"]');
+  else if(a === 'ir'){ irPara(b.dataset.dia); desenhar(); if(tela.vista === 'mensal') mostraDia(b.dataset.dia); else scrollTo({ top:0, behavior:'smooth' }); }
+  else if(a === 'mais-dias'){ tela.dias += 30; desenhar(); }
   else if(a === 'novo') novo(b.dataset.dia, b.dataset.tipo);
   else if(a === 'editar') editar(refs[Number(b.dataset.ref)]);
   else if(a === 'voltar-escondidos'){
     if(falhou(CHAVES.ajustes)) return aviso('⚠ Sem conexão: não salvei.');
-    eventOverrides = eventOverrides.filter(o => !(o.hide && o.d === tela.sel));
+    const dia = b.dataset.dia || tela.sel;
+    eventOverrides = eventOverrides.filter(o => !(o.hide && o.d === dia));
     salvaAjustes(); desenhar();
   }
   else if(a === 'apaga-rc' && doisToques(b, 'apagar?')){
@@ -6672,9 +6709,6 @@ raiz.addEventListener('click', ev => {
     if(!salvaRepete()){ recurringEvents = antes; return; }
     desenhar(); aviso('Apagado.');
   }
-});
-raiz.addEventListener('keydown', ev => {
-  if((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList.contains('ag-cel')){ ev.preventDefault(); ev.target.click(); }
 });
 // arrastar um item para outro dia (computador; no celular muda o dia pela janela)
 let levando = null;
@@ -6685,25 +6719,20 @@ raiz.addEventListener('dragstart', ev => {
   ev.dataTransfer.effectAllowed = 'move';
   ev.dataTransfer.setData('text/plain', el.textContent.trim());
 });
-const limpaAlvo = () => raiz.querySelectorAll('.ag-cel.alvo').forEach(x => x.classList.remove('alvo'));
+const limpaAlvo = () => raiz.querySelectorAll('.alvo').forEach(x => x.classList.remove('alvo'));
 raiz.addEventListener('dragover', ev => {
-  const c = ev.target.closest('.ag-cel');
+  const c = ev.target.closest('.ag-d, .ag-dc');
   if(!c || !levando) return;
   ev.preventDefault(); limpaAlvo(); c.classList.add('alvo');
 });
 raiz.addEventListener('drop', ev => {
-  const c = ev.target.closest('.ag-cel');
+  const c = ev.target.closest('.ag-d, .ag-dc');
   if(!c || !levando) return;
   ev.preventDefault(); limpaAlvo(); mover(levando, c.dataset.dia); levando = null;
 });
 raiz.addEventListener('dragend', () => { levando = null; limpaAlvo(); });
 
 const pronto = carregar().then(desenhar);
-let esperaT, tamanho = '';
-addEventListener('resize', () => { clearTimeout(esperaT); esperaT = setTimeout(() => {
-  const t = semanas() + 'x' + Math.floor(innerHeight / 40);
-  if(t !== tamanho && raiz.offsetParent && !window.NV.aberta){ tamanho = t; desenhar(); }
-}, 180); });
 window.refreshAgendaPend = function(){};
 window.refreshAgendaExternal = async function(){
   userEvents = await ler(CHAVES.eventos);

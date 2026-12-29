@@ -6621,15 +6621,6 @@ function listaDias(dias, todos){
   }).join('')}</div>`;
 }
 // o que já está marcado depois do último dia mostrado
-function painelDepois(){
-  const fim = soma(hojeIso(), tela.dias - 1), ja = new Set();
-  const lista = todosEventos().filter(e => e.d > fim).sort((a, b) => a.d.localeCompare(b.d))
-    .filter(e => { const k = e.d + e.ti.split('—')[0]; if(ja.has(k)) return false; ja.add(k); return true; });
-  if(!lista.length) return '';
-  return `<section class="n-cartao ag-depois"><div class="n-cab"><b>Mais pra frente</b></div>
-    <div>${lista.map(e => `<button type="button" class="ag-logo" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${e.d}"><b><em>${data(e.d).getDate()}</em>${MES[data(e.d).getMonth()].slice(0, 3)}</b><span>${esc(comFoto(e))}</span></button>`).join('')}</div>
-  </section>`;
-}
 function vistaMensal(){
   refs = [];
   const h = hojeIso(), todos = todosEventos();
@@ -6639,7 +6630,7 @@ function vistaMensal(){
   return `<div class="ag-tela">
     <div class="ag-col">${historico('no-alto')}${listaDias(dias, todos)}
       <button type="button" class="ag-mais" data-a="mais-dias">Mostrar mais 30 dias</button></div>
-    <div class="ag-lado">${painelChegando(todos)}${historico('no-lado')}${painelDepois()}</div>
+    <div class="ag-lado">${painelChegando(todos)}${historico('no-lado')}</div>
   </div>`;
 }
 

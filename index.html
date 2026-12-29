@@ -6385,6 +6385,24 @@ const PERIODO_ICONE = {
   tarde:['Tarde', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M19.100 4.900l-1.400 1.400M6.300 17.700l-1.400 1.400"/>'],
   noite:['Noite', '<path d="M12 3a7.5 7.5 0 0 0 9 9 9 9 0 1 1-9-9z"/>'],
 };
+// figurinha escolhida pelo nome; só na tela, o título salvo não muda
+const FOTINHAS = [
+  [/futebol|futsal|\bbola\b|pelada/i, '⚽'], [/churrasco|asado/i, '🥩'], [/academia|\btreino\b/i, '🏋️'], [/corrida|correr/i, '🏃'], [/nata[cç]|piscina/i, '🏊'],
+  [/t[eê]nis|padel|p[aá]del/i, '🎾'], [/v[oô]lei/i, '🏐'], [/basquete/i, '🏀'],
+  [/psic[oó]log|terapia/i, '🧠'], [/fisioter/i, '💆'], [/dentista/i, '🦷'], [/consulta|m[eé]dic[oa]\b/i, '🩺'], [/guardia|hospital|rotaci/i, '🏥'],
+  [/parcial|recup|examen|\bfinal\b|\bprova\b/i, '📝'], [/estud|\baula|clase|apunte|cursada|ateneo/i, '📚'],
+  [/anivers|\bcumple/i, '🎂'], [/festa|fiesta|boliche|balada/i, '🎉'], [/cinema|filme|pel[ií]cula/i, '🎬'], [/\bshow\b|m[uú]sica|recital/i, '🎵'],
+  [/viagem|viaje|\bvoo\b|vuelo|aeroporto|aeropuerto/i, '✈️'], [/praia|playa/i, '🏖️'],
+  [/\bbar\b|cerveja|chopp|birra/i, '🍺'], [/caf[eé]|merienda/i, '☕'], [/pizza/i, '🍕'], [/jantar|almo[cç]o|restaurante|\bcena\b|almuerzo/i, '🍽️'],
+  [/mercado|\bs[uú]per\b|compra/i, '🛒'], [/cabelo|barbe|peluquer/i, '💈'], [/limpar|limpeza|faxina/i, '🧹'], [/lavar|lavander/i, '🧺'], [/cozinh/i, '🍳'],
+  [/pagar|\bbanco\b|aluguel|alquiler|\bconta\b/i, '💸'], [/\bdni\b|migra|tr[aá]mite/i, '📄'],
+];
+function comFoto(e){
+  const ti = e.ti || '';
+  if(/\p{Extended_Pictographic}/u.test(ti)) return ti;
+  const achou = FOTINHAS.find(f => f[0].test(ti));
+  return achou ? ti + ' ' + achou[1] : ti;
+}
 // caixinha da hora
 function caixaHora(e){
   const p = PERIODO_ICONE[periodoDe(e)];
@@ -6444,7 +6462,7 @@ function painelChegando(todos){
     <div class="n-cab"><b>Chegando</b></div>
     ${lista.map(({ e, s, n }) => `<button type="button" class="ag-logo${n === 0 ? ' hoje' : ''}${daViagem(e)}" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${s}">
       <b><em>${data(s).getDate()}</em>${SEM[data(s).getDay()]}</b>
-      <span>${esc(e.ti)}<small>${n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : 'Em ' + n + ' dias'}${e.t ? ' · ' + esc(e.t) : ''}</small></span>
+      <span>${esc(comFoto(e))}<small>${n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : 'Em ' + n + ' dias'}${e.t ? ' · ' + esc(e.t) : ''}</small></span>
     </button>`).join('')}
   </section>`;
 }
@@ -6479,7 +6497,7 @@ function mesGrande(m, todos){
   for(let n = 1; n <= ultimo; n++){
     const s = iso(new Date(ano, mes, n)), itens = doDia(s, todos);
     const wd = data(s).getDay(), prova = itens.some(e => /-strong$/.test(e.c || ''));
-    const escritos = itens.map(e => { const r = guarda(e, s); return `<button type="button" class="ag-pl${daViagem(e)}" style="--c:${tipo(e).cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}">${e.t ? `<i>${esc(e.t)}</i> ` : ''}${esc(e.ti)}</button>`; }).join('');
+    const escritos = itens.map(e => { const r = guarda(e, s); return `<button type="button" class="ag-pl${daViagem(e)}" style="--c:${tipo(e).cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}">${e.t ? `<i>${esc(e.t)}</i> ` : ''}${esc(comFoto(e))}</button>`; }).join('');
     cels += `<div class="ag-d${wd === 0 || wd === 6 ? ' fds' : ''}${s === h ? ' hoje' : ''}${prova ? ' prova' : ''}${escritos ? '' : ' vazio'}" data-a="sel" data-dia="${s}">
       <b>${n}<small> ${SEM[wd]}</small></b>${escritos}</div>`;
   }
@@ -6499,7 +6517,7 @@ function janelaDia(s){
   const minhas = itens.map(e => guarda(e, s));
   janela({
     titulo:porExtenso(s), cor:COR,
-    desenha:() => `<div class="ag-evs">${itens.map((e, i) => `<button type="button" class="ag-ev" style="--c:${tipo(e).cor}" data-a="ed" data-i="${i}">${caixaHora(e)}<span class="ag-txt"><b>${esc(e.ti)}</b><small>${tipo(e).nome}${e.w ? ' · ' + esc(e.w) : ''}</small></span></button>`).join('')}</div>
+    desenha:() => `<div class="ag-evs">${itens.map((e, i) => `<button type="button" class="ag-ev" style="--c:${tipo(e).cor}" data-a="ed" data-i="${i}">${caixaHora(e)}<span class="ag-txt"><b>${esc(comFoto(e))}</b><small>${tipo(e).nome}${e.w ? ' · ' + esc(e.w) : ''}</small></span></button>`).join('')}</div>
       ${itens.length ? '' : '<p class="ag-nota">Nada marcado neste dia.</p>'}
       <button type="button" class="n-cheio" data-a="marcar">＋ Marcar neste dia</button>`,
     clique:(a, b, api) => {
@@ -6532,7 +6550,7 @@ function linhaDia(s, todos){
   const linha = e => {
     const r = guarda(e, s), ti = tipo(e);
     const passou = s === h && e.t && valorHora(e) < agora.getHours() * 100 + agora.getMinutes();
-    return `<button type="button" class="ag-it${passou ? ' passou' : ''}${ti.nome === 'Prova' ? ' prova' : ''}${daViagem(e)}" style="--c:${ti.cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc(e.ti + (e.w ? ' · ' + e.w : ''))}">${caixaHora(e)}<span>${esc(e.ti)}</span>${daViagem(e) ? '' : `<em>${ti.cat}</em>`}</button>`;
+    return `<button type="button" class="ag-it${passou ? ' passou' : ''}${ti.nome === 'Prova' ? ' prova' : ''}${daViagem(e)}" style="--c:${ti.cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc(e.ti + (e.w ? ' · ' + e.w : ''))}">${caixaHora(e)}<span>${esc(comFoto(e))}</span>${daViagem(e) ? '' : `<em>${ti.cat}</em>`}</button>`;
   };
   const junto = ({ g, lista }) => `<button type="button" class="ag-it junto" style="--c:${tipo(lista[0]).cor}" data-a="sel" data-dia="${s}" title="${esc(lista.map(e => e.ti).join('\n'))}"><i class="ag-hr sem">dia</i><span><b>${lista.length} ${g.nome.toLowerCase()}</b> ${esc(lista.map(e => curtinho(g, e.ti)).join(', '))}</span></button>`;
   const sozinhos = itens.filter(e => !agrupado(e)).map(e => ({ e, html:linha(e) }))
@@ -6567,7 +6585,7 @@ function painelDepois(){
     .filter(e => { const k = e.d + e.ti.split('—')[0]; if(ja.has(k)) return false; ja.add(k); return true; });
   if(!lista.length) return '';
   return `<section class="n-cartao ag-depois"><div class="n-cab"><b>Mais pra frente</b></div>
-    <div>${lista.map(e => `<button type="button" class="ag-logo" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${e.d}"><b><em>${data(e.d).getDate()}</em>${MES[data(e.d).getMonth()].slice(0, 3)}</b><span>${esc(e.ti)}</span></button>`).join('')}</div>
+    <div>${lista.map(e => `<button type="button" class="ag-logo" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${e.d}"><b><em>${data(e.d).getDate()}</em>${MES[data(e.d).getMonth()].slice(0, 3)}</b><span>${esc(comFoto(e))}</span></button>`).join('')}</div>
   </section>`;
 }
 function vistaMensal(){
@@ -6903,7 +6921,7 @@ window.refreshAgendaExternal = async function(){
 window.agendaDia = async function(dataISO){
   await pronto;
   const todos = todosEventos();
-  const limpa = e => ({ t:e.t || '', ti:e.ti, w:e.w || '', c:e.c, cor:tipo(e).cor, caixa:caixaHora(e) });
+  const limpa = e => ({ t:e.t || '', ti:comFoto(e), w:e.w || '', c:e.c, cor:tipo(e).cor, caixa:caixaHora(e) });
   // próximo parcial/final em até 30 dias
   const prox = todos.filter(e => !/^📖/.test(e.ti || '') && /\b(parcial|final|recuperatorio|recup)\b/i.test(e.ti || ''))
     .concat(EXAMES_UBA).filter(e => e.d >= dataISO).sort((x, y) => x.d.localeCompare(y.d))[0];

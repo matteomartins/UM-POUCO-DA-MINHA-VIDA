@@ -2993,6 +2993,9 @@
   .ag-d.prova{ background:#fff0f3; }
   .nv .ag-pl, .ag-pl{ display:block; width:100%; min-width:0; padding:3px 6px; border-radius:5px; text-align:left; font-size:11.5px; font-weight:600; line-height:1.3; overflow-wrap:anywhere; background:color-mix(in srgb,var(--c) 11%,#fff); box-shadow:inset 3px 0 0 var(--c); }
   .ag-pl i{ font-style:normal; font-weight:800; }
+  .ag-pl .fig{ font-style:normal; font-weight:400; }
+  .ag-semana em{ font-style:normal; }
+  .ag-resto{ display:none; }
 
   /* lado da lista */
   .ag-lado .n-cartao{ border-radius:18px; padding:16px; }
@@ -3033,16 +3036,23 @@
     .nv .ag-it{ gap:9px; padding:3px 4px 3px 2px; }
     .ag-hr{ flex-basis:80px; height:32px; font-size:14px; }
     .ag-it em{ display:none; }
-    .ag-meses > div{ width:100%; }
-    /* no celular o mês vira lista: só os dias que têm alguma coisa, por extenso */
-    .ag-semana{ display:none; }
-    .ag-cels{ display:block; background:none; }
-    .ag-fora, .ag-d.vazio{ display:none; }
-    .ag-d.hoje.vazio{ display:flex; }
-    .ag-d{ padding:10px 12px; border-bottom:1px solid var(--linha); }
-    .ag-d > b{ border-radius:8px; padding:0 8px; }
-    .ag-d > b small{ display:inline; margin-left:5px; font-weight:600; }
-    .nv .ag-pl, .ag-pl{ font-size:13px; padding:6px 9px; }
+    /* no celular o mês é a mesma grade do computador, só que mais apertada */
+    .ag-meses{ flex-wrap:nowrap; overflow-x:auto; gap:14px; margin:0 -4px 8px; padding:2px 4px; scrollbar-width:none; }
+    .ag-meses > div{ flex-wrap:nowrap; flex:0 0 auto; }
+    .ag-mes{ margin:0 -9px; border-radius:14px; }
+    .ag-semana, .ag-cels{ grid-template-columns:repeat(7,minmax(0,1fr)); }
+    .ag-semana span{ padding:8px 0 6px; text-align:center; font-size:10.5px; }
+    .ag-semana em{ display:none; }
+    .ag-cels{ grid-auto-rows:minmax(92px,auto); }
+    .ag-d{ gap:2px; padding:3px 1px 4px; overflow:hidden; }
+    .ag-d > b{ align-self:center; min-width:20px; height:20px; font-size:12px; }
+    /* faixinha só com o nome; o toque abre o dia inteiro */
+    .nv .ag-pl, .ag-pl{ padding:3px 2px; border-radius:4px; font-size:9.5px; font-weight:700; line-height:1.2; letter-spacing:-.02em; text-align:center; text-overflow:clip; box-shadow:none; background:color-mix(in srgb,var(--c) 22%,#fff); pointer-events:none; }
+    .ag-pl i, .ag-pl .fig{ display:none; }
+    .ag-pl.brasil, .ag-pl.argentina{ font-size:9px; }
+    .ag-pl.brasil::before, .ag-pl.argentina::before{ display:none; }
+    .ag-d > button.ag-pl:nth-of-type(n+4){ display:none; }
+    .ag-resto{ display:block; text-align:center; font-style:normal; font-size:9.5px; font-weight:800; color:var(--muted); }
   }
 
 
@@ -3192,6 +3202,13 @@
   .n-fundo .mk-figs button{ min-width:40px; height:40px; padding:0; border:0; border-radius:12px; background:#f4f4f8; font-family:inherit; font-size:19px; cursor:pointer; }
   .n-fundo .mk-figs button.larga{ padding:0 14px; font-size:13px; font-weight:700; }
   .n-fundo .mk-figs button.sel{ background:#eeeffd; box-shadow:inset 0 0 0 2px var(--accent, #4b50d8); }
+  @media(max-width:640px){
+    /* até duas linhas por faixinha, sem reticências nem bandeira */
+    .nv .ag-cels .ag-pl{ white-space:normal; overflow-wrap:anywhere; text-overflow:clip; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+    .nv .ag-cels .ag-d > button.ag-pl:nth-of-type(n+4){ display:none; }
+    .nv .ag-cels .ag-pl.brasil::before, .nv .ag-cels .ag-pl.argentina::before{ display:none; }
+  }
+  @media(max-width:640px){ .nv .ag-cels .ag-pl{ padding:0 2px; border:solid transparent; border-width:3px 0; } }
 
   /* ---------- financeiro ---------- */
   .n-mes-pilula{ display:flex; align-items:center; height:52px; padding:0 6px; border-radius:999px; background:rgba(255,255,255,.82); box-shadow:0 8px 24px rgba(0,0,0,.08); }
@@ -6542,14 +6559,15 @@ function mesGrande(m, todos){
     const s = iso(new Date(ano, mes, n)), itens = doDia(s, todos);
     const wd = data(s).getDay(), prova = itens.some(e => /-strong$/.test(e.c || ''));
     const temas = itens.filter(e => /^📖/.test(e.ti || '')), junta = temas.length > 1;
-    const escritos = itens.filter(e => !junta || !temas.includes(e)).map(e => { const r = guarda(e, s); return `<button type="button" class="ag-pl${daViagem(e)}" style="--c:${tipo(e).cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc((e.t ? e.t + (e.f ? ' às ' + e.f : '') + ' · ' : '') + e.ti)}">${e.t ? `<i>${esc(horaCurta(e.t) + (e.f ? '–' + horaCurta(e.f) : ''))}</i> ` : ''}${daViagem(e) ? '' : figura(e) + ' '}${esc(resumo(e))}</button>`; }).join('')
-      + (junta ? `<button type="button" class="ag-pl" style="--c:${tipo(temas[0]).cor}" data-a="sel" data-dia="${s}">📖 ${temas.length} temas</button>` : '');
+    const escritos = itens.filter(e => !junta || !temas.includes(e)).map(e => { const r = guarda(e, s); return `<button type="button" class="ag-pl${daViagem(e)}" style="--c:${tipo(e).cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc((e.t ? e.t + (e.f ? ' às ' + e.f : '') + ' · ' : '') + e.ti)}">${e.t ? `<i>${esc(horaCurta(e.t) + (e.f ? '–' + horaCurta(e.f) : ''))}</i> ` : ''}${daViagem(e) || !figura(e) ? '' : `<em class="fig">${figura(e)}</em> `}${esc(resumo(e))}</button>`; }).join('')
+      + (junta ? `<button type="button" class="ag-pl" style="--c:${tipo(temas[0]).cor}" data-a="sel" data-dia="${s}"><em class="fig">📖 </em>${temas.length} temas</button>` : '');
+    const total = itens.length - (junta ? temas.length - 1 : 0);
     cels += `<div class="ag-d${wd === 0 || wd === 6 ? ' fds' : ''}${s === h ? ' hoje' : ''}${prova ? ' prova' : ''}${escritos ? '' : ' vazio'}" data-a="sel" data-dia="${s}">
-      <b>${n}<small> ${SEM[wd]}</small></b>${escritos}</div>`;
+      <b>${n}<small> ${SEM[wd]}</small></b>${escritos}${total > 3 ? `<em class="ag-resto">+${total - 3}</em>` : ''}</div>`;
   }
   cels += '<i class="ag-fora"></i>'.repeat((7 - (vazios + ultimo) % 7) % 7);
   return `<section class="ag-mes">
-    <div class="ag-semana">${['Segunda','Terça','Quarta','Quinta','Sexta','Sáb','Dom'].map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="ag-semana">${['Segunda','Terça','Quarta','Quinta','Sexta','Sáb','Dom'].map(x => `<span>${x.slice(0, 3)}<em>${x.slice(3)}</em></span>`).join('')}</div>
     <div class="ag-cels">${cels}</div></section>`;
 }
 function vistaCuadri(){

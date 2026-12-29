@@ -2928,7 +2928,7 @@
   .nv .ag-novo:hover{ transform:translateY(-3px); }
   .ag-novo svg{ width:20px; height:20px; }
 
-  .ag-tela{ display:grid; grid-template-columns:minmax(0,860px); justify-content:center; }
+  .ag-tela{ display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:20px; align-items:start; }
   .ag-col{ min-width:0; }
   .ag-lado{ display:flex; flex-direction:column; gap:12px; min-width:0; }
   .nv .ag-mais{ width:100%; min-height:42px; margin-top:10px; border-radius:12px; font-size:13px; font-weight:700; color:var(--accent); background:#fff; box-shadow:inset 0 0 0 1px var(--linha); }
@@ -3175,6 +3175,16 @@
   .ag-hist .ag-mais{ flex:1; margin:0; }
   .ag-hist .ag-mais + .ag-mais{ flex:0 0 auto; padding-left:18px; padding-right:18px; }
   .ag-dc.passado{ background:#f7f7f9; }
+
+  /* mês inteiro: uma linha por compromisso */
+  .nv .ag-pl, .ag-pl{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; }
+  /* começo e fim na mesma caixinha */
+  .nv .ag-hr.com-fim span, .ag-ev .ag-hr.com-fim span, .hj-ev .ag-hr.com-fim span{ flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-start; margin:0; padding:0; line-height:1.05; color:inherit; font-size:inherit; }
+  .nv .ag-hr.com-fim small{ margin:0; color:inherit; font-size:10px; }
+  .ag-hr.com-fim small{ font-size:10px; font-weight:700; opacity:.85; }
+
+  @media(max-width:960px){ .ag-tela{ grid-template-columns:minmax(0,1fr); } .ag-hist.no-lado{ display:none; } }
+  @media(min-width:961px){ .ag-hist.no-alto{ display:none; } .ag-hist.no-lado{ margin:0; } }
 
   /* ---------- financeiro ---------- */
   .n-mes-pilula{ display:flex; align-items:center; height:52px; padding:0 6px; border-radius:999px; background:rgba(255,255,255,.82); box-shadow:0 8px 24px rgba(0,0,0,.08); }
@@ -6393,7 +6403,7 @@ const PERIODO_ICONE = {
 const FOTINHAS = [
   [/futebol|futsal|\bbola\b|pelada/i, '⚽'], [/churrasco|asado/i, '🥩'], [/academia|\btreino\b/i, '🏋️'], [/corrida|correr/i, '🏃'], [/nata[cç]|piscina/i, '🏊'],
   [/t[eê]nis|padel|p[aá]del/i, '🎾'], [/v[oô]lei/i, '🏐'], [/basquete/i, '🏀'],
-  [/psic[oó]log|terapia/i, '🧠'], [/fisioter/i, '💆'], [/dentista/i, '🦷'], [/consulta|m[eé]dic[oa]\b/i, '🩺'], [/guardia|hospital|rotaci/i, '🏥'],
+  [/diagn[oó]stico|por im[aá]g/i, '🩻'], [/psic[oó]log|terapia|neurolog/i, '🧠'], [/fisioter/i, '💆'], [/dentista/i, '🦷'], [/consulta|m[eé]dic[oa]\b/i, '🩺'], [/guardia|hospital|rotaci/i, '🏥'],
   [/parcial|recup|examen|\bfinal\b|\bprova\b/i, '📝'], [/estud|\baula|clase|apunte|cursada|ateneo/i, '📚'],
   [/anivers|\bcumple/i, '🎂'], [/festa|fiesta|boliche|balada/i, '🎉'], [/cinema|filme|pel[ií]cula/i, '🎬'], [/\bshow\b|m[uú]sica|recital/i, '🎵'],
   [/viagem|viaje|\bvoo\b|vuelo|aeroporto|aeropuerto/i, '✈️'], [/praia|playa/i, '🏖️'],
@@ -6410,17 +6420,12 @@ function comFoto(e){
 // caixinha da hora
 function caixaHora(e){
   const p = PERIODO_ICONE[periodoDe(e)];
-  return p ? `<i class="ag-hr" title="${p[0]}">${icone(p[1])}${esc(e.t)}</i>` : '<i class="ag-hr sem">dia todo</i>';
+  return p ? `<i class="ag-hr${e.f ? ' com-fim' : ''}" title="${p[0]}">${icone(p[1])}${e.f ? `<span>${esc(e.t)}<small>até ${esc(e.f)}</small></span>` : esc(e.t)}</i>` : '<i class="ag-hr sem">dia todo</i>';
 }
 function tipo(e){
   const cat = CATS[categoriaDe(e)], prova = /-strong$/.test(e.c || '');
   return { cor:cat.cor, nome:prova ? 'Prova' : cat.nome, cat:cat.nome };
 }
-const daFaculdade = e => e.id === undefined
-  ? (!e._base || e._base.key.indexOf('a:') === 0) && AULA.test(e.c || '')
-  : (e.scope === 'cuadri' || (e.scope !== 'mensal' && !['pessoal','evento','rotina','saopaulo','inscricao','asignacion'].includes(e.c)));
-const passaFiltro = e => tela.vista === 'cuadri' ? daFaculdade(e) : true;
-
 // referência usada para editar um item (evento próprio ou item fixo/repetido)
 let refs = [];
 function guarda(e, s){
@@ -6449,6 +6454,28 @@ raiz.innerHTML = `
   <div data-v="corpo"><section class="n-cartao"><div class="n-oco"><i>🗓️</i><p>Carregando…</p></div></section></div>`;
 const V = n => raiz.querySelector(`[data-v="${n}"]`);
 
+// ---------- próximos 10 dias ----------
+function painelChegando(todos){
+  const h = hojeIso(), destaques = ['evento','pessoal','saopaulo','medb-strong','farmaco-strong','psiq-strong'];
+  const lista = [];
+  for(let n = 0; n <= 10; n++){
+    const s = soma(h, n);
+    itensDoDia(s, todos).forEach(e => {
+      if(!destaques.includes(e.c) || /^\s*academia/i.test(e.ti || '') || /^\s*(in[ií]cio cursada|psiquiatr[ií]a:)/i.test(e.ti || '')) return;
+      if(e._base && e._base.key.indexOf('rc:') === 0) return;
+      lista.push({ e, s, n });
+    });
+  }
+  if(!lista.length) return '';
+  return `<section class="n-cartao ag-chegando">
+    <div class="n-cab"><b>Chegando</b></div>
+    ${lista.map(({ e, s, n }) => `<button type="button" class="ag-logo${n === 0 ? ' hoje' : ''}${daViagem(e)}" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${s}">
+      <b><em>${data(s).getDate()}</em>${SEM[data(s).getDay()]}</b>
+      <span>${esc(comFoto(e))}<small>${n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : 'Em ' + n + ' dias'}${e.t ? ' · ' + esc(e.t) : ''}</small></span>
+    </button>`).join('')}
+  </section>`;
+}
+
 // ---------- cuadrimestre: os próximos 6 meses, um calendário por mês ----------
 const CORES_CURSADA = ['#0a7ea4','#c2255c','#e0590b','#07875a','#8b3fd9','#4b50d8'];
 // os dois semestres: o que passou e o que vem
@@ -6471,7 +6498,30 @@ function seletorMes(){
   const grupo = (titulo, lista) => `<div><small>${titulo}</small>${lista.map(m => `<button type="button" class="${m === atual ? 'sel' : ''}" data-a="ver-mes" data-k="${m}">${MES[Number(m.slice(5)) - 1].slice(0, 3)}</button>`).join('')}</div>`;
   return `<nav class="ag-meses">${grupo('2026', MESES_C.slice(0, 5))}${grupo('2027', MESES_C.slice(5))}</nav>`;
 }
-const doDia = (s, todos) => itensDoDia(s, todos).filter(passaFiltro);
+const doDia = (s, todos) => itensDoDia(s, todos);
+// resumo de um compromisso para caber no quadradinho do dia
+function resumo(e){
+  if(e.curto) return e.curto;
+  if(daViagem(e)) return doBrasil(e) ? 'Brasil' : 'Argentina';
+  const ti = (e.ti || '').replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').trim();
+  const materia = /farmac|f[aá]rmac/i.test(ti) ? ' Fármaco' : /interna|med\.? ?b\b/i.test(ti) ? ' Interna' : /psiqui/i.test(ti) ? ' Psiq' : '';
+  if(/recup/i.test(ti)) return 'Recup' + materia;
+  if(/parcial/i.test(ti)) return 'Parcial' + materia;
+  if(/\bfinal\b/i.test(ti)) return 'Final' + materia;
+  const fixo = [[/psic[oó]log/i, 'Psicólogo'], [/fisioter/i, 'Fisio'], [/guardia/i, 'Guardia'], [/inscri/i, 'Inscrição'], [/asigna/i, 'Asignação']].find(x => x[0].test(ti));
+  if(fixo) return fixo[1];
+  // duas palavras que dizem algo ("cortar o cabelo", não "cortar o")
+  const liga = /^(de|da|do|del|la|las|el|los|o|a|os|as|um|uma|un|una|con|com|y|e|pra|para|al|en|no|na)$/i;
+  const fica = [];
+  for(const w of ti.split(/\s[—–·|-]\s|\.\s|\(|:|,/)[0].trim().split(/\s+/)){
+    fica.push(w);
+    if(fica.filter(x => !liga.test(x)).length === 2) break;
+  }
+  while(fica.length > 1 && liga.test(fica[fica.length - 1])) fica.pop();
+  return fica.join(' ');
+}
+const figura = e => (comFoto(e).match(/\p{Extended_Pictographic}\uFE0F?/u) || [''])[0];
+const horaCurta = t => (t || '').replace(':00', 'h');
 function mesGrande(m, todos){
   const ano = Number(m.slice(0, 4)), mes = Number(m.slice(5)) - 1, h = hojeIso();
   const vazios = (new Date(ano, mes, 1).getDay() + 6) % 7, ultimo = new Date(ano, mes + 1, 0).getDate();
@@ -6479,7 +6529,9 @@ function mesGrande(m, todos){
   for(let n = 1; n <= ultimo; n++){
     const s = iso(new Date(ano, mes, n)), itens = doDia(s, todos);
     const wd = data(s).getDay(), prova = itens.some(e => /-strong$/.test(e.c || ''));
-    const escritos = itens.map(e => { const r = guarda(e, s); return `<button type="button" class="ag-pl${daViagem(e)}" style="--c:${tipo(e).cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}">${e.t ? `<i>${esc(e.t)}</i> ` : ''}${esc(comFoto(e))}</button>`; }).join('');
+    const temas = itens.filter(e => /^📖/.test(e.ti || '')), junta = temas.length > 1;
+    const escritos = itens.filter(e => !junta || !temas.includes(e)).map(e => { const r = guarda(e, s); return `<button type="button" class="ag-pl${daViagem(e)}" style="--c:${tipo(e).cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc((e.t ? e.t + (e.f ? ' às ' + e.f : '') + ' · ' : '') + e.ti)}">${e.t ? `<i>${esc(horaCurta(e.t) + (e.f ? '–' + horaCurta(e.f) : ''))}</i> ` : ''}${daViagem(e) ? '' : figura(e) + ' '}${esc(resumo(e))}</button>`; }).join('')
+      + (junta ? `<button type="button" class="ag-pl" style="--c:${tipo(temas[0]).cor}" data-a="sel" data-dia="${s}">📖 ${temas.length} temas</button>` : '');
     cels += `<div class="ag-d${wd === 0 || wd === 6 ? ' fds' : ''}${s === h ? ' hoje' : ''}${prova ? ' prova' : ''}${escritos ? '' : ' vazio'}" data-a="sel" data-dia="${s}">
       <b>${n}<small> ${SEM[wd]}</small></b>${escritos}</div>`;
   }
@@ -6562,15 +6614,25 @@ function listaDias(dias, todos){
   }).join('')}</div>`;
 }
 // o que já está marcado depois do último dia mostrado
+function painelDepois(){
+  const fim = soma(hojeIso(), tela.dias - 1), ja = new Set();
+  const lista = todosEventos().filter(e => e.d > fim).sort((a, b) => a.d.localeCompare(b.d))
+    .filter(e => { const k = e.d + e.ti.split('—')[0]; if(ja.has(k)) return false; ja.add(k); return true; });
+  if(!lista.length) return '';
+  return `<section class="n-cartao ag-depois"><div class="n-cab"><b>Mais pra frente</b></div>
+    <div>${lista.map(e => `<button type="button" class="ag-logo" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${e.d}"><b><em>${data(e.d).getDate()}</em>${MES[data(e.d).getMonth()].slice(0, 3)}</b><span>${esc(comFoto(e))}</span></button>`).join('')}</div>
+  </section>`;
+}
 function vistaMensal(){
   refs = [];
   const h = hojeIso(), todos = todosEventos();
   const passados = Array.from({ length:tela.atras }, (_, i) => soma(h, i - tela.atras)).filter(s => itensDoDia(s, todos).length);
   const dias = passados.concat(Array.from({ length:tela.dias }, (_, i) => soma(h, i)));
-  const historico = `<div class="ag-hist"><button type="button" class="ag-mais" data-a="antes">↑ ${tela.atras ? 'Voltar mais 30 dias' : 'Ver o que passou'}</button>${tela.atras ? '<button type="button" class="ag-mais" data-a="sem-antes">Esconder</button>' : ''}</div>${tela.atras && !passados.length ? '<p class="ag-nota">Nada marcado nesse período.</p>' : ''}`;
+  const historico = lugar => `<div class="ag-hist ${lugar}"><button type="button" class="ag-mais" data-a="antes">↑ ${tela.atras ? 'Voltar mais 30 dias' : 'Ver o que passou'}</button>${tela.atras ? '<button type="button" class="ag-mais" data-a="sem-antes">Esconder</button>' : ''}</div>${tela.atras && !passados.length ? '<p class="ag-nota">Nada marcado nesse período.</p>' : ''}`;
   return `<div class="ag-tela">
-    <div class="ag-col">${historico}${listaDias(dias, todos)}
+    <div class="ag-col">${historico('no-alto')}${listaDias(dias, todos)}
       <button type="button" class="ag-mais" data-a="mais-dias">Mostrar mais 30 dias</button></div>
+    <div class="ag-lado">${painelChegando(todos)}${historico('no-lado')}${painelDepois()}</div>
   </div>`;
 }
 

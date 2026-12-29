@@ -3038,6 +3038,7 @@
     .ag-semana{ display:none; }
     .ag-cels{ display:block; background:none; }
     .ag-fora, .ag-d.vazio{ display:none; }
+    .ag-d.hoje.vazio{ display:flex; }
     .ag-d{ padding:10px 12px; border-bottom:1px solid var(--linha); }
     .ag-d > b{ border-radius:8px; padding:0 8px; }
     .ag-d > b small{ display:inline; margin-left:5px; font-weight:600; }
@@ -6483,15 +6484,19 @@ function painelChegando(todos){
   </section>`;
 }
 
-// ---------- cuadrimestre: os próximos 6 meses, um calendário por mês ----------
+// ---------- cuadrimestre: do mês em que estamos até o fim de 2027, um calendário por mês ----------
 const CORES_CURSADA = ['#0a7ea4','#c2255c','#e0590b','#07875a','#8b3fd9','#4b50d8'];
-// os dois semestres: o que passou e o que vem
-const MESES_C = ['2026-08','2026-09','2026-10','2026-11','2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06'];
-function mesAtual(){
-  if(MESES_C.includes(tela.mes)) return tela.mes;
-  const m = soma(hojeIso(), 7).slice(0, 7);
-  return MESES_C.includes(m) ? m : MESES_C[MESES_C.length - 1];
-}
+const MESES_C = (() => {
+  const lista = [];
+  let [ano, mes] = hojeIso().slice(0, 7).split('-').map(Number);
+  const fim = Math.max(2027, ano);
+  while(ano <= fim){
+    lista.push(ano + '-' + String(mes).padStart(2, '0'));
+    if(++mes > 12){ mes = 1; ano++; }
+  }
+  return lista;
+})();
+const mesAtual = () => MESES_C.includes(tela.mes) ? tela.mes : MESES_C[0];
 // o período mostrado, na barra de cima
 function periodo(){
   if(tela.vista === 'mensal') return '';
@@ -6503,7 +6508,7 @@ function periodo(){
 function seletorMes(){
   const atual = mesAtual();
   const grupo = (titulo, lista) => `<div><small>${titulo}</small>${lista.map(m => `<button type="button" class="${m === atual ? 'sel' : ''}" data-a="ver-mes" data-k="${m}">${MES[Number(m.slice(5)) - 1].slice(0, 3)}</button>`).join('')}</div>`;
-  return `<nav class="ag-meses">${grupo('2026', MESES_C.slice(0, 5))}${grupo('2027', MESES_C.slice(5))}</nav>`;
+  return `<nav class="ag-meses">${[...new Set(MESES_C.map(m => m.slice(0, 4)))].map(ano => grupo(ano, MESES_C.filter(m => m.startsWith(ano)))).join('')}</nav>`;
 }
 const doDia = (s, todos) => itensDoDia(s, todos);
 // resumo de um compromisso para caber no quadradinho do dia
@@ -6644,6 +6649,15 @@ function desenhar(){
   V('corpo').innerHTML = tela.vista === 'mensal' ? vistaMensal() : vistaCuadri();
 }
 // escolhe um dia; se ele estiver fora do que está na tela, leva a tela até lá
+// abriu o mês: o dia de hoje fica à vista
+function mostraHoje(){
+  setTimeout(() => {
+    const c = raiz.querySelector('.ag-d.hoje');
+    if(!c) return;
+    const r = c.getBoundingClientRect();
+    if(r.top < 90 || r.bottom > window.innerHeight - 100) c.scrollIntoView({ block:'center', behavior:'smooth' });
+  }, 120);
+}
 function irPara(s){
   tela.sel = s;
   if(tela.vista !== 'mensal'){ tela.mes = s.slice(0, 7); return; }
@@ -6909,7 +6923,7 @@ raiz.addEventListener('click', ev => {
   const b = ev.target.closest('[data-a]');
   if(!b || !carregado) return;
   const a = b.dataset.a;
-  if(a === 'vista'){ tela.vista = b.dataset.k; tela.sel = hojeIso(); tela.mes = ''; desenhar(); }
+  if(a === 'vista'){ tela.vista = b.dataset.k; tela.sel = hojeIso(); tela.mes = ''; desenhar(); if(tela.vista === 'cuadri') mostraHoje(); }
   else if(a === 'ver-mes'){ tela.mes = b.dataset.k; desenhar(); }
   else if(a === 'anda-mes'){ tela.mes = MESES_C[MESES_C.indexOf(mesAtual()) + Number(b.dataset.n)] || mesAtual(); desenhar(); }
   else if(a === 'sel'){ tela.sel = b.dataset.dia; janelaDia(b.dataset.dia); }

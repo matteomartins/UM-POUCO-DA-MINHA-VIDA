@@ -2954,19 +2954,9 @@
   .nv .ag-it{ display:flex; align-items:center; gap:14px; width:100%; min-width:0; padding:4px 8px 4px 4px; border-radius:12px; text-align:left; font-size:14px; font-weight:600; line-height:1.35; }
   .nv .ag-it:hover{ background:#f4f4f8; }
   .nv .ag-it.passou{ opacity:.45; }
-  .ag-it i{ flex:0 0 64px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:10px; font-style:normal; font-weight:800; font-size:15.5px; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
-  .nv .ag-it.manha i{ background:#ffefc2; color:#7d5200; }
-  .nv .ag-it.tarde i{ background:#ffd9bd; color:#97370a; }
-  .nv .ag-it.noite i{ background:#23265c; color:#fff; }
-  .nv .ag-it.noite{ background:#eeeffb; }
-  .ag-it u{ flex:0 0 9px; width:9px; height:9px; border-radius:50%; background:var(--c); text-decoration:none; }
   .ag-it span{ min-width:0; overflow-wrap:anywhere; }
   .ag-it.junto span{ font-weight:500; color:var(--muted); }
   .ag-it.junto span b{ font-weight:800; color:var(--ink); margin-right:4px; }
-  .nv .ag-it.prova{ background:#e5294e; color:#fff; font-weight:800; }
-  .nv .ag-it.prova i{ background:rgba(255,255,255,.22); color:#fff; }
-  .nv .ag-it.prova i:empty{ background:none; }
-  .nv .ag-it.prova u{ background:#fff; }
   .nv .ag-mini-b{ flex:0 0 26px; width:26px; height:26px; border-radius:50%; font-size:15px; font-weight:600; color:#b4b4bc; }
   .nv .ag-mini-b:hover{ background:var(--accent); color:#fff; }
 
@@ -3042,7 +3032,8 @@
     .ag-novo span{ display:none; }
     .ag-dc{ margin-bottom:14px; padding:8px; }
     .nv .ag-it{ gap:9px; padding:3px 4px 3px 2px; }
-    .ag-it i{ flex-basis:54px; height:31px; font-size:14px; }
+    .ag-hr{ flex-basis:80px; height:32px; font-size:14px; }
+    .ag-it em{ display:none; }
     .ag-meses > div{ width:100%; }
     /* no celular o mês vira lista: só os dias que têm alguma coisa, por extenso */
     .ag-semana{ display:none; }
@@ -3152,6 +3143,36 @@
   .ag-logo.hoje small{ color:#5b47d6; font-weight:800; }
   .ag-logo.brasil b{ background:linear-gradient(140deg,#00a843,#007a2e); color:#ffdf00; box-shadow:0 8px 18px rgba(0,155,58,.3); }
   .ag-logo.brasil b em{ color:#fff; }
+
+  /* cor = o que é; figurinha = horário */
+  .ag-hr{ flex:0 0 90px; height:36px; display:flex; align-items:center; justify-content:center; gap:6px; border-radius:9px; font-style:normal; font-weight:800; font-size:15px; font-variant-numeric:tabular-nums; background:var(--c, var(--cat)); color:#fff; }
+  .ag-hr svg{ width:16px; height:16px; opacity:.85; flex:0 0 auto; }
+  .ag-hr.sem{ font-size:12px; text-transform:uppercase; }
+  .nv .ag-it{ background:color-mix(in srgb,var(--c) 9%,#fff); padding:5px 10px 5px 5px; }
+  .nv .ag-it:not(.brasil):not(.argentina):not(.prova):hover{ background:color-mix(in srgb,var(--c) 16%,#fff); }
+  .ag-it span{ flex:1 1 auto; }
+  .ag-it em{ flex:0 0 auto; font-style:normal; font-size:11.5px; font-weight:800; color:var(--c); }
+  .nv .ag-it.prova{ background:var(--c); color:#fff; font-weight:800; }
+  .nv .ag-it.prova .ag-hr{ background:rgba(255,255,255,.22); }
+  .nv .ag-it.prova em{ color:#fff; }
+  .nv .ag-it.brasil .ag-hr{ background:#fff; color:#00702a; text-shadow:none; }
+  .ag-ev .ag-hr{ flex-basis:82px; height:32px; font-size:13.5px; }
+  .ag-legenda{ display:flex; flex-wrap:wrap; gap:6px 16px; margin:0 2px 14px; font-size:12.5px; font-weight:800; color:var(--muted); }
+  .ag-legenda span{ display:inline-flex; align-items:center; gap:6px; }
+  .ag-legenda i{ width:12px; height:12px; border-radius:4px; background:var(--c); }
+  .mk-cats{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; flex:0 0 auto; }
+  .n-fundo .mk-cats button{ min-width:0; padding:11px 2px; border-radius:13px; background:color-mix(in srgb,var(--c) 10%,#fff); color:var(--c); font-size:12.5px; font-weight:800; }
+  .n-fundo .mk-cats button.sel{ background:var(--c); color:#fff; }
+  .hj-ev.hj-cat .ag-hr{ flex:0 0 84px; height:30px; font-size:13px; background:var(--cat); }
+
+  /* volta para a Argentina: celeste e branco */
+  .nv .ag-it.argentina, .ag-pl.argentina{ position:relative; overflow:hidden; background:linear-gradient(100deg,#4e93d0 0%,#74acdf 35%,#ffffff 50%,#74acdf 65%,#4e93d0 100%); background-size:220% 100%; color:#0b2c52; font-weight:900; box-shadow:0 8px 22px rgba(78,147,208,.4); animation:agBrasil 4s ease-in-out infinite alternate; }
+  .nv .ag-it.argentina{ min-height:50px; font-size:16.5px; }
+  .nv .ag-it.argentina::after{ content:"🧉  ✨"; margin-left:auto; padding-right:4px; font-size:19px; animation:agFesta 1.4s ease-in-out infinite alternate; }
+  .nv .ag-it.argentina .ag-hr{ background:#fff; color:#1b5e99; }
+  .nv .ag-it.argentina span::before, .ag-pl.argentina::before{ content:""; display:inline-block; width:23px; height:16px; margin-right:8px; vertical-align:-2px; border-radius:3px; box-shadow:0 0 0 1.5px #fff; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 16'%3E%3Crect width='23' height='16' fill='%2374acdf'/%3E%3Crect y='5.3' width='23' height='5.4' fill='%23fff'/%3E%3Ccircle cx='11.5' cy='8' r='2.2' fill='%23f6b40e'/%3E%3C/svg%3E") center/cover; }
+  .ag-logo.argentina b{ background:linear-gradient(140deg,#74acdf,#3f86c6); color:#fff; box-shadow:0 8px 18px rgba(78,147,208,.35); }
+  .ag-logo.argentina b em{ color:#fff; }
 
   /* ---------- financeiro ---------- */
   .n-mes-pilula{ display:flex; align-items:center; height:52px; padding:0 6px; border-radius:999px; background:rgba(255,255,255,.82); box-shadow:0 8px 24px rgba(0,0,0,.08); }
@@ -4626,7 +4647,7 @@ async function renderHoje(){
       const hm = agora.getHours() * 60 + agora.getMinutes();
       const linha = (e, podePassar) => {
         const p = podePassar && e.t && (Number(e.t.slice(0,2)) * 60 + Number(e.t.slice(3,5))) < hm;
-        return `<div class="hj-ev c-${hjEsc(e.c)}${p ? ' passou' : ''}">${e.t ? `<span class="h">${hjEsc(e.t)}</span>` : ''}<span class="t">${hjEsc(e.ti)}${e.w ? `<small>${hjEsc(e.w)}</small>` : ''}</span></div>`;
+        return `<div class="hj-ev hj-cat${p ? ' passou' : ''}" style="--cat:${e.cor}">${e.caixa}<span class="t">${hjEsc(e.ti)}${e.w ? `<small>${hjEsc(e.w)}</small>` : ''}</span></div>`;
       };
       // muitos temas de estudo (📖) viram uma linha só, que abre ao tocar
       const lista = (itens, podePassar) => {
@@ -6305,7 +6326,7 @@ function comAjuste(e, chave, d0){
   if(!o) return Object.assign({}, e, { d:e.d || d0, _base:{ key:chave, d:d0, ajustado:false } });
   if(o.hide) return null;
   return Object.assign({}, e, {
-    d:o.d2 || d0, t:o.t !== undefined ? o.t : e.t, ti:o.ti || e.ti, w:o.w !== undefined ? o.w : e.w,
+    d:o.d2 || d0, t:o.t !== undefined ? o.t : e.t, ti:o.ti || e.ti, w:o.w !== undefined ? o.w : e.w, k:o.k || e.k,
     _base:{ key:chave, d:d0, ajustado:true },
   });
 }
@@ -6328,14 +6349,14 @@ function rotinaDo(s){
       const n = Math.round((dia - data(rc.anchor)) / 86400000);
       sim = n >= 0 && n % Number(rc.everyN) === 0;
     }
-    if(sim) bruto.push({ k:'rc:' + (rc.id || (rc.ti + '@' + (rc.weekday !== undefined ? rc.weekday : rc.anchor))), t:rc.t || '', ti:rc.ti, c:rc.c || 'pessoal' });
+    if(sim) bruto.push({ k:'rc:' + (rc.id || (rc.ti + '@' + (rc.weekday !== undefined ? rc.weekday : rc.anchor))), t:rc.t || '', ti:rc.ti, c:rc.c || 'pessoal', k:rc.k });
   });
   const lista = [];
   bruto.forEach(it => { const r = comAjuste(Object.assign({}, it, { d:s }), it.k, s); if(r && r.d === s) lista.push(r); });
   // o que foi movido de outro dia para este
   eventOverrides.forEach(o => {
     if(o.key.indexOf('rc:') === 0 && !o.hide && o.d2 === s && o.d !== s)
-      lista.push({ k:o.key, d:s, t:o.t || '', ti:o.ti, w:o.w, c:o.c || 'pessoal', _base:{ key:o.key, d:o.d, ajustado:true } });
+      lista.push({ k:o.key, d:s, t:o.t || '', ti:o.ti, w:o.w, c:o.c || 'pessoal', k:o.k, _base:{ key:o.key, d:o.d, ajustado:true } });
   });
   return lista;
 }
@@ -6346,17 +6367,32 @@ const todosEventos = () => fixos().concat(userEvents);
 
 // ---------- aparência de cada tipo ----------
 const AULA = /^(medb|farmaco|psiq)/;
+// a cor diz o que é; a figurinha diz o horário
+const CATS = { fac:{ cor:'#1f5fe0', nome:'Faculdade' }, sem:{ cor:'#e8761c', nome:'Semana' }, laz:{ cor:'#d92d3a', nome:'Lazer' }, esp:{ cor:'#1d1d1f', nome:'Esporte' } };
+function categoriaDe(e){
+  if(CATS[e.k]) return e.k;
+  const ti = e.ti || '', c = e.c || 'pessoal';
+  if(c === 'exercicio' || /academia|futebol|\btreino\b|corrida|\bbola\b|nata[cç]|t[eê]nis|v[oô]lei|basquete|🏋|⚽/i.test(ti)) return 'esp';
+  if(/-strong$/.test(c) || AULA.test(c) || c === 'inscricao' || c === 'asignacion') return 'fac';
+  if(e.fromPend || /psic[oó]log|fisioter|dentista|consulta|m[eé]dic[oa]\b|mercado|compra|limp|lavar|cabelo|barbe|cozinh|banco|aluguel|pagar|tr[aá]mite|migra|\bdni\b|buscar|levar|arrumar/i.test(ti)) return 'sem';
+  if(/guardia|parcial|recup|examen|\bfinal\b|clase|cursada|ateneo|prova|estud|apunte|medicina|psiquiatr|f[aá]rmaco|interna|facultad|facu\b|inscri|asigna|hospital|rotaci|📖/i.test(ti)) return 'fac';
+  if(c === 'rotina') return 'sem';
+  if(!['pessoal','evento','saopaulo'].includes(c)) return 'fac';
+  return 'laz';
+}
+const PERIODO_ICONE = {
+  manha:['Manhã', '<path d="M6.5 19a4.5 4.5 0 0 1-.4-8.980A6 6 0 0 1 17.700 9.500 4.750 4.750 0 0 1 17.250 19z"/>'],
+  tarde:['Tarde', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M19.100 4.900l-1.400 1.400M6.300 17.700l-1.400 1.400"/>'],
+  noite:['Noite', '<path d="M12 3a7.5 7.5 0 0 0 9 9 9 9 0 1 1-9-9z"/>'],
+};
+// caixinha da hora
+function caixaHora(e){
+  const p = PERIODO_ICONE[periodoDe(e)];
+  return p ? `<i class="ag-hr" title="${p[0]}">${icone(p[1])}${esc(e.t)}</i>` : '<i class="ag-hr sem">dia</i>';
+}
 function tipo(e){
-  const c = e.c || 'pessoal';
-  if(/-strong$/.test(c)) return { cor:'#e5294e', nome:'Prova' };
-  if(/^\s*academia/i.test(e.ti || '') || c === 'exercicio') return { cor:'#e0590b', nome:'Academia' };
-  if(c === 'medb') return { cor:'#4b50d8', nome:'Interna' };
-  if(c === 'farmaco') return { cor:'#07875a', nome:'Fármaco' };
-  if(c === 'psiq') return { cor:'#8b3fd9', nome:'Psiquiatria' };
-  if(c === 'saopaulo') return { cor:'#c4001a', nome:'São Paulo' };
-  if(c === 'evento') return { cor:'#0071e3', nome:'Evento' };
-  if(c === 'pessoal' || c === 'rotina') return { cor:'#5b6b7f', nome:'Pessoal' };
-  return { cor:'#0a7ea4', nome:'Faculdade' };
+  const cat = CATS[categoriaDe(e)], prova = /-strong$/.test(e.c || '');
+  return { cor:cat.cor, nome:prova ? 'Prova' : cat.nome, cat:cat.nome };
 }
 const daFaculdade = e => e.id === undefined
   ? (!e._base || e._base.key.indexOf('a:') === 0) && AULA.test(e.c || '')
@@ -6367,7 +6403,7 @@ const passaFiltro = e => tela.vista === 'cuadri' ? daFaculdade(e) : true;
 let refs = [];
 function guarda(e, s){
   const r = e.id !== undefined ? { tipo:'user', id:e.id }
-    : e._base ? { tipo:'base', key:e._base.key, d0:e._base.d, ajustado:e._base.ajustado, atual:{ d:s, t:e.t || '', ti:e.ti, w:e.w || '', c:e.c } }
+    : e._base ? { tipo:'base', key:e._base.key, d0:e._base.d, ajustado:e._base.ajustado, atual:{ d:s, t:e.t || '', ti:e.ti, w:e.w || '', c:e.c, k:e.k } }
     : null;
   return r ? refs.push(r) - 1 : -1;
 }
@@ -6406,7 +6442,7 @@ function painelChegando(todos){
   if(!lista.length) return '';
   return `<section class="n-cartao ag-chegando">
     <div class="n-cab"><b>Chegando</b></div>
-    ${lista.map(({ e, s, n }) => `<button type="button" class="ag-logo${n === 0 ? ' hoje' : ''}${doBrasil(e) ? ' brasil' : ''}" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${s}">
+    ${lista.map(({ e, s, n }) => `<button type="button" class="ag-logo${n === 0 ? ' hoje' : ''}${daViagem(e)}" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${s}">
       <b><em>${data(s).getDate()}</em>${SEM[data(s).getDay()]}</b>
       <span>${esc(e.ti)}<small>${n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : 'Em ' + n + ' dias'}${e.t ? ' · ' + esc(e.t) : ''}</small></span>
     </button>`).join('')}
@@ -6443,7 +6479,7 @@ function mesGrande(m, todos){
   for(let n = 1; n <= ultimo; n++){
     const s = iso(new Date(ano, mes, n)), itens = doDia(s, todos);
     const wd = data(s).getDay(), prova = itens.some(e => /-strong$/.test(e.c || ''));
-    const escritos = itens.map(e => { const r = guarda(e, s); return `<button type="button" class="ag-pl${doBrasil(e) ? ' brasil' : ''}" style="--c:${tipo(e).cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}">${e.t ? `<i>${esc(e.t)}</i> ` : ''}${esc(e.ti)}</button>`; }).join('');
+    const escritos = itens.map(e => { const r = guarda(e, s); return `<button type="button" class="ag-pl${daViagem(e)}" style="--c:${tipo(e).cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}">${e.t ? `<i>${esc(e.t)}</i> ` : ''}${esc(e.ti)}</button>`; }).join('');
     cels += `<div class="ag-d${wd === 0 || wd === 6 ? ' fds' : ''}${s === h ? ' hoje' : ''}${prova ? ' prova' : ''}${escritos ? '' : ' vazio'}" data-a="sel" data-dia="${s}">
       <b>${n}<small> ${SEM[wd]}</small></b>${escritos}</div>`;
   }
@@ -6463,7 +6499,7 @@ function janelaDia(s){
   const minhas = itens.map(e => guarda(e, s));
   janela({
     titulo:porExtenso(s), cor:COR,
-    desenha:() => `<div class="ag-evs">${itens.map((e, i) => `<button type="button" class="ag-ev" style="--c:${tipo(e).cor}" data-a="ed" data-i="${i}"><span class="ag-hora">${e.t ? esc(e.t) : '·'}</span><span class="ag-txt"><b>${esc(e.ti)}</b><small>${tipo(e).nome}${e.w ? ' · ' + esc(e.w) : ''}</small></span></button>`).join('')}</div>
+    desenha:() => `<div class="ag-evs">${itens.map((e, i) => `<button type="button" class="ag-ev" style="--c:${tipo(e).cor}" data-a="ed" data-i="${i}">${caixaHora(e)}<span class="ag-txt"><b>${esc(e.ti)}</b><small>${tipo(e).nome}${e.w ? ' · ' + esc(e.w) : ''}</small></span></button>`).join('')}</div>
       ${itens.length ? '' : '<p class="ag-nota">Nada marcado neste dia.</p>'}
       <button type="button" class="n-cheio" data-a="marcar">＋ Marcar neste dia</button>`,
     clique:(a, b, api) => {
@@ -6484,6 +6520,8 @@ const GRUPOS = [
 const grupoDe = e => GRUPOS.find(g => g.teste.test(e.ti || ''));
 const curtinho = (g, ti) => ti.replace(g.teste, '').replace(/\s*\(Facultad\)/i, '').replace(/\s*\((?:Htal\.?\s+)?(.*)\)\s*$/i, ' $1');
 const doBrasil = e => /\bbrasil\b|🇧🇷/i.test(e.ti || '');
+// viagens com visual próprio
+const daViagem = e => doBrasil(e) ? ' brasil' : /(viagem|volta).*\bargentina\b|🇦🇷/i.test(e.ti || '') ? ' argentina' : '';
 const periodoDe = e => { const h = parseInt(e.t, 10); return isNaN(h) ? 'todo' : h < 12 ? 'manha' : h < 18 ? 'tarde' : 'noite'; };
 function linhaDia(s, todos){
   const d = data(s), h = hojeIso(), itens = itensDoDia(s, todos), agora = new Date();
@@ -6494,9 +6532,9 @@ function linhaDia(s, todos){
   const linha = e => {
     const r = guarda(e, s), ti = tipo(e);
     const passou = s === h && e.t && valorHora(e) < agora.getHours() * 100 + agora.getMinutes();
-    return `<button type="button" class="ag-it${passou ? ' passou' : ''}${ti.nome === 'Prova' ? ' prova' : ''}${doBrasil(e) ? ' brasil' : ''}" style="--c:${ti.cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc(e.ti + (e.w ? ' · ' + e.w : ''))}"><u></u><i>${esc(e.t || '')}</i><span>${esc(e.ti)}</span></button>`;
+    return `<button type="button" class="ag-it${passou ? ' passou' : ''}${ti.nome === 'Prova' ? ' prova' : ''}${daViagem(e)}" style="--c:${ti.cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc(e.ti + (e.w ? ' · ' + e.w : ''))}">${caixaHora(e)}<span>${esc(e.ti)}</span>${daViagem(e) ? '' : `<em>${ti.cat}</em>`}</button>`;
   };
-  const junto = ({ g, lista }) => `<button type="button" class="ag-it junto" style="--c:${tipo(lista[0]).cor}" data-a="sel" data-dia="${s}" title="${esc(lista.map(e => e.ti).join('\n'))}"><u></u><i></i><span><b>${lista.length} ${g.nome.toLowerCase()}</b> ${esc(lista.map(e => curtinho(g, e.ti)).join(', '))}</span></button>`;
+  const junto = ({ g, lista }) => `<button type="button" class="ag-it junto" style="--c:${tipo(lista[0]).cor}" data-a="sel" data-dia="${s}" title="${esc(lista.map(e => e.ti).join('\n'))}"><i class="ag-hr sem">dia</i><span><b>${lista.length} ${g.nome.toLowerCase()}</b> ${esc(lista.map(e => curtinho(g, e.ti)).join(', '))}</span></button>`;
   const sozinhos = itens.filter(e => !agrupado(e)).map(e => ({ e, html:linha(e) }))
     .concat(juntos.map(x => ({ e:x.lista[0], html:junto(x) })))
     .sort((a, b) => (a.e.t || '').localeCompare(b.e.t || ''));
@@ -6550,7 +6588,7 @@ function desenhar(){
   V('quando').textContent = tela.vista === 'mensal' ? `De ${curta(hojeIso())} a ${curta(soma(hojeIso(), tela.dias - 1))}` : 'O mês inteiro, dia a dia';
   V('vistas').innerHTML = [['mensal','mensal','Mensal'],['cuadri','cuadri','Cuadrimestre']]
     .map(([k, v, t]) => `<button type="button" class="${tela.vista === k ? 'sel' : ''}" data-a="vista" data-k="${k}" data-view="${v}">${t}</button>`).join('');
-  V('corpo').innerHTML = tela.vista === 'mensal' ? vistaMensal() : vistaCuadri();
+  V('corpo').innerHTML = `<div class="ag-legenda">${Object.values(CATS).map(c => `<span style="--c:${c.cor}"><i></i>${c.nome}</span>`).join('')}</div>` + (tela.vista === 'mensal' ? vistaMensal() : vistaCuadri());
 }
 // escolhe um dia; se ele estiver fora do que está na tela, leva a tela até lá
 function irPara(s){
@@ -6645,6 +6683,9 @@ function abreMk(op){
   return api;
 }
 const COR = '#4b50d8';
+// escolha do tipo; sem toque, o site adivinha pelo nome
+const escolhaCat = k => `<div class="mk-cats">${Object.entries(CATS).map(([id, c]) => `<button type="button" class="${k === id ? 'sel' : ''}" style="--c:${c.cor}" data-a="cat" data-k="${id}">${c.nome}</button>`).join('')}</div>`;
+const marcaCat = (corpo, k) => corpo.querySelectorAll('.mk-cats button').forEach(b => b.classList.toggle('sel', b.dataset.k === k));
 
 // ---------- marcar ----------
 const ultimaHora = () => { try{ return localStorage.getItem('agenda_gym_last_time') || '17:30'; }catch(e){ return '17:30'; } };
@@ -6656,13 +6697,14 @@ function tituloAcademia(s){
 const TIPOS = [['evento','📌','Compromisso'], ['academia','🏋️','Academia'], ['repete','🔁','Se repete']];
 function novo(dia, qual){
   const s = dia || (tela.vista === 'mensal' ? hojeIso() : tela.sel);
-  const st = { tipo:qual || 'evento', d:s, mes:s.slice(0, 7), t:'', ti:'', w:'', cal:false, rep:'weekly', wd:data(s).getDay(), n:14, maisW:false, pends:false };
+  const st = { tipo:qual || 'evento', d:s, mes:s.slice(0, 7), t:'', ti:'', w:'', cal:false, k:'', rep:'weekly', wd:data(s).getDay(), n:14, maisW:false, pends:false };
   const abertas = window.PEND ? PEND.list.filter(p => !p.done) : [];
   abreMk({
     titulo:'Novo na agenda', cor:COR,
     desenha:() => {
       let corpo = st.tipo === 'academia' ? `<div class="mk-previa">${esc(tituloAcademia(st.d))}</div>` : campoMk('ti', st.ti, 'O que vai ser?', 'mk-titulo');
       corpo += `<div class="mk-tipos">${TIPOS.map(([k, ic, nome]) => `<button type="button" class="${st.tipo === k ? 'sel' : ''}" data-a="tipo" data-k="${k}"><i>${ic}</i>${nome}</button>`).join('')}</div>`;
+      if(st.tipo !== 'academia') corpo += `<h4>De que é</h4>${escolhaCat(st.k || (st.ti ? categoriaDe({ ti:st.ti }) : ''))}`;
       if(st.tipo === 'evento' && abertas.length){
         corpo += `<button type="button" class="mk-abre" data-a="pends">📋 Puxar das pendências <span>${st.pends ? '▴' : '▾'}</span></button>`;
         if(st.pends) corpo += `<div class="mk-pends">${abertas.map(p => `<button type="button" class="${st.pend === p.id ? 'sel' : ''}" data-a="pend" data-k="${esc(p.id)}">${esc(p.ti)}</button>`).join('')}</div>`;
@@ -6677,12 +6719,13 @@ function novo(dia, qual){
       if(st.tipo === 'evento') corpo += st.maisW ? campoMk('w', st.w, 'Local ou observação') : `<button type="button" class="mk-abre" data-a="maisw">📍 Local ou observação <span>＋</span></button>`;
       return corpo + rodape(st);
     },
-    entrada:el => { if(el.dataset.n){ st[el.dataset.n] = el.value; if(el.dataset.n === 'ti') st.pend = null; } },
+    entrada:(el) => { if(el.dataset.n){ st[el.dataset.n] = el.value; if(el.dataset.n === 'ti'){ st.pend = null; if(!st.k) marcaCat(el.closest('.n-janela-corpo'), el.value.trim() ? categoriaDe({ ti:el.value }) : ''); } } },
     enter:api => salvar(api),
     clique:(a, b, api) => {
       if(a === 'ok') return salvar(api);
       if(cliqueDataHora(a, b, st, api)) return;
-      if(a === 'tipo'){ st.tipo = b.dataset.k; st.t = st.tipo === 'academia' ? ultimaHora() : st.t; }
+      if(a === 'cat') st.k = b.dataset.k;
+      else if(a === 'tipo'){ st.tipo = b.dataset.k; st.t = st.tipo === 'academia' ? ultimaHora() : st.t; }
       else if(a === 'rep') st.rep = b.dataset.k;
       else if(a === 'wd') st.wd = Number(b.dataset.k);
       else if(a === 'menos') st.n = Math.max(1, st.n - 1);
@@ -6700,6 +6743,7 @@ function novo(dia, qual){
     if(!ti){ api.corpo.scrollTop = 0; api.corpo.querySelector('.mk-titulo')?.focus(); return aviso('⚠ Escreva o que é.'); }
     if(st.tipo === 'repete'){
       const rc = { id:uid(), kind:st.rep, t, ti, c:'pessoal' };
+      if(st.k) rc.k = st.k;
       if(st.rep === 'weekly') rc.weekday = Number(st.wd);
       else { rc.everyN = st.n; rc.anchor = st.d; }
       recurringEvents.push(rc);
@@ -6710,6 +6754,7 @@ function novo(dia, qual){
       if(tela.vista === 'cuadri' && st.tipo === 'evento') ev.scope = 'cuadri';
       if(st.w.trim() && st.tipo === 'evento') ev.w = st.w.trim();
       if(st.pend) ev.fromPend = true;
+      if(st.k && st.tipo === 'evento') ev.k = st.k;
       userEvents.push(ev);
       if(!salvaEventos()){ userEvents.pop(); return; }
       if(st.tipo === 'academia' && t){ try{ localStorage.setItem('agenda_gym_last_time', t); }catch(e){} }
@@ -6746,10 +6791,10 @@ function editar(ref){
   if(!ref) return;
   const ev = ref.tipo === 'user' ? userEvents.find(e => e.id === ref.id) : ref.atual;
   if(!ev) return;
-  const st = { ti:ev.ti, t:ev.t || '', d:ev.d, w:ev.w || '', mes:ev.d.slice(0, 7), cal:false };
+  const st = { ti:ev.ti, t:ev.t || '', d:ev.d, w:ev.w || '', mes:ev.d.slice(0, 7), cal:false, k:'' };
   abreMk({
     titulo:'Editar', cor:COR,
-    desenha:() => campoMk('ti', st.ti, 'O que vai ser?', 'mk-titulo') + `<h4>Dia</h4>${seletorDia(st)}<h4>Hora</h4>${seletorHora(st)}` + campoMk('w', st.w, 'Local ou observação')
+    desenha:() => campoMk('ti', st.ti, 'O que vai ser?', 'mk-titulo') + `<h4>De que é</h4>${escolhaCat(st.k || categoriaDe(ev))}<h4>Dia</h4>${seletorDia(st)}<h4>Hora</h4>${seletorHora(st)}` + campoMk('w', st.w, 'Local ou observação')
       + (ref.tipo === 'base' ? '<p class="ag-nota">Muda só este dia.</p>' : '')
       + `<div class="ag-fim">${ref.tipo === 'base' && ref.ajustado ? '<button type="button" data-a="original">Voltar ao original</button>' : ''}<button type="button" class="n-perigo" data-a="apagar">🗑 Apagar</button>${ref.tipo === 'base' && String(ref.key).startsWith('rc:') ? '<button type="button" class="n-perigo" data-a="apaga-serie">Parar de repetir</button>' : ''}</div>`
       + rodape(st),
@@ -6758,7 +6803,8 @@ function editar(ref){
     clique:(a, b, api) => {
       if(a === 'ok') return salvar(api);
       if(cliqueDataHora(a, b, st, api)) return;
-      if(a === 'original'){
+      if(a === 'cat'){ st.k = b.dataset.k; marcaCat(api.corpo, st.k); }
+      else if(a === 'original'){
         if(falhou(CHAVES.ajustes)) return aviso('⚠ Sem conexão: não salvei.');
         eventOverrides = eventOverrides.filter(o => !(o.key === ref.key && o.d === ref.d0));
         salvaAjustes(); api.fechar(); desenhar();
@@ -6788,10 +6834,11 @@ function editar(ref){
       if(!e) return api.fechar();
       const antes = Object.assign({}, e);
       e.ti = ti; e.t = t; e.d = st.d; if(w) e.w = w; else delete e.w;
+      if(st.k) e.k = st.k;
       if(!salvaEventos()){ Object.assign(e, antes); return; }
     } else {
       if(falhou(CHAVES.ajustes)) return aviso('⚠ Sem conexão: não salvei.');
-      ajusta(ref.key, ref.d0, { t, ti, w, c:ref.atual.c, d2:st.d !== ref.d0 ? st.d : undefined });
+      ajusta(ref.key, ref.d0, Object.assign({ t, ti, w, c:ref.atual.c, d2:st.d !== ref.d0 ? st.d : undefined }, st.k ? { k:st.k } : {}));
     }
     irPara(st.d);
     api.fechar(); desenhar(); aviso('Salvo.');
@@ -6856,7 +6903,7 @@ window.refreshAgendaExternal = async function(){
 window.agendaDia = async function(dataISO){
   await pronto;
   const todos = todosEventos();
-  const limpa = e => ({ t:e.t || '', ti:e.ti, w:e.w || '', c:e.c });
+  const limpa = e => ({ t:e.t || '', ti:e.ti, w:e.w || '', c:e.c, cor:tipo(e).cor, caixa:caixaHora(e) });
   // próximo parcial/final em até 30 dias
   const prox = todos.filter(e => !/^📖/.test(e.ti || '') && /\b(parcial|final|recuperatorio|recup)\b/i.test(e.ti || ''))
     .concat(EXAMES_UBA).filter(e => e.d >= dataISO).sort((x, y) => x.d.localeCompare(y.d))[0];

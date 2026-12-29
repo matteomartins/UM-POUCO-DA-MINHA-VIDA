@@ -2917,12 +2917,9 @@
   .app-view:not(.nv-view) :is(.icon-btn,.meals-nav){ border-radius:50%; }
 
   /* ---------- agenda ---------- */
-  /* a agenda usa a tela toda; o menu de cima acompanha a largura */
-  #view-agenda.app-view.nv-view{ max-width:1760px; padding-top:78px; }
-  @media(min-width:1241px){ body[data-app="agenda"] #nav{ padding:0 max(22px, calc((100% - 1760px) / 2 + 22px)); } }
-  .ag-barra{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 18px; margin:0 0 14px; }
-  .ag-barra .n-nome{ font-size:44px; }
-  .ag-periodo{ display:flex; align-items:center; gap:14px; margin-right:auto; }
+  .ag-acoes{ display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:12px; }
+  .ag-periodo{ display:flex; align-items:center; gap:14px; }
+  .ag-periodo:empty{ display:none; }
   .ag-periodo b{ font-size:19px; font-weight:800; letter-spacing:-.03em; color:var(--muted); white-space:nowrap; }
   .ag-vistas{ display:flex; gap:4px; padding:5px; border-radius:999px; background:rgba(255,255,255,.75); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); box-shadow:0 8px 24px rgba(0,0,0,.07); }
   .nv .ag-vistas button{ height:36px; padding:0 16px; border-radius:999px; font-size:13px; font-weight:800; color:var(--muted); transition:background .25s, color .25s; }
@@ -2931,37 +2928,46 @@
   .nv .ag-novo:hover{ transform:translateY(-3px); }
   .ag-novo svg{ width:20px; height:20px; }
 
-  .ag-tela{ display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:16px; align-items:start; }
+  .ag-tela{ display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:20px; align-items:start; }
   .ag-col{ min-width:0; }
   .ag-lado{ display:flex; flex-direction:column; gap:12px; min-width:0; }
   .nv .ag-mais{ width:100%; min-height:42px; margin-top:10px; border-radius:12px; font-size:13px; font-weight:700; color:var(--accent); background:#fff; box-shadow:inset 0 0 0 1px var(--linha); }
   .nv .ag-mais:hover{ background:color-mix(in srgb,var(--accent) 8%,#fff); }
 
   /* mensal: a lista dos dias */
-  .ag-duas{ column-count:2; column-gap:18px; }
-  .ag-duas h3{ margin:0; padding:2px 4px 10px; font-size:16px; font-weight:800; letter-spacing:-.02em; break-after:avoid; }
-  .ag-duas h3:not(:first-child){ padding-top:14px; }
-  .ag-duas h3 small{ font-weight:600; color:var(--muted); }
-  .ag-dc{ display:flex; align-items:center; gap:14px; margin-bottom:10px; padding:8px 10px 8px 8px; border-radius:16px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.07), 0 0 0 1px rgba(0,0,0,.05); break-inside:avoid; }
-  .ag-dc.livre{ background:rgba(255,255,255,.55); box-shadow:0 0 0 1px rgba(0,0,0,.045); }
-  .ag-dc.achado, .ag-dc.alvo{ box-shadow:0 0 0 2px var(--accent); }
-  .ag-quando{ flex:0 0 52px; align-self:stretch; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:46px; border-radius:11px; background:#f2f2f6; line-height:1.05; }
-  .ag-quando strong{ font-size:21px; font-weight:800; letter-spacing:-.03em; }
-  .ag-quando small{ margin-top:2px; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
-  .ag-dc.fds .ag-quando{ background:#e6e6ee; }
-  .ag-dc.hoje .ag-quando{ background:var(--accent); }
-  .ag-dc.hoje .ag-quando strong, .ag-dc.hoje .ag-quando small{ color:#fff; }
-  .ag-its{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
-  .nv .ag-it{ display:flex; align-items:center; gap:8px; width:100%; min-width:0; padding:4px 6px; border-radius:7px; text-align:left; font-size:13.5px; font-weight:600; line-height:1.35; }
-  .nv .ag-it:hover{ background:color-mix(in srgb,var(--c) 10%,#fff); }
+  .ag-uma h3{ margin:0; height:32px; padding:0 4px; font-size:17px; font-weight:800; letter-spacing:-.02em; }
+  .ag-uma h3:not(:first-child){ height:46px; padding-top:12px; }
+  .ag-uma h3 small{ font-weight:600; color:var(--muted); }
+  @media(min-width:961px){ .ag-lado{ padding-top:32px; } }
+  .ag-dc{ margin-bottom:18px; padding:10px; border-radius:20px; background:#fff; box-shadow:0 2px 10px rgba(20,20,50,.06), 0 0 0 1px rgba(0,0,0,.05); }
+  .ag-dc.hoje{ box-shadow:0 0 0 2px var(--accent), 0 10px 26px rgba(75,80,216,.16); }
+  .ag-dc.livre{ padding:6px 10px; background:rgba(255,255,255,.6); box-shadow:0 0 0 1px rgba(0,0,0,.045); }
+  .ag-dc.achado, .ag-dc.alvo{ box-shadow:0 0 0 3px var(--accent); }
+  .ag-topo{ display:flex; align-items:center; gap:10px; min-height:34px; padding:0 4px 0 8px; }
+  .ag-dc:not(.livre) .ag-topo{ margin-bottom:8px; }
+  .ag-topo strong{ min-width:30px; font-size:25px; font-weight:800; letter-spacing:-.04em; line-height:1; }
+  .ag-topo span{ font-size:14px; font-weight:700; }
+  .ag-topo > b{ padding:2px 10px; border-radius:999px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:#fff; background:var(--accent); }
+  .ag-dc.fds .ag-topo span, .ag-dc.livre .ag-topo strong, .ag-dc.livre .ag-topo span{ color:var(--muted); }
+  .ag-botoes{ display:flex; gap:4px; margin-left:auto; }
+  .ag-its{ display:flex; flex-direction:column; gap:4px; }
+  .ag-virada{ width:100%; margin:8px 0; border:0; border-top:1px dashed #d8d8e0; }
+  .nv .ag-it{ display:flex; align-items:center; gap:14px; width:100%; min-width:0; padding:4px 8px 4px 4px; border-radius:12px; text-align:left; font-size:14px; font-weight:600; line-height:1.35; }
+  .nv .ag-it:hover{ background:#f4f4f8; }
   .nv .ag-it.passou{ opacity:.45; }
-  .nv .ag-it.prova{ background:color-mix(in srgb,var(--c) 10%,#fff); color:#b0103a; font-weight:800; }
-  .ag-it u{ flex:0 0 8px; width:8px; height:8px; border-radius:50%; background:var(--c); text-decoration:none; }
-  .ag-it i{ flex:0 0 38px; font-style:normal; font-weight:800; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .ag-it span{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ag-it i{ flex:0 0 64px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:10px; font-style:normal; font-weight:800; font-size:15.5px; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .nv .ag-it.manha i{ background:#ffefc2; color:#7d5200; }
+  .nv .ag-it.tarde i{ background:#ffd9bd; color:#97370a; }
+  .nv .ag-it.noite i{ background:#23265c; color:#fff; }
+  .nv .ag-it.noite{ background:#eeeffb; }
+  .ag-it u{ flex:0 0 9px; width:9px; height:9px; border-radius:50%; background:var(--c); text-decoration:none; }
+  .ag-it span{ min-width:0; overflow-wrap:anywhere; }
   .ag-it.junto span{ font-weight:500; color:var(--muted); }
   .ag-it.junto span b{ font-weight:800; color:var(--ink); margin-right:4px; }
-  .ag-botoes{ flex:0 0 auto; display:flex; gap:2px; }
+  .nv .ag-it.prova{ background:#e5294e; color:#fff; font-weight:800; }
+  .nv .ag-it.prova i{ background:rgba(255,255,255,.22); color:#fff; }
+  .nv .ag-it.prova i:empty{ background:none; }
+  .nv .ag-it.prova u{ background:#fff; }
   .nv .ag-mini-b{ flex:0 0 26px; width:26px; height:26px; border-radius:50%; font-size:15px; font-weight:600; color:#b4b4bc; }
   .nv .ag-mini-b:hover{ background:var(--accent); color:#fff; }
 
@@ -3030,24 +3036,19 @@
   .n-fundo .ag-fim button.certeza{ background:#d70015; color:#fff; }
   .n-fundo .n-janela-corpo > .n-seg{ align-self:flex-start; }
 
-  @media(max-width:1199px){ .ag-duas{ column-count:1; } }
   @media(max-width:960px){ .ag-tela{ grid-template-columns:minmax(0,1fr); } }
   @media(max-width:640px){
     #view-agenda.app-view.nv-view{ padding-top:74px; }
-    .ag-barra{ gap:10px; }
-    .ag-barra .n-nome{ font-size:40px; margin-right:auto; }
+    .ag-acoes{ width:100%; justify-content:space-between; }
     .ag-periodo{ order:3; width:100%; justify-content:space-between; margin:0; }
     .ag-setas{ width:100%; justify-content:space-between; }
-    .ag-vistas{ order:4; width:100%; }
+    .ag-vistas{ flex:1; }
     .nv .ag-vistas button{ flex:1; padding:0 6px; }
     .nv .ag-novo{ width:46px; height:46px; padding:0; justify-content:center; }
     .ag-novo span{ display:none; }
-    .ag-dc{ gap:10px; margin-bottom:8px; }
-    .ag-quando{ flex-basis:46px; }
-    .nv .ag-it{ align-items:flex-start; gap:7px; padding:4px 2px; font-size:13.5px; }
-    .ag-it u{ margin-top:5px; }
-    .ag-it i{ flex-basis:36px; padding-top:1px; }
-    .ag-it span{ white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .ag-dc{ margin-bottom:14px; padding:8px; }
+    .nv .ag-it{ gap:9px; padding:3px 4px 3px 2px; }
+    .ag-it i{ flex-basis:54px; height:31px; font-size:14px; }
     .ag-meses > div{ width:100%; }
     /* no celular o mês vira lista: só os dias que têm alguma coisa, por extenso */
     .ag-semana{ display:none; }
@@ -3076,6 +3077,7 @@
   .n-carteira > b strong{ font-weight:800; }
   .n-carteira > b.neg{ color:#ffd0d0; }
   .n-carteira > small{ font-size:12.5px; font-weight:600; opacity:.8; }
+  @media(min-width:641px){ .n-carteira.pesos{ padding-left:54px; } .n-carteira.reais{ padding-right:46px; } }
   .n-moeda{ position:absolute; left:50%; top:50%; z-index:2; width:86px; height:86px; margin:-43px 0 0 -43px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:conic-gradient(from 30deg,#fff3c4,#f2b84b,#fff0bd,#d99a2b,#fff3c4); box-shadow:0 10px 26px rgba(0,0,0,.25), inset 0 0 0 5px rgba(255,255,255,.55); color:#5b3d05; animation:nMoeda 6s ease-in-out infinite; }
   .n-moeda small{ font-size:9.5px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; opacity:.75; }
   .n-moeda b{ font-size:23px; font-weight:800; letter-spacing:-.04em; }
@@ -4108,13 +4110,11 @@ async function storageGetWithRetry(key){
 <header id="nav">
   <button class="nav-logo" id="backBtn" title="Início"><i>😵‍💫</i><span><b>UM POUCO</b><b>DA MINHA VIDA</b></span></button>
   <div class="nav-acts">
-    <button id="cmdkBtn" title="Busca rápida (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/></svg><span class="lbl">Buscar</span><kbd>Ctrl K</kbd></button>
     <button id="pendTab" title="Pendências"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 7 2 2 3.500-3.500M4 16l2 2 3.500-3.500M13 7.500h7M13 16.500h7"/></svg><span class="lbl">Pendências</span><span class="pend-tab-count zero" id="pendTabCount">0</span></button>
     <button id="refreshBtn" title="Atualizar a página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.640-6.360"/><path d="M21 3v6h-6"/></svg></button>
   </div>
 </header>
 <nav id="menu"><span class="ink"></span><a href="#" data-ir="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Início</span></a><a href="#agenda" data-ir="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></a><a href="#cambio" data-ir="cambio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15.5 14.5h2"/></svg><span>Financeiro</span></a><a href="#dieta" data-ir="dieta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5c-1.6-2-7-2-7 4.2C5 16.5 8 21 10.200 21c.8 0 1-.5 1.8-.5s1 .5 1.8.5C16 21 19 16.500 19 11.700c0-6.200-5.4-6.200-7-4.200Z"/><path d="M12 7c0-2 1-3.500 3-4"/></svg><span>Dieta</span></a><a href="#treino" data-ir="treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.500 7v10M17.500 7v10M3.500 9.500v5M20.500 9.500v5M6.500 12h11"/></svg><span>Treino</span></a><a href="#ideias" data-ir="ideias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3Z"/></svg><span>Ideias</span></a><a href="#faculdade" data-ir="faculdade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2.500 9 9.500-4.500L21.500 9 12 13.500 2.500 9Z"/><path d="M6.500 11.200V16c0 1.200 2.500 2.800 5.500 2.800s5.500-1.600 5.500-2.800v-4.800M21.500 9v5"/></svg><span>Faculdade</span></a></nav>
-<div id="cmdk" hidden><div class="cmdk-box"><input id="cmdkQ" type="text" placeholder="Ir para… ou escreva uma pendência" autocomplete="off"><div id="cmdkLista"></div></div></div>
 
 <!-- Pendências: painel deslizante (o botão fica na barra do topo) -->
 <div id="pendPanelBackdrop" hidden></div>
@@ -4561,70 +4561,15 @@ async function hjPendencias(){
 }
 PEND.on(() => { if(document.body.dataset.app === 'home' && document.querySelector('#hj-pend .hj-add')) hjPendencias(); });
 
-// ---------- Busca rápida (Ctrl+K) ----------
+// ---------- atalhos entre páginas ----------
 const CORES = { home:'#0071e3', agenda:'#4f46e5', cambio:'#07875a', dieta:'#e0590b', treino:'#d6336c', ideias:'#8b3fd9', faculdade:'#0a7ea4' };
 function clicaDepois(app, seletor){
   showApp(app);
   let n = 0;
   (function tenta(){ const b = document.querySelector('#view-' + app + ' ' + seletor); if(b) b.click(); else if(++n < 20) setTimeout(tenta, 150); })();
 }
-const COMANDOS = [
-  { t:'Início', g:'home', f:() => showHome(), k:'painel hoje' },
-  { t:'Agenda · Mensal', g:'agenda', f:() => clicaDepois('agenda','[data-view="mensal"]'), k:'calendario eventos' },
-  { t:'Agenda · Cuadrimestre', g:'agenda', f:() => clicaDepois('agenda','[data-view="cuadri"]'), k:'calendario provas' },
-  { t:'Financeiro', g:'cambio', f:() => showApp('cambio'), k:'cambio gastos dinheiro pesos reais' },
-  { t:'Dieta', g:'dieta', f:() => showApp('dieta'), k:'comida agua calorias' },
-  { t:'Treino', g:'treino', f:() => showApp('treino'), k:'academia exercicios medidas' },
-  { t:'Ideias', g:'ideias', f:() => showApp('ideias'), k:'livros filmes jogos' },
-  { t:'Faculdade · Medicina Interna', g:'faculdade', f:() => clicaDepois('faculdade','[data-mat="medint"]'), k:'interna apuntes' },
-  { t:'Faculdade · Guardias', g:'faculdade', f:() => clicaDepois('faculdade','[data-sec="guardias"]'), k:'' },
-  { t:'Faculdade · Cortitas', g:'faculdade', f:() => clicaDepois('faculdade','[data-sec="cortitas"]'), k:'verano rotaciones cursadas' },
-  { t:'Faculdade · Materias', g:'faculdade', f:() => clicaDepois('faculdade','[data-sec="materias"]'), k:'farmaco psiquiatria' },
-  { t:'Abrir pendências', g:'home', f:() => openPendPanel(), k:'tarefas' },
-  { t:'Baixar backup', g:'home', f:() => doGlobalExport(), k:'exportar' },
-  { t:'Atualizar a página', g:'home', f:() => location.reload(), k:'recarregar' },
-];
-let cmdSel = 0, cmdVisiveis = [];
-const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-async function novaPendencia(texto){
-  await PEND.ensure();
-  if(window.__getFalhou.has('agenda_pendencias')) await PEND.load();
-  if(window.__getFalhou.has('agenda_pendencias')){ showToast('⚠ Sem conexão: não criei a pendência.'); return; }
-  PEND.add({ ti: texto, setor: 'geral' });
-  openPendPanel();
-}
-function pintaComandos(){
-  const q = document.getElementById('cmdkQ').value.trim();
-  cmdVisiveis = COMANDOS.filter(c => semAcento(c.t + ' ' + c.k).includes(semAcento(q)));
-  if(q) cmdVisiveis = cmdVisiveis.concat({ t:'Nova pendência: ' + q, g:'home', f:() => novaPendencia(q) });
-  cmdSel = Math.max(0, Math.min(cmdSel, cmdVisiveis.length - 1));
-  document.getElementById('cmdkLista').innerHTML = cmdVisiveis.map((c, i) =>
-    `<button class="cmdk-it${i === cmdSel ? ' on' : ''}" data-i="${i}"><i style="--c:${CORES[c.g]}"></i>${hjEsc(c.t)}${i === cmdSel ? '<small>Enter</small>' : ''}</button>`).join('');
-  const on = document.querySelector('.cmdk-it.on'); if(on) on.scrollIntoView({ block:'nearest' });
-}
-function abreBusca(){
-  document.getElementById('cmdk').hidden = false;
-  const q = document.getElementById('cmdkQ'); q.value = ''; cmdSel = 0; pintaComandos(); q.focus();
-}
-function fechaBusca(){ document.getElementById('cmdk').hidden = true; }
-function roda(i){ const c = cmdVisiveis[i]; if(!c) return; fechaBusca(); c.f(); }
-document.getElementById('cmdkQ').addEventListener('input', () => { cmdSel = 0; pintaComandos(); });
-document.getElementById('cmdkQ').addEventListener('keydown', e => {
-  if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); cmdSel = (cmdSel + (e.key === 'ArrowDown' ? 1 : -1) + cmdVisiveis.length) % cmdVisiveis.length; pintaComandos(); }
-  else if(e.key === 'Enter'){ e.preventDefault(); roda(cmdSel); }
-});
-document.getElementById('cmdk').addEventListener('click', e => {
-  const it = e.target.closest('.cmdk-it');
-  if(it) roda(Number(it.dataset.i)); else if(e.target.id === 'cmdk') fechaBusca();
-});
-document.addEventListener('keydown', e => {
-  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); document.getElementById('cmdk').hidden ? abreBusca() : fechaBusca(); }
-  else if(e.key === 'Escape') fechaBusca();
-});
-
 initPendWidget();
 
-document.getElementById('cmdkBtn').addEventListener('click', abreBusca);
 document.getElementById('menu').addEventListener('click', e => {
   const a = e.target.closest('a'); if(!a) return;
   e.preventDefault();
@@ -6269,11 +6214,13 @@ const lembrar = () => { try{ sessionStorage.setItem('tela_agenda', JSON.stringif
 const segunda = s => soma(s, -((data(s).getDay() + 6) % 7));
 
 raiz.innerHTML = `
-  <header class="ag-barra">
-    <h1 class="n-nome">Agenda.</h1>
-    <div class="ag-periodo" data-v="periodo"></div>
-    <nav class="ag-vistas" data-v="vistas"></nav>
-    <button type="button" class="ag-novo" data-a="novo">${icone('<path d="M12 5v14M5 12h14"/>')}<span>Novo</span></button>
+  <header class="n-heroi ag-barra">
+    <div><h1 class="n-nome">Agenda.</h1><p class="n-quando" data-v="quando"></p></div>
+    <div class="ag-acoes">
+      <div class="ag-periodo" data-v="periodo"></div>
+      <nav class="ag-vistas" data-v="vistas"></nav>
+      <button type="button" class="ag-novo" data-a="novo">${icone('<path d="M12 5v14M5 12h14"/>')}<span>Novo</span></button>
+    </div>
   </header>
   <div data-v="corpo"><section class="n-cartao"><div class="n-oco"><i>🗓️</i><p>Carregando…</p></div></section></div>`;
 const V = n => raiz.querySelector(`[data-v="${n}"]`);
@@ -6316,7 +6263,7 @@ function mesAtual(){
 }
 // o período mostrado, na barra de cima
 function periodo(){
-  if(tela.vista === 'mensal') return `<b>${curta(hojeIso())} – ${curta(soma(hojeIso(), tela.dias - 1))}</b>`;
+  if(tela.vista === 'mensal') return '';
   const m = mesAtual(), i = MESES_C.indexOf(m);
   return `<div class="ag-setas"><button type="button" data-a="anda-mes" data-n="-1" aria-label="Mês anterior" ${i <= 0 ? 'disabled' : ''}>‹</button>
     <b>${maiuscula(MES[Number(m.slice(5)) - 1])} ${m.slice(0, 4)}</b>
@@ -6390,6 +6337,7 @@ const GRUPOS = [
 ];
 const grupoDe = e => GRUPOS.find(g => g.teste.test(e.ti || ''));
 const curtinho = (g, ti) => ti.replace(g.teste, '').replace(/\s*\(Facultad\)/i, '').replace(/\s*\((?:Htal\.?\s+)?(.*)\)\s*$/i, ' $1');
+const periodoDe = e => { const h = parseInt(e.t, 10); return isNaN(h) ? 'todo' : h < 12 ? 'manha' : h < 18 ? 'tarde' : 'noite'; };
 function linhaDia(s, todos){
   const d = data(s), h = hojeIso(), itens = itensDoDia(s, todos), agora = new Date();
   const dif = Math.round((d - data(h)) / 86400000);
@@ -6402,17 +6350,26 @@ function linhaDia(s, todos){
     return `<button type="button" class="ag-it${passou ? ' passou' : ''}${ti.nome === 'Prova' ? ' prova' : ''}" style="--c:${ti.cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc(e.ti + (e.w ? ' · ' + e.w : ''))}"><u></u><i>${esc(e.t || '')}</i><span>${esc(e.ti)}</span></button>`;
   };
   const junto = ({ g, lista }) => `<button type="button" class="ag-it junto" style="--c:${tipo(lista[0]).cor}" data-a="sel" data-dia="${s}" title="${esc(lista.map(e => e.ti).join('\n'))}"><u></u><i></i><span><b>${lista.length} ${g.nome.toLowerCase()}</b> ${esc(lista.map(e => curtinho(g, e.ti)).join(', '))}</span></button>`;
+  const sozinhos = itens.filter(e => !agrupado(e)).map(e => ({ e, html:linha(e) }))
+    .concat(juntos.map(x => ({ e:x.lista[0], html:junto(x) })))
+    .sort((a, b) => (a.e.t || '').localeCompare(b.e.t || ''));
+  let antes = null;
+  const corpo = sozinhos.map(({ e, html }) => {
+    const p = periodoDe(e), vira = antes !== null && antes !== p;
+    antes = p;
+    return (vira ? '<hr class="ag-virada">' : '') + html.replace('class="ag-it', `class="ag-it ${p}`);
+  }).join('');
+  const semana = d.toLocaleDateString('pt-BR', { weekday:'long' });
   return `<div class="ag-dc${dif === 0 ? ' hoje' : ''}${d.getDay() === 0 || d.getDay() === 6 ? ' fds' : ''}${itens.length ? '' : ' livre'}" data-dia="${s}">
-    <div class="ag-quando"><strong>${d.getDate()}</strong><small>${dif === 0 ? 'hoje' : SEM[d.getDay()]}</small></div>
-    <div class="ag-its">${itens.filter(e => !agrupado(e)).map(linha).join('')}${juntos.map(junto).join('')}</div>
-    <div class="ag-botoes">${apagados ? `<button type="button" class="ag-mini-b" data-a="voltar-escondidos" data-dia="${s}" title="Trazer de volta o que foi apagado" aria-label="Trazer de volta o que foi apagado">↺</button>` : ''}
-    <button type="button" class="ag-mini-b" data-a="novo" data-dia="${s}" aria-label="Marcar em ${curta(s)}">＋</button></div>
+    <div class="ag-topo"><strong>${d.getDate()}</strong><span>${maiuscula(semana)}</span>${dif === 0 ? '<b>Hoje</b>' : dif === 1 ? '<b>Amanhã</b>' : ''}
+      <div class="ag-botoes">${apagados ? `<button type="button" class="ag-mini-b" data-a="voltar-escondidos" data-dia="${s}" title="Trazer de volta o que foi apagado" aria-label="Trazer de volta o que foi apagado">↺</button>` : ''}<button type="button" class="ag-mini-b" data-a="novo" data-dia="${s}" aria-label="Marcar em ${curta(s)}">＋</button></div></div>
+    ${corpo ? `<div class="ag-its">${corpo}</div>` : ''}
   </div>`;
 }
-// os dias, um cartão cada; no computador correm em duas colunas do mesmo tamanho
+// os dias, um embaixo do outro
 function listaDias(dias, todos){
   let mes = '';
-  return `<div class="ag-duas">${dias.map(s => {
+  return `<div class="ag-uma">${dias.map(s => {
     const m = s.slice(0, 7), titulo = m !== mes ? `<h3>${maiuscula(MES[data(s).getMonth()])} <small>${s.slice(0, 4)}</small></h3>` : '';
     mes = m;
     return titulo + linhaDia(s, todos);
@@ -6443,6 +6400,7 @@ function desenhar(){
   if(!carregado) return;
   lembrar();
   V('periodo').innerHTML = periodo();
+  V('quando').textContent = tela.vista === 'mensal' ? `De ${curta(hojeIso())} a ${curta(soma(hojeIso(), tela.dias - 1))}` : 'O mês inteiro, dia a dia';
   V('vistas').innerHTML = [['mensal','mensal','Mensal'],['cuadri','cuadri','Cuadrimestre']]
     .map(([k, v, t]) => `<button type="button" class="${tela.vista === k ? 'sel' : ''}" data-a="vista" data-k="${k}" data-view="${v}">${t}</button>`).join('');
   V('corpo').innerHTML = tela.vista === 'mensal' ? vistaMensal() : vistaCuadri();

@@ -2928,7 +2928,7 @@
   .nv .ag-novo:hover{ transform:translateY(-3px); }
   .ag-novo svg{ width:20px; height:20px; }
 
-  .ag-tela{ display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:20px; align-items:start; }
+  .ag-tela{ display:grid; grid-template-columns:minmax(0,860px); justify-content:center; }
   .ag-col{ min-width:0; }
   .ag-lado{ display:flex; flex-direction:column; gap:12px; min-width:0; }
   .nv .ag-mais{ width:100%; min-height:42px; margin-top:10px; border-radius:12px; font-size:13px; font-weight:700; color:var(--accent); background:#fff; box-shadow:inset 0 0 0 1px var(--linha); }
@@ -3020,7 +3020,6 @@
   .n-fundo .ag-fim button.certeza{ background:#d70015; color:#fff; }
   .n-fundo .n-janela-corpo > .n-seg{ align-self:flex-start; }
 
-  @media(max-width:960px){ .ag-tela{ grid-template-columns:minmax(0,1fr); } }
   @media(max-width:640px){
     #view-agenda.app-view.nv-view{ padding-top:74px; }
     .ag-acoes{ width:100%; justify-content:space-between; }
@@ -3610,6 +3609,8 @@
   .n-ficha-dia i{ font-style:normal; font-size:40px; line-height:1.1; margin-bottom:14px; }
   .n-ficha-dia b{ font-size:22px; font-weight:800; letter-spacing:-.04em; }
   .n-ficha-dia small{ font-size:12px; font-weight:600; color:var(--muted); }
+  .n-ficha-dia em{ position:absolute; top:16px; right:14px; padding:5px 10px; border-radius:999px; font-style:normal; font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; background:var(--ink); color:#fff; }
+  .n-ficha-dia.sel em{ background:#fff; color:var(--c); }
   .nv .n-ficha-dia.sel{ background:linear-gradient(145deg,var(--c2),var(--c) 70%); color:#fff; box-shadow:0 20px 40px color-mix(in srgb,var(--c) 42%,transparent); transform:translateY(-4px); }
   .n-ficha-dia.sel small{ color:rgba(255,255,255,.86); }
   .n-sessao{ align-items:center; justify-content:center; text-align:center; }
@@ -3656,9 +3657,10 @@
   .n-ex-info h3{ margin:0; font-size:17px; font-weight:800; letter-spacing:-.025em; line-height:1.2; text-transform:none; }
   .n-ex-info p{ margin:3px 0 10px; font-size:12.5px; font-weight:600; color:var(--muted); }
   .n-ex-linha{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-  .nv .n-carga{ display:flex; align-items:baseline; gap:3px; min-height:38px; padding:0 14px; border-radius:999px; background:var(--ink); color:#fff; }
-  .n-carga b{ font-size:19px; font-weight:800; letter-spacing:-.03em; }
-  .n-carga small{ font-size:12px; font-weight:700; opacity:.8; }
+  .nv .n-carga{ display:inline-flex; align-items:center; justify-content:center; height:38px; min-width:74px; padding:0 14px; border-radius:999px; background:var(--ink); color:#fff; line-height:1; }
+  .n-carga span{ display:flex; align-items:baseline; gap:3px; }
+  .n-carga b{ font-size:18px; font-weight:800; letter-spacing:-.03em; line-height:1; }
+  .n-carga small{ font-size:12px; font-weight:700; opacity:.8; line-height:1; }
   .nv .n-timer{ min-height:38px; padding:0 12px; border-radius:999px; font-size:12.5px; font-weight:800; background:var(--fraco); }
   .nv .n-timer.ok{ background:#2fb65d; color:#fff; }
   .n-series{ grid-area:series; display:flex; flex-wrap:wrap; align-content:flex-end; gap:8px; }
@@ -4682,8 +4684,8 @@ async function renderHoje(){
     async treino(){
       iniciarApp('treino');
       const t = await window.treinoResumo(hoje);
-      let h = `<div class="hj-big">${t.dia ? hjEsc(t.dia.focus) : 'Descanso'}</div>`;
-      h += `<div class="hj-sub">${t.dia ? t.dia.total + ' exercícios no plano de hoje' : 'Hoje não tem treino no plano.'}</div>`;
+      let h = `<div class="hj-big">${t.dia ? hjEsc(t.dia.nome) : 'Treino'}</div>`;
+      h += `<div class="hj-sub">${t.dia ? hjEsc(t.dia.focus) + ' · ' + t.dia.total + ' exercícios · ' + (t.dia.feito ? 'feito hoje' : 'é o próximo') : 'Sem plano carregado.'}</div>`;
       const feito = [];
       if(t.sessao) feito.push('⏱ treino em andamento');
       if(t.treinou) feito.push('✓ treinou hoje (' + t.treinou + ' min)');
@@ -6298,7 +6300,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const maiuscula = t => t.charAt(0).toUpperCase() + t.slice(1);
 
 // ---------- dados ----------
-let userEvents = [], recurringEvents = [], eventOverrides = [], planoTreino = null, verao = null, carregado = false;
+let userEvents = [], recurringEvents = [], eventOverrides = [], verao = null, carregado = false;
 const CHAVES = { eventos:'agenda_user_events', repete:'agenda_recurring', ajustes:'agenda_event_overrides' };
 const falhou = k => !!(window.__getFalhou && window.__getFalhou.has(k));
 async function ler(chave){
@@ -6308,7 +6310,6 @@ async function ler(chave){
 async function carregar(){
   if(window.PEND) await PEND.ensure();
   [userEvents, recurringEvents, eventOverrides] = await Promise.all([ler(CHAVES.eventos), ler(CHAVES.repete), ler(CHAVES.ajustes)]);
-  try{ const r = await storageGetWithRetry('treino_plan'); planoTreino = r && r.value ? JSON.parse(r.value) : null; }catch(e){}
   carregado = true;
 }
 // não grava por cima do que não conseguiu ler
@@ -6448,28 +6449,6 @@ raiz.innerHTML = `
   <div data-v="corpo"><section class="n-cartao"><div class="n-oco"><i>🗓️</i><p>Carregando…</p></div></section></div>`;
 const V = n => raiz.querySelector(`[data-v="${n}"]`);
 
-// ---------- próximos 10 dias ----------
-function painelChegando(todos){
-  const h = hojeIso(), destaques = ['evento','pessoal','saopaulo','medb-strong','farmaco-strong','psiq-strong'];
-  const lista = [];
-  for(let n = 0; n <= 10; n++){
-    const s = soma(h, n);
-    itensDoDia(s, todos).forEach(e => {
-      if(!destaques.includes(e.c) || /^\s*academia/i.test(e.ti || '') || /^\s*(in[ií]cio cursada|psiquiatr[ií]a:)/i.test(e.ti || '')) return;
-      if(e._base && e._base.key.indexOf('rc:') === 0) return;
-      lista.push({ e, s, n });
-    });
-  }
-  if(!lista.length) return '';
-  return `<section class="n-cartao ag-chegando">
-    <div class="n-cab"><b>Chegando</b></div>
-    ${lista.map(({ e, s, n }) => `<button type="button" class="ag-logo${n === 0 ? ' hoje' : ''}${daViagem(e)}" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${s}">
-      <b><em>${data(s).getDate()}</em>${SEM[data(s).getDay()]}</b>
-      <span>${esc(comFoto(e))}<small>${n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : 'Em ' + n + ' dias'}${e.t ? ' · ' + esc(e.t) : ''}</small></span>
-    </button>`).join('')}
-  </section>`;
-}
-
 // ---------- cuadrimestre: os próximos 6 meses, um calendário por mês ----------
 const CORES_CURSADA = ['#0a7ea4','#c2255c','#e0590b','#07875a','#8b3fd9','#4b50d8'];
 // os dois semestres: o que passou e o que vem
@@ -6583,15 +6562,6 @@ function listaDias(dias, todos){
   }).join('')}</div>`;
 }
 // o que já está marcado depois do último dia mostrado
-function painelDepois(){
-  const fim = soma(hojeIso(), tela.dias - 1), ja = new Set();
-  const lista = todosEventos().filter(e => e.d > fim).sort((a, b) => a.d.localeCompare(b.d))
-    .filter(e => { const k = e.d + e.ti.split('—')[0]; if(ja.has(k)) return false; ja.add(k); return true; });
-  if(!lista.length) return '';
-  return `<section class="n-cartao ag-depois"><div class="n-cab"><b>Mais pra frente</b></div>
-    <div>${lista.map(e => `<button type="button" class="ag-logo" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${e.d}"><b><em>${data(e.d).getDate()}</em>${MES[data(e.d).getMonth()].slice(0, 3)}</b><span>${esc(comFoto(e))}</span></button>`).join('')}</div>
-  </section>`;
-}
 function vistaMensal(){
   refs = [];
   const h = hojeIso(), todos = todosEventos();
@@ -6601,7 +6571,6 @@ function vistaMensal(){
   return `<div class="ag-tela">
     <div class="ag-col">${historico}${listaDias(dias, todos)}
       <button type="button" class="ag-mais" data-a="mais-dias">Mostrar mais 30 dias</button></div>
-    <div class="ag-lado">${painelChegando(todos)}${painelDepois()}</div>
   </div>`;
 }
 
@@ -6713,11 +6682,7 @@ const marcaCat = (corpo, k) => corpo.querySelectorAll('.mk-cats button').forEach
 
 // ---------- marcar ----------
 const ultimaHora = () => { try{ return localStorage.getItem('agenda_gym_last_time') || '17:30'; }catch(e){ return '17:30'; } };
-function tituloAcademia(s){
-  const wd = data(s).getDay();
-  const dia = planoTreino && planoTreino.days ? planoTreino.days.find(x => Number(x.weekday) === wd) : null;
-  return 'Academia 🏋️' + (dia && dia.focus ? ' — ' + dia.focus : '');
-}
+const tituloAcademia = () => 'Academia 🏋️';
 const TIPOS = [['evento','📌','Compromisso'], ['academia','🏋️','Academia'], ['repete','🔁','Se repete']];
 function novo(dia, qual){
   const s = dia || (tela.vista === 'mensal' ? hojeIso() : tela.sel);
@@ -8077,8 +8042,8 @@ function pintaDias(){
 function linhasExercicio(d){
   const l = [], g = gymEntryFor(d);
   if(g){
-    const dia = ((DB.plan && DB.plan.days) || []).find(x => x.weekday === window.NV.data(d).getDay());
-    l.push(['💪', `Musculação${dia ? ' · ' + dia.label + (dia.focus ? ' (' + dia.focus + ')' : '') : ''}`, `${g.minutes || 60} min`, gymKcalForDate(d), g.kcal != null && g.kcal !== '']);
+    const plano = (DB.plan && DB.plan.days) || [], n = plano.findIndex(x => x.id === g.d);
+    l.push(['💪', `Musculação${n >= 0 ? ' · Treino ' + 'ABCDEFGH'[n] + (plano[n].focus ? ' (' + plano[n].focus + ')' : '') : ''}`, `${g.minutes || 60} min`, gymKcalForDate(d), g.kcal != null && g.kcal !== '']);
   }
   (DB.cardioLog || []).filter(s => s.date === d).forEach(s => l.push(['🏃', s.type || 'Cardio', `${s.minutes || 0} min${s.distanceKm ? ' · ' + s.distanceKm + ' km' : ''}`, cardioKcal(s), s.kcal != null && s.kcal !== '']));
   return l;
@@ -9152,9 +9117,21 @@ function salvar(...chaves){
   chaves.forEach(k => saveWS(k, DB[k]));
 }
 const dias = () => (DB.plan && DB.plan.days) || [];
+// os treinos seguem em fila (A, B, C, D), sem depender do dia da semana
+const letra = d => 'ABCDEFGH'[dias().indexOf(d)] || '';
+const nomeDe = d => 'Treino ' + letra(d);
+const doId = id => dias().find(x => x.id === id);
+const feitos = () => (DB.gymLog || []).filter(g => doId(g.d)).sort((a, b) => a.date < b.date ? -1 : 1);
+const depoisDe = g => { const l = dias(); return g ? l[(l.indexOf(doId(g.d)) + 1) % l.length] : l[0]; };
+const proximo = () => depoisDe(feitos().pop());
 function diaAtual(){
   const d = dias(); if(!d.length) return null;
-  return d.find(x => x.id === tela.dia) || d.find(x => x.weekday === new Date().getDay()) || d[0];
+  const g = gymEntryFor(todayStr());
+  return doId(tela.dia) || (SESS && doId(SESS.dayId)) || (g && doId(g.d)) || proximo();
+}
+function quandoFoi(dt){
+  const o = new Date(); o.setDate(o.getDate() - 1);
+  return dt === todayStr() ? 'hoje' : dt === iso(o) ? 'ontem' : fmtShortDate(dt);
 }
 const exerciciosDe = d => d.groups.flatMap(g => g.exercises);
 const nomeCurto = n => n.replace(/\s*\(.*\)\s*$/, '');
@@ -9180,8 +9157,8 @@ function pinta(){
   if(!campos) campos = MEDIDAS;
   V('abas').innerHTML = seg('aba', ABAS, tela.aba);
   const d = diaAtual(), hojeSem = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][new Date().getDay()];
-  const doDia = dias().find(x => x.weekday === new Date().getDay());
-  V('quando').textContent = `${hojeSem} · ${doDia ? 'dia de ' + doDia.focus.toLowerCase() : 'sem treino marcado'}`;
+  const gh = gymEntryFor(todayStr()), fh = gh && doId(gh.d), px = proximo();
+  V('quando').textContent = px ? `${hojeSem} · ${fh ? 'hoje foi o ' + nomeDe(fh) + ' · depois vem o ' + nomeDe(px) : 'próximo: ' + nomeDe(px) + ' (' + px.focus.toLowerCase() + ')'}` : hojeSem;
   const corpo = V('corpo');
   if(tela.aba === 'hoje') corpo.innerHTML = abaHoje(d);
   else if(tela.aba === 'cardio') corpo.innerHTML = abaCardio();
@@ -9199,23 +9176,26 @@ function semana(){
 function abaHoje(d){
   if(!d) return `<section class="n-cartao n-c12"><div class="n-oco"><p>Plano não carregado. Atualize a página.</p></div></section>`;
   const hoje = todayStr(), SEG = ['seg','ter','qua','qui','sex','sáb','dom'];
+  const prox = proximo(), ult = feitos().pop();
   const fichas = dias().map(x => {
+    const vez = feitos().filter(g => g.d === x.id).pop();
+    const selo = x === prox ? 'Próximo' : ult && ult.d === x.id ? 'Último' : '';
     const [emo, c1, c2] = FOCO[x.focus] || ['🏋️', COR, '#f783ac'];
-    return `<button type="button" class="n-ficha-dia${x.id === d.id ? ' sel' : ''}" style="--c:${c1};--c2:${c2}" data-a="dia-plano" data-k="${x.id}"><i>${emo}</i><b>${x.focus}</b><small>${x.label} · ${exerciciosDe(x).length} exercícios</small></button>`;
+    return `<button type="button" class="n-ficha-dia${x.id === d.id ? ' sel' : ''}" style="--c:${c1};--c2:${c2}" data-a="dia-plano" data-k="${x.id}"><i>${emo}</i>${selo ? `<em>${selo}</em>` : ''}<b>${nomeDe(x)}</b><small>${x.focus} · ${exerciciosDe(x).length} exercícios</small><small>${vez ? 'feito ' + quandoFoi(vez.date) : 'ainda não marcado'}</small></button>`;
   }).join('');
 
   const ex = exerciciosDe(d), feitas = SESS && sessDay() ? ex.filter(e => SESS.done && SESS.done[e.id]).length : 0;
   const sessao = SESS ? `
       <div class="n-relogio"><svg viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="15.9"/><circle class="v" id="nvArco" cx="18" cy="18" r="15.9" pathLength="100"/></svg><div><b id="nvTempo">--:--</b><small id="nvSub"></small></div></div>
-      <p class="n-dica">${sessDay() ? sessDay().focus : ''} · <b>${sessExIds().filter(i => SESS.done && SESS.done[i]).length} de ${sessExIds().length}</b> exercícios</p>
+      <p class="n-dica">${sessDay() ? nomeDe(doId(sessDay().id) || sessDay()) + ' · ' + sessDay().focus : ''} · <b>${sessExIds().filter(i => SESS.done && SESS.done[i]).length} de ${sessExIds().length}</b> exercícios</p>
       <button type="button" class="n-cheio" data-a="finalizar">Finalizar treino</button>
       <button type="button" class="n-link" data-a="cancelar">Cancelar sem marcar</button>`
     : `<button type="button" class="n-play" data-a="iniciar" aria-label="Iniciar treino">▶</button>
-      <p class="n-dica"><b>Iniciar ${d.focus.toLowerCase()}</b><br>cronômetro e descanso entre as séries</p>`;
+      <p class="n-dica"><b>Iniciar ${nomeDe(d)} · ${d.focus.toLowerCase()}</b><br>cronômetro e descanso entre as séries</p>`;
 
   const sem = semana().map((dt, i) => {
     const g = gymEntryFor(dt), c = (DB.cardioLog || []).some(x => x.date === dt);
-    return `<button type="button" class="n-diaok${g ? ' foi' : ''}${dt === hoje ? ' hoje' : ''}" data-a="presenca" data-d="${dt}"><small>${SEG[i]}</small><i>${g ? '✓' : c ? '♥' : comoData(dt).getDate()}</i></button>`;
+    return `<button type="button" class="n-diaok${g ? ' foi' : ''}${dt === hoje ? ' hoje' : ''}" data-a="presenca" data-d="${dt}"><small>${SEG[i]}</small><i>${g ? (doId(g.d) ? letra(doId(g.d)) : '✓') : c ? '♥' : comoData(dt).getDate()}</i></button>`;
   }).join('');
   const nSem = semana().filter(dt => gymEntryFor(dt)).length, g = gymEntryFor(hoje);
 
@@ -9225,7 +9205,7 @@ function abaHoje(d){
     <section class="n-cartao n-c7">
       <div class="n-cab"><b>Sua semana</b><small class="n-nota">${nSem} ${nSem === 1 ? 'treino' : 'treinos'}</small></div>
       <div class="n-semana">${sem}</div>
-      <button type="button" class="n-marcar${g ? ' foi' : ''}" data-a="treinei"><i>${g ? '✓' : '💪'}</i><span><b>${g ? 'Treinei hoje' : 'Marcar que treinei hoje'}</b><small>${g ? `${g.minutes} min · ${gymKcal(g)} kcal · toque para ajustar` : 'um toque e pronto'}</small></span></button>
+      <button type="button" class="n-marcar${g ? ' foi' : ''}" data-a="treinei"><i>${g ? '✓' : '💪'}</i><span><b>${g ? 'Treinei hoje' + (doId(g.d) ? ' · ' + nomeDe(doId(g.d)) : '') : 'Marcar que fiz o ' + nomeDe(d)}</b><small>${g ? `${g.minutes} min · ${gymKcal(g)} kcal · toque para ajustar` : 'um toque e pronto'}</small></span></button>
       <p class="n-nota">Toque num dia da semana para marcar ou corrigir.</p>
     </section>
     <div class="n-exercicios n-c12">${ex.map(e => cartaoEx(e)).join('')}</div>
@@ -9246,7 +9226,7 @@ function cartaoEx(ex){
       <h3>${esc(ex.name)}</h3>
       <p>${esc(ex.scheme.replace(' · serie lineal', ''))}</p>
       <div class="n-ex-linha">
-        <button type="button" class="n-carga" data-a="carga" data-ex="${ex.id}">${ex.carga ? `<b>${esc(ex.carga)}</b><small>kg</small>` : '<small>pôr carga</small>'}</button>
+        <button type="button" class="n-carga" data-a="carga" data-ex="${ex.id}">${ex.carga ? `<span><b>${esc(ex.carga)}</b><small>kg</small></span>` : '<span><small>pôr carga</small></span>'}</button>
         <button type="button" class="n-timer" data-a="descansar" data-ex="${ex.id}">⏱ ${restSecOf(ex)}s</button>
         ${SESS && sessExIds().includes(ex.id) ? `<button type="button" class="n-timer${marcado ? ' ok' : ''}" data-a="feito" data-ex="${ex.id}">${marcado ? '✓ feito' : 'marcar feito'}</button>` : ''}
       </div>
@@ -9319,7 +9299,7 @@ function abaEvolucao(){
       <div class="n-chaves"><span class="gym">musculação</span><span class="car">cardio</span><span class="dois">os dois</span></div>
     </section>
     <section class="n-cartao n-c12">
-      <div class="n-cab"><b>Carga por exercício</b>${seg('ex-dia', dias().map(x => [x.id, x.focus]), d.id)}</div>
+      <div class="n-cab"><b>Carga por exercício</b>${seg('ex-dia', dias().map(x => [x.id, letra(x) + ' · ' + x.focus]), d.id)}</div>
       <div class="n-chips rolam">${exs.map(e => `<button type="button" class="${e.id === ex.id ? 'sel' : ''}" data-a="ex" data-k="${e.id}">${esc(e.name)}</button>`).join('')}</div>
       <div class="n-numeros"><div><b>${ex.carga ? esc(ex.carga) : '—'}</b><span>kg agora</span></div><div><b class="${delta > 0 ? 'super' : delta < 0 ? 'defic' : ''}">${delta > 0 ? '+' : ''}${String(delta).replace('.', ',')}</b><span>kg desde o começo</span></div><div><b>${log.length}</b><span>registros</span></div></div>
       ${linha(log.map(l => ({ rot:fmtShortDate(l.date), v:l.weight })), 'kg')}
@@ -9434,21 +9414,23 @@ function janelaFoto(exId){
 
 function janelaPresenca(dia){
   const g = gymEntryFor(dia);
-  const txt = { min:String(g ? g.minutes : gymMinutesDefault()), kcal:g && g.kcal != null ? String(g.kcal) : '' };
+  const sugerido = dia === todayStr() ? diaAtual() : depoisDe(feitos().filter(x => x.date < dia).pop());
+  const txt = { min:String(g ? g.minutes : gymMinutesDefault()), kcal:g && g.kcal != null ? String(g.kcal) : '', d:g ? g.d || '' : (sugerido ? sugerido.id : '') };
   const ok = j => {
     const min = Math.max(0, lerNum(txt.min) || 0) || 60, kc = String(txt.kcal).trim() === '' ? null : Math.max(0, lerNum(txt.kcal) || 0);
-    if(g){ g.minutes = min; g.kcal = kc; } else (DB.gymLog = DB.gymLog || []).push({ id:uid(), date:dia, minutes:min, kcal:kc });
+    if(g){ g.minutes = min; g.kcal = kc; if(txt.d) g.d = txt.d; } else (DB.gymLog = DB.gymLog || []).push({ id:uid(), date:dia, minutes:min, kcal:kc, d:txt.d });
     DB.gymMinutes = min; salvar('gymLog', 'gymMinutes'); j.fechar(); pinta(); aviso('Treino salvo.');
   };
   janela({
     titulo:dia === todayStr() ? 'Hoje' : fmtShortDate(dia), cor:COR,
-    desenha:() => `${passo('min', 'Quanto tempo (min)', txt.min, 5)}
+    desenha:() => `<p class="n-rotulo">Qual treino</p>${chips('qual', dias().map(x => [x.id, letra(x) + ' · ' + x.focus]), txt.d)}${passo('min', 'Quanto tempo (min)', txt.min, 5)}
       ${campo('kcal', 'Calorias (vazio = estimar)', txt.kcal, 'estimado: ' + gymKcal({ minutes:lerNum(txt.min) || 0 }), true)}
       <button type="button" class="n-cheio" data-a="ok">${g ? 'Salvar' : 'Marcar treino'}</button>
       ${g ? '<button type="button" class="n-perigo" data-a="tirar">Desmarcar esse dia</button>' : ''}`,
     entrada(el){ txt[el.dataset.n] = el.value; }, enter:ok,
     clique(a, b, j){
       if(a === 'passo'){ somaPasso(txt, b); j.desenhar(); }
+      if(a === 'qual'){ txt.d = b.dataset.k; j.desenhar(); }
       if(a === 'ok') ok(j);
       if(a === 'tirar'){ DB.gymLog = DB.gymLog.filter(x => x.date !== dia); salvar('gymLog'); j.fechar(); pinta(); }
     },
@@ -9599,13 +9581,13 @@ raiz.addEventListener('click', e => {
   else if(a === 'iniciar'){ const d = diaAtual(); SESS = { startedAt:Date.now(), dayId:d.id, done:{}, targetMin:gymMinutesDefault() || 45 }; saveSess(); requestWake(); unlockAudio(); pinta(); }
   else if(a === 'finalizar'){
     const min = Math.max(1, Math.round((Date.now() - SESS.startedAt) / 60000)), t = todayStr(), cur = gymEntryFor(t);
-    if(cur) cur.minutes = min; else (DB.gymLog = DB.gymLog || []).push({ id:uid(), date:t, minutes:min, kcal:null });
-    SESS = null; DESCANSO = null; saveSess(); releaseWake(); salvar('gymLog'); pinta(); aviso('Treino salvo: ' + min + ' min.');
+    if(cur){ cur.minutes = min; cur.d = SESS.dayId; } else (DB.gymLog = DB.gymLog || []).push({ id:uid(), date:t, minutes:min, kcal:null, d:SESS.dayId });
+    tela.dia = null; SESS = null; DESCANSO = null; saveSess(); releaseWake(); salvar('gymLog'); pinta(); aviso('Treino salvo: ' + min + ' min.');
   }
   else if(a === 'cancelar'){ if(!doisToques(b, 'Toque de novo para cancelar')) return; SESS = null; DESCANSO = null; saveSess(); releaseWake(); pinta(); }
   else if(a === 'treinei'){
     if(gymEntryFor(todayStr())) janelaPresenca(todayStr());
-    else { (DB.gymLog = DB.gymLog || []).push({ id:uid(), date:todayStr(), minutes:gymMinutesDefault(), kcal:null }); salvar('gymLog'); pinta(); aviso('Treino de hoje marcado. 💪'); }
+    else { const d = diaAtual(); (DB.gymLog = DB.gymLog || []).push({ id:uid(), date:todayStr(), minutes:gymMinutesDefault(), kcal:null, d:d.id }); salvar('gymLog'); pinta(); aviso(nomeDe(d) + ' marcado. 💪'); }
   }
   else if(a === 'presenca') janelaPresenca(b.dataset.d);
   else if(a === 'serie') janelaSerie(b.dataset.ex, Number(b.dataset.i));
@@ -9648,9 +9630,9 @@ window.treinoResumo = async function(data){
   await pronto;
   if(!primeira){ await window.recarregar(carregar); pinta(); }
   primeira = false;
-  const wd = comoData(data).getDay(), dia = dias().find(d => d.weekday === wd) || null, g = gymEntryFor(data);
+  const g = gymEntryFor(data), feito = g && doId(g.d), dia = feito || proximo();
   return {
-    dia:dia && { focus:dia.focus, total:exerciciosDe(dia).length },
+    dia:dia && { nome:nomeDe(dia), focus:dia.focus, total:exerciciosDe(dia).length, feito:!!feito },
     series:(DB.setLog || []).filter(s => s.date === data).reduce((t, s) => t + s.sets.length, 0),
     treinou:g ? (g.minutes || 60) : 0,
     cardio:(DB.cardioLog || []).filter(c => c.date === data).reduce((t, c) => t + (Number(c.minutes) || 0), 0),

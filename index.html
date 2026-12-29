@@ -2938,27 +2938,30 @@
   .nv .ag-mais:hover{ background:color-mix(in srgb,var(--accent) 8%,#fff); }
 
   /* mensal: a lista dos dias */
-  .ag-duas{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
-  .ag-lista{ min-width:0; padding:4px 14px 6px; border-radius:18px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.045); }
-  .ag-lista h3{ margin:0; padding:12px 0 7px; font-size:15px; font-weight:800; letter-spacing:-.02em; border-bottom:1px solid var(--linha); }
-  .ag-lista h3 small{ font-weight:600; color:var(--muted); }
-  .ag-dc{ display:flex; align-items:center; gap:12px; min-height:41px; padding:5px 0; border-bottom:1px solid #f0f0f3; }
-  .ag-dc:last-child{ border-bottom:0; }
-  .ag-dc.semana{ border-top:1px solid #d9d9e0; margin-top:-1px; }
-  .ag-dc.fds{ background:#f8f8fb; margin:0 -14px; padding-left:14px; padding-right:14px; }
-  .ag-dc.achado, .ag-dc.alvo{ background:color-mix(in srgb,var(--accent) 12%,#fff); }
-  .ag-quando{ flex:0 0 62px; display:flex; align-items:baseline; gap:6px; }
-  .ag-quando strong{ min-width:24px; font-size:17px; font-weight:800; letter-spacing:-.03em; text-align:right; }
-  .ag-quando small{ font-size:11.5px; font-weight:600; color:var(--muted); }
-  .ag-dc.hoje .ag-quando strong, .ag-dc.hoje .ag-quando small{ color:var(--accent); font-weight:800; }
-  .ag-its{ flex:1; min-width:0; display:flex; flex-wrap:wrap; gap:3px 16px; }
-  .nv .ag-it{ display:flex; align-items:baseline; gap:7px; max-width:100%; min-width:0; padding:3px 6px; margin-left:-6px; border-radius:7px; text-align:left; font-size:13px; font-weight:600; line-height:1.35; }
+  .ag-duas{ column-count:2; column-gap:18px; }
+  .ag-duas h3{ margin:0; padding:2px 4px 10px; font-size:16px; font-weight:800; letter-spacing:-.02em; break-after:avoid; }
+  .ag-duas h3:not(:first-child){ padding-top:14px; }
+  .ag-duas h3 small{ font-weight:600; color:var(--muted); }
+  .ag-dc{ display:flex; align-items:center; gap:14px; margin-bottom:10px; padding:8px 10px 8px 8px; border-radius:16px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.07), 0 0 0 1px rgba(0,0,0,.05); break-inside:avoid; }
+  .ag-dc.livre{ background:rgba(255,255,255,.55); box-shadow:0 0 0 1px rgba(0,0,0,.045); }
+  .ag-dc.achado, .ag-dc.alvo{ box-shadow:0 0 0 2px var(--accent); }
+  .ag-quando{ flex:0 0 52px; align-self:stretch; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:46px; border-radius:11px; background:#f2f2f6; line-height:1.05; }
+  .ag-quando strong{ font-size:21px; font-weight:800; letter-spacing:-.03em; }
+  .ag-quando small{ margin-top:2px; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .ag-dc.fds .ag-quando{ background:#e6e6ee; }
+  .ag-dc.hoje .ag-quando{ background:var(--accent); }
+  .ag-dc.hoje .ag-quando strong, .ag-dc.hoje .ag-quando small{ color:#fff; }
+  .ag-its{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .nv .ag-it{ display:flex; align-items:center; gap:8px; width:100%; min-width:0; padding:4px 6px; border-radius:7px; text-align:left; font-size:13.5px; font-weight:600; line-height:1.35; }
   .nv .ag-it:hover{ background:color-mix(in srgb,var(--c) 10%,#fff); }
   .nv .ag-it.passou{ opacity:.45; }
-  .ag-it u{ flex:0 0 7px; align-self:center; width:7px; height:7px; border-radius:50%; background:var(--c); text-decoration:none; }
-  .ag-it i{ flex:0 0 auto; font-style:normal; font-weight:800; font-size:12px; color:var(--muted); }
-  .ag-it span{ min-width:0; overflow-wrap:anywhere; }
-  .ag-it small{ font-size:11.5px; font-weight:500; color:var(--muted); }
+  .nv .ag-it.prova{ background:color-mix(in srgb,var(--c) 10%,#fff); color:#b0103a; font-weight:800; }
+  .ag-it u{ flex:0 0 8px; width:8px; height:8px; border-radius:50%; background:var(--c); text-decoration:none; }
+  .ag-it i{ flex:0 0 38px; font-style:normal; font-weight:800; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .ag-it span{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ag-it.junto span{ font-weight:500; color:var(--muted); }
+  .ag-it.junto span b{ font-weight:800; color:var(--ink); margin-right:4px; }
+  .ag-botoes{ flex:0 0 auto; display:flex; gap:2px; }
   .nv .ag-mini-b{ flex:0 0 26px; width:26px; height:26px; border-radius:50%; font-size:15px; font-weight:600; color:#b4b4bc; }
   .nv .ag-mini-b:hover{ background:var(--accent); color:#fff; }
 
@@ -3027,7 +3030,7 @@
   .n-fundo .ag-fim button.certeza{ background:#d70015; color:#fff; }
   .n-fundo .n-janela-corpo > .n-seg{ align-self:flex-start; }
 
-  @media(max-width:1199px){ .ag-duas{ grid-template-columns:minmax(0,1fr); } }
+  @media(max-width:1199px){ .ag-duas{ column-count:1; } }
   @media(max-width:960px){ .ag-tela{ grid-template-columns:minmax(0,1fr); } }
   @media(max-width:640px){
     #view-agenda.app-view.nv-view{ padding-top:74px; }
@@ -3039,7 +3042,12 @@
     .nv .ag-vistas button{ flex:1; padding:0 6px; }
     .nv .ag-novo{ width:46px; height:46px; padding:0; justify-content:center; }
     .ag-novo span{ display:none; }
-    .nv .ag-it{ font-size:13.5px; }
+    .ag-dc{ gap:10px; margin-bottom:8px; }
+    .ag-quando{ flex-basis:46px; }
+    .nv .ag-it{ align-items:flex-start; gap:7px; padding:4px 2px; font-size:13.5px; }
+    .ag-it u{ margin-top:5px; }
+    .ag-it i{ flex-basis:36px; padding-top:1px; }
+    .ag-it span{ white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
     .ag-meses > div{ width:100%; }
     /* no celular o mês vira lista: só os dias que têm alguma coisa, por extenso */
     .ag-semana{ display:none; }
@@ -6374,30 +6382,41 @@ function painelRepete(){
 }
 
 // ---------- mensal: a lista dos dias, uma linha por dia ----------
+// vários do mesmo assunto no mesmo dia viram uma linha só
+const GRUPOS = [
+  { nome:'Inscrições', teste:/^inscri[^—–-]*[—–-]\s*/i },
+  { nome:'Asignações', teste:/^asigna[^—–-]*[—–-]\s*/i },
+  { nome:'Cursadas', teste:/\s·\s.*$/ },
+];
+const grupoDe = e => GRUPOS.find(g => g.teste.test(e.ti || ''));
+const curtinho = (g, ti) => ti.replace(g.teste, '').replace(/\s*\(Facultad\)/i, '').replace(/\s*\((?:Htal\.?\s+)?(.*)\)\s*$/i, ' $1');
 function linhaDia(s, todos){
   const d = data(s), h = hojeIso(), itens = itensDoDia(s, todos), agora = new Date();
   const dif = Math.round((d - data(h)) / 86400000);
   const apagados = eventOverrides.some(o => o.hide && o.d === s && o.key !== 'r:cabelo');
+  const juntos = GRUPOS.map(g => ({ g, lista:itens.filter(e => grupoDe(e) === g) })).filter(x => x.lista.length > 1);
+  const agrupado = e => juntos.some(x => x.lista.includes(e));
   const linha = e => {
     const r = guarda(e, s), ti = tipo(e);
     const passou = s === h && e.t && valorHora(e) < agora.getHours() * 100 + agora.getMinutes();
-    return `<button type="button" class="ag-it${passou ? ' passou' : ''}" style="--c:${ti.cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc(ti.nome)}"><u></u>${e.t ? `<i>${esc(e.t)}</i>` : ''}<span>${esc(e.ti)}${e.w ? ` <small>${esc(e.w)}</small>` : ''}</span></button>`;
+    return `<button type="button" class="ag-it${passou ? ' passou' : ''}${ti.nome === 'Prova' ? ' prova' : ''}" style="--c:${ti.cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc(e.ti + (e.w ? ' · ' + e.w : ''))}"><u></u><i>${esc(e.t || '')}</i><span>${esc(e.ti)}</span></button>`;
   };
-  return `<div class="ag-dc${dif === 0 ? ' hoje' : ''}${d.getDay() === 0 || d.getDay() === 6 ? ' fds' : ''}${d.getDay() === 1 ? ' semana' : ''}" data-dia="${s}">
+  const junto = ({ g, lista }) => `<button type="button" class="ag-it junto" style="--c:${tipo(lista[0]).cor}" data-a="sel" data-dia="${s}" title="${esc(lista.map(e => e.ti).join('\n'))}"><u></u><i></i><span><b>${lista.length} ${g.nome.toLowerCase()}</b> ${esc(lista.map(e => curtinho(g, e.ti)).join(', '))}</span></button>`;
+  return `<div class="ag-dc${dif === 0 ? ' hoje' : ''}${d.getDay() === 0 || d.getDay() === 6 ? ' fds' : ''}${itens.length ? '' : ' livre'}" data-dia="${s}">
     <div class="ag-quando"><strong>${d.getDate()}</strong><small>${dif === 0 ? 'hoje' : SEM[d.getDay()]}</small></div>
-    <div class="ag-its">${itens.map(linha).join('')}</div>
-    ${apagados ? `<button type="button" class="ag-mini-b" data-a="voltar-escondidos" data-dia="${s}" title="Trazer de volta o que foi apagado" aria-label="Trazer de volta o que foi apagado">↺</button>` : ''}
-    <button type="button" class="ag-mini-b" data-a="novo" data-dia="${s}" aria-label="Marcar em ${curta(s)}">＋</button>
+    <div class="ag-its">${itens.filter(e => !agrupado(e)).map(linha).join('')}${juntos.map(junto).join('')}</div>
+    <div class="ag-botoes">${apagados ? `<button type="button" class="ag-mini-b" data-a="voltar-escondidos" data-dia="${s}" title="Trazer de volta o que foi apagado" aria-label="Trazer de volta o que foi apagado">↺</button>` : ''}
+    <button type="button" class="ag-mini-b" data-a="novo" data-dia="${s}" aria-label="Marcar em ${curta(s)}">＋</button></div>
   </div>`;
 }
-// uma coluna da lista, com o nome do mês onde ele começa
-function colunaDias(lista, todos){
+// os dias, um cartão cada; no computador correm em duas colunas do mesmo tamanho
+function listaDias(dias, todos){
   let mes = '';
-  return `<section class="ag-lista">${lista.map(s => {
+  return `<div class="ag-duas">${dias.map(s => {
     const m = s.slice(0, 7), titulo = m !== mes ? `<h3>${maiuscula(MES[data(s).getMonth()])} <small>${s.slice(0, 4)}</small></h3>` : '';
     mes = m;
     return titulo + linhaDia(s, todos);
-  }).join('')}</section>`;
+  }).join('')}</div>`;
 }
 // o que já está marcado depois do último dia mostrado
 function painelDepois(){
@@ -6412,9 +6431,9 @@ function painelDepois(){
 function vistaMensal(){
   refs = [];
   const h = hojeIso(), todos = todosEventos();
-  const dias = Array.from({ length:tela.dias }, (_, i) => soma(h, i)), meio = Math.ceil(dias.length / 2);
+  const dias = Array.from({ length:tela.dias }, (_, i) => soma(h, i));
   return `<div class="ag-tela">
-    <div class="ag-col"><div class="ag-duas">${colunaDias(dias.slice(0, meio), todos)}${colunaDias(dias.slice(meio), todos)}</div>
+    <div class="ag-col">${listaDias(dias, todos)}
       <button type="button" class="ag-mais" data-a="mais-dias">Mostrar mais 30 dias</button></div>
     <div class="ag-lado">${painelChegando(todos)}${painelDepois()}${painelRepete()}</div>
   </div>`;

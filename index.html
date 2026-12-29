@@ -3006,11 +3006,6 @@
 
   /* lado da lista */
   .ag-lado .n-cartao{ border-radius:18px; padding:16px; }
-  .nv .ag-logo{ display:flex; align-items:center; gap:10px; width:100%; min-width:0; padding:8px 0; text-align:left; border-bottom:1px solid var(--linha); }
-  .ag-logo b{ flex:0 0 42px; display:flex; flex-direction:column; align-items:center; line-height:1.05; font-size:11px; font-weight:700; color:var(--c); }
-  .ag-logo b em{ font-style:normal; font-size:19px; font-weight:800; }
-  .ag-logo span{ min-width:0; font-size:13px; font-weight:600; line-height:1.3; overflow-wrap:anywhere; }
-  .ag-logo small{ display:block; font-size:11.5px; color:var(--muted); }
   .ag-depois > div:last-child{ max-height:300px; overflow-y:auto; scrollbar-width:thin; }
   .ag-rc{ display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--linha); }
   .ag-rc > div{ flex:1; min-width:0; }
@@ -3103,16 +3098,6 @@
   .n-fundo .mk-dias button.sel{ background:var(--accent); color:#fff; box-shadow:0 8px 18px rgba(75,80,216,.35); }
   .mk-dias button.sel small, .mk-dias button.sel em{ color:#fff; }
   .n-fundo .mk-dias button.mk-cal{ justify-content:center; }
-  .mk-horas{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; }
-  .n-fundo .mk-horas button{ height:40px; border-radius:11px; font-size:13.5px; font-weight:800; font-variant-numeric:tabular-nums; }
-  .n-fundo .mk-horas button.manha{ background:#fff3d1; color:#7d5200; }
-  .n-fundo .mk-horas button.tarde{ background:#ffe3ce; color:#97370a; }
-  .n-fundo .mk-horas button.noite{ background:#e6e8fb; color:#23265c; }
-  .n-fundo .mk-horas button.sel{ background:var(--ink); color:#fff; box-shadow:0 8px 16px rgba(0,0,0,.24); transform:scale(1.07); }
-  .mk-min{ display:flex; gap:6px; margin-top:8px; }
-  .n-fundo .mk-min button{ flex:1; height:36px; border-radius:11px; background:#f2f2f6; font-size:13px; font-weight:800; }
-  .n-fundo .mk-min button.sel{ background:var(--ink); color:#fff; }
-  .n-fundo .mk-min button.mk-sem{ flex:1.6; }
   .mk-dupla{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
   .n-fundo .mk-dupla button{ min-height:44px; border-radius:13px; background:#f6f6f9; font-size:13.5px; font-weight:800; }
   .n-fundo .mk-dupla button.sel{ background:var(--accent); color:#fff; }
@@ -3130,7 +3115,35 @@
   .mk-salvar small{ font-size:12px; font-weight:600; opacity:.85; }
   .nv .ag-it.brasil span::before, .ag-pl.brasil::before{ content:""; display:inline-block; width:23px; height:16px; margin-right:8px; vertical-align:-2px; border-radius:3px; box-shadow:0 0 0 1.5px #fff; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 16'%3E%3Crect width='23' height='16' fill='%23009b3a'/%3E%3Cpath d='M11.5 1.8 21 8 11.5 14.2 2 8Z' fill='%23ffdf00'/%3E%3Ccircle cx='11.5' cy='8' r='3.6' fill='%23002776'/%3E%3C/svg%3E") center/cover; }
   .mk-dias{ scrollbar-width:none; }
-  @media(min-width:700px){ .mk-horas{ grid-template-columns:repeat(9,minmax(0,1fr)); } .n-fundo .mk h4{ margin:14px 2px 8px; } .n-fundo .mk-tipos button{ flex-direction:row; justify-content:center; gap:8px; padding:11px 4px; } .mk-tipos i{ font-size:18px; } }
+  @media(min-width:700px){ .n-fundo .mk h4{ margin:14px 2px 8px; } .n-fundo .mk-tipos button{ flex-direction:row; justify-content:center; gap:8px; padding:11px 4px; } .mk-tipos i{ font-size:18px; } }
+
+
+  /* ---------- hora: rodinha, três linhas à vista ---------- */
+  .mk-roda{ position:relative; display:flex; flex:0 0 auto; justify-content:center; align-items:center; gap:4px; height:132px; border-radius:20px; background:#f7f7fa; --faixa:#fff3d1; --tinta:#7d5200; }
+  .mk-roda.tarde{ --faixa:#ffe3ce; --tinta:#97370a; }
+  .mk-roda.noite{ --faixa:#23265c; --tinta:#fff; }
+  .mk-roda.sem{ --faixa:#ececf2; --tinta:#9a9aa3; }
+  .mk-roda::before{ content:""; position:absolute; left:14px; right:14px; top:44px; height:44px; border-radius:14px; background:var(--faixa); transition:background .25s; }
+  .mk-roda > span{ position:relative; font-size:26px; font-weight:800; color:var(--tinta); margin-top:-4px; }
+  .mk-col{ position:relative; width:96px; height:132px; padding:44px 0; overflow-y:auto; overscroll-behavior:contain; scroll-snap-type:y mandatory; scrollbar-width:none; -webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent); mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent); }
+  .mk-col::-webkit-scrollbar{ display:none; }
+  .n-fundo .mk-col button{ display:block; width:100%; height:44px; scroll-snap-align:center; font-size:21px; font-weight:700; font-variant-numeric:tabular-nums; color:#a2a2ad; }
+  .n-fundo .mk-col button.sel{ font-size:28px; font-weight:800; color:var(--tinta); }
+  .n-fundo .mk-sem{ align-self:center; flex:0 0 auto; margin-top:8px; padding:8px 18px; border-radius:999px; background:#f2f2f6; font-size:12.5px; font-weight:800; color:var(--muted); }
+  .n-fundo .mk-sem.sel{ background:var(--ink); color:#fff; }
+
+
+  /* ---------- Chegando e Mais pra frente: plaquinha de data ---------- */
+  .nv .ag-logo{ display:flex; align-items:center; gap:12px; width:100%; min-width:0; padding:6px 0; text-align:left; }
+  .ag-logo b{ flex:0 0 46px; height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:14px; background:color-mix(in srgb,var(--c) 11%,#fff); color:var(--c); font-size:10px; font-weight:800; line-height:1.1; text-transform:uppercase; letter-spacing:.04em; }
+  .ag-logo b em{ font-style:normal; font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
+  .ag-logo span{ min-width:0; font-size:13.5px; font-weight:700; line-height:1.3; overflow-wrap:anywhere; }
+  .ag-logo small{ display:block; margin-top:1px; font-size:11.5px; font-weight:600; color:var(--muted); }
+  .ag-logo.hoje b{ background:linear-gradient(140deg,#4b50d8,#8b3fd9); color:#fff; box-shadow:0 8px 18px rgba(98,70,220,.38); }
+  .ag-logo.hoje b em{ color:#fff; }
+  .ag-logo.hoje small{ color:#5b47d6; font-weight:800; }
+  .ag-logo.brasil b{ background:linear-gradient(140deg,#00a843,#007a2e); color:#ffdf00; box-shadow:0 8px 18px rgba(0,155,58,.3); }
+  .ag-logo.brasil b em{ color:#fff; }
 
   /* ---------- financeiro ---------- */
   .n-mes-pilula{ display:flex; align-items:center; height:52px; padding:0 6px; border-radius:999px; background:rgba(255,255,255,.82); box-shadow:0 8px 24px rgba(0,0,0,.08); }
@@ -4159,6 +4172,7 @@ window.recarregar = async function(carregar){
   }
 };
 function storageSetWithRetry(key, value){
+  window.__mudou.add(key);
   const p = storageSetAgora(key, value);
   window.__escritas++;
   window.__gravando.add(p);
@@ -4188,7 +4202,31 @@ async function storageSetAgora(key, value){
     return false;
   }
 }
+// Na abertura, as telas pedem mais de vinte chaves, uma esperando a outra.
+// Um pedido só traz todas; vale nos primeiros segundos e nunca para o que já foi gravado aqui.
+window.__mudou = new Set();
+const CHAVES_DA_ABERTURA = ['agenda_pendencias','agenda_user_events','agenda_recurring','agenda_event_overrides','dieta_goals','dieta_customFoods','dieta_dietLog','dieta_waterLog','dieta_habits','dieta_habitLog','treino_plan','treino_workoutLog','treino_measurements','treino_cargaLog','treino_setLog','treino_cardioLog','treino_gymLog','treino_gymMinutes','livro_cambio_v2','ideias_itens','faculdade_plano','faculdade_verano_plan'];
+const FIM_DO_LOTE = Date.now() + 10000;
+let pedidoDoLote = null;
+function buscaLote(){
+  return pedidoDoLote || (pedidoDoLote = fetch(`${SUPABASE_URL}/app_data?key=in.(${CHAVES_DA_ABERTURA.join(',')})&select=key,value`, {
+    cache: 'no-store',
+    headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'Cache-Control': 'no-cache' }
+  }).then(r => r.ok ? r.json() : null).then(linhas => linhas && new Map(linhas.map(l => [l.key, l.value]))).catch(() => null));
+}
+// undefined = não serve, leia do jeito normal
+async function leDoLote(key){
+  const serve = () => Date.now() < FIM_DO_LOTE && !window.__mudou.has(key);
+  if(!CHAVES_DA_ABERTURA.includes(key) || !serve()) return undefined;
+  const mapa = await buscaLote();
+  if(!mapa || window.__mudou.has(key)) return undefined;
+  window.__getFalhou.delete(key);
+  return mapa.has(key) ? { value: mapa.get(key) } : null;
+}
+buscaLote();
 async function storageGetWithRetry(key){
+  const doLote = await leDoLote(key);
+  if(doLote !== undefined) return doLote;
   try{
     const res = await fetch(`${SUPABASE_URL}/app_data?key=eq.${encodeURIComponent(key)}&select=value`, {
       cache: 'no-store',
@@ -6346,9 +6384,9 @@ function painelChegando(todos){
   if(!lista.length) return '';
   return `<section class="n-cartao ag-chegando">
     <div class="n-cab"><b>Chegando</b></div>
-    ${lista.map(({ e, s, n }) => `<button type="button" class="ag-logo${n <= 1 ? ' ja' : ''}" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${s}">
-      <b>${n === 0 ? 'hoje' : n === 1 ? 'amanhã' : `<em>${n}</em>dias`}</b>
-      <span>${esc(e.ti)}<small>${SEM[data(s).getDay()]} ${curta(s)}${e.t ? ' · ' + esc(e.t) : ''}</small></span>
+    ${lista.map(({ e, s, n }) => `<button type="button" class="ag-logo${n === 0 ? ' hoje' : ''}${doBrasil(e) ? ' brasil' : ''}" style="--c:${tipo(e).cor}" data-a="ir" data-dia="${s}">
+      <b><em>${data(s).getDate()}</em>${SEM[data(s).getDay()]}</b>
+      <span>${esc(e.ti)}<small>${n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : 'Em ' + n + ' dias'}${e.t ? ' · ' + esc(e.t) : ''}</small></span>
     </button>`).join('')}
   </section>`;
 }
@@ -6414,14 +6452,6 @@ function janelaDia(s){
 }
 
 const DIAS_PL = ['Todo domingo','Toda segunda','Toda terça','Toda quarta','Toda quinta','Toda sexta','Todo sábado'];
-function painelRepete(){
-  return `<section class="n-cartao ag-repete">
-    <div class="n-cab"><b>Se repete</b></div>
-    ${recurringEvents.map(rc => `<div class="ag-rc"><div><b>${esc(rc.ti)}</b><small>${rc.kind === 'weekly' ? DIAS_PL[Number(rc.weekday)] : 'A cada ' + Number(rc.everyN) + ' dias'}${rc.t ? ' · ' + esc(rc.t) : ''}</small></div><button type="button" data-a="apaga-rc" data-id="${esc(rc.id)}" aria-label="Apagar">✕</button></div>`).join('')}
-    <button type="button" class="ag-mais" data-a="novo" data-tipo="repete">＋ Algo que se repete</button>
-  </section>`;
-}
-
 // ---------- mensal: a lista dos dias, uma linha por dia ----------
 // vários do mesmo assunto no mesmo dia viram uma linha só
 const GRUPOS = [
@@ -6487,7 +6517,7 @@ function vistaMensal(){
   return `<div class="ag-tela">
     <div class="ag-col">${listaDias(dias, todos)}
       <button type="button" class="ag-mais" data-a="mais-dias">Mostrar mais 30 dias</button></div>
-    <div class="ag-lado">${painelChegando(todos)}${painelDepois()}${painelRepete()}</div>
+    <div class="ag-lado">${painelChegando(todos)}${painelDepois()}</div>
   </div>`;
 }
 
@@ -6525,12 +6555,35 @@ function seletorDia(st){
     <button type="button" class="mk-cal${st.cal ? ' sel' : ''}" data-a="abre-cal" aria-label="Abrir o calendário"><b>📅</b><small>outro</small></button></div>
     ${st.cal ? calendario({ mes:st.mes, sel:st.d }) : ''}`;
 }
+const ALT_RODA = 44;
+let mkSt = null;
 function seletorHora(st){
-  const [hh, mm] = st.t ? st.t.split(':') : ['', '00'];
-  const horas = Array.from({ length:18 }, (_, i) => String(i + 6).padStart(2, '0'));
-  return `<div class="mk-horas">${horas.map(x => `<button type="button" class="${faixaDaHora(Number(x))}${x === hh ? ' sel' : ''}" data-a="h" data-k="${x}">${Number(x)}h</button>`).join('')}</div>
-    <div class="mk-min">${['00','15','30','45'].map(x => `<button type="button" class="${st.t && x === mm ? 'sel' : ''}" data-a="min" data-k="${x}" ${st.t ? '' : 'disabled'}>:${x}</button>`).join('')}
-      <button type="button" class="mk-sem${st.t ? '' : ' sel'}" data-a="h" data-k="">Sem hora</button></div>`;
+  mkSt = st;
+  const [hh, mm] = st.t ? st.t.split(':') : ['12', '00'];
+  const horas = Array.from({ length:24 }, (_, i) => String(i).padStart(2, '0'));
+  const mins = Array.from({ length:12 }, (_, i) => String(i * 5).padStart(2, '0'));
+  if(!mins.includes(mm)){ mins.push(mm); mins.sort(); }
+  const coluna = (nome, lista, atual, rotulo) => `<div class="mk-col" data-col="${nome}" aria-label="${rotulo}">${lista.map(x => `<button type="button" class="${x === atual ? 'sel' : ''}" data-a="roda" data-k="${x}">${x}</button>`).join('')}</div>`;
+  return `<div class="mk-roda ${st.t ? faixaDaHora(Number(hh)) : 'sem'}">${coluna('h', horas, hh, 'Hora')}<span>:</span>${coluna('m', mins, mm, 'Minutos')}</div>
+    <button type="button" class="mk-sem${st.t ? '' : ' sel'}" data-a="semhora">Sem hora</button>`;
+}
+// lê o que parou no meio da rodinha, sem redesenhar a janela
+function escolheNaRoda(corpo, col, i){
+  const st = mkSt, botoes = col.querySelectorAll('button');
+  i = Math.max(0, Math.min(botoes.length - 1, i));
+  col._i = i;
+  const v = botoes[i].dataset.k, [hh, mm] = st.t ? st.t.split(':') : ['12', '00'];
+  st.t = col.dataset.col === 'h' ? v + ':' + mm : hh + ':' + v;
+  botoes.forEach((x, n) => x.classList.toggle('sel', n === i));
+  corpo.querySelector('.mk-roda').className = 'mk-roda ' + faixaDaHora(Number(st.t.slice(0, 2)));
+  corpo.querySelector('.mk-sem').classList.remove('sel');
+  const pe = corpo.querySelector('.mk-salvar small'); if(pe) pe.textContent = quandoTexto(st);
+}
+function posicionaRoda(corpo){
+  corpo.querySelectorAll('.mk-col').forEach(col => {
+    col._i = [...col.children].findIndex(x => x.classList.contains('sel'));
+    col.scrollTop = col._i * ALT_RODA;
+  });
 }
 const campoMk = (n, v, ph, extra) => `<input type="text" autocomplete="off" class="mk-campo ${extra || ''}" data-n="${n}" value="${esc(v || '')}" placeholder="${ph}">`;
 const quandoTexto = st => `${DIA3(st.d)}, ${curta(st.d)}${st.t ? ' · ' + st.t : ''}`;
@@ -6540,8 +6593,8 @@ function cliqueDataHora(a, b, st, api){
   if(a === 'abre-cal'){ st.cal = !st.cal; st.mes = st.d.slice(0, 7); }
   else if(a === 'dia'){ st.d = b.dataset.dia; st.cal = false; }
   else if(a === 'mes'){ st.mes = b.dataset.mes; }
-  else if(a === 'h'){ st.t = b.dataset.k ? b.dataset.k + ':' + (st.t ? st.t.slice(3) : '00') : ''; }
-  else if(a === 'min'){ st.t = st.t.slice(0, 2) + ':' + b.dataset.k; }
+  else if(a === 'semhora'){ st.t = ''; }
+  else if(a === 'roda'){ const col = b.closest('.mk-col'), i = [...col.children].indexOf(b); col.scrollTo({ top:i * ALT_RODA, behavior:'smooth' }); escolheNaRoda(api.corpo, col, i); return true; }
   else return false;
   // a fita de dias continua onde estava
   const x = api.corpo.querySelector('.mk-dias'), pos = x ? x.scrollLeft : 0;
@@ -6552,6 +6605,14 @@ function cliqueDataHora(a, b, st, api){
 function abreMk(op){
   const api = janela(op);
   api.corpo.closest('.n-janela').classList.add('mk');
+  const desenha = api.desenhar;
+  api.desenhar = () => { desenha(); posicionaRoda(api.corpo); };
+  posicionaRoda(api.corpo);
+  api.corpo.addEventListener('scroll', e => {
+    const col = e.target; if(!col.classList || !col.classList.contains('mk-col')) return;
+    clearTimeout(col._t);
+    col._t = setTimeout(() => { if(!col.isConnected) return; const i = Math.round(col.scrollTop / ALT_RODA); if(i !== col._i) escolheNaRoda(api.corpo, col, i); }, 110);
+  }, true);
   const s = api.corpo.querySelector('.mk-dias .sel'); if(s) s.parentElement.scrollLeft = Math.max(0, s.offsetLeft - s.parentElement.offsetLeft - 60);
   return api;
 }
@@ -6662,7 +6723,7 @@ function editar(ref){
     titulo:'Editar', cor:COR,
     desenha:() => campoMk('ti', st.ti, 'O que vai ser?', 'mk-titulo') + `<h4>Dia</h4>${seletorDia(st)}<h4>Hora</h4>${seletorHora(st)}` + campoMk('w', st.w, 'Local ou observação')
       + (ref.tipo === 'base' ? '<p class="ag-nota">Muda só este dia.</p>' : '')
-      + `<div class="ag-fim">${ref.tipo === 'base' && ref.ajustado ? '<button type="button" data-a="original">Voltar ao original</button>' : ''}<button type="button" class="n-perigo" data-a="apagar">🗑 Apagar</button></div>`
+      + `<div class="ag-fim">${ref.tipo === 'base' && ref.ajustado ? '<button type="button" data-a="original">Voltar ao original</button>' : ''}<button type="button" class="n-perigo" data-a="apagar">🗑 Apagar</button>${ref.tipo === 'base' && String(ref.key).startsWith('rc:') ? '<button type="button" class="n-perigo" data-a="apaga-serie">Parar de repetir</button>' : ''}</div>`
       + rodape(st),
     entrada:el => { if(el.dataset.n) st[el.dataset.n] = el.value; },
     enter:api => salvar(api),
@@ -6673,6 +6734,11 @@ function editar(ref){
         if(falhou(CHAVES.ajustes)) return aviso('⚠ Sem conexão: não salvei.');
         eventOverrides = eventOverrides.filter(o => !(o.key === ref.key && o.d === ref.d0));
         salvaAjustes(); api.fechar(); desenhar();
+      } else if(a === 'apaga-serie' && doisToques(b)){
+        const antes = recurringEvents;
+        recurringEvents = recurringEvents.filter(r => 'rc:' + r.id !== ref.key);
+        if(!salvaRepete()){ recurringEvents = antes; return; }
+        api.fechar(); desenhar(); aviso('Não repete mais.');
       } else if(a === 'apagar' && doisToques(b)){
         if(ref.tipo === 'user'){
           const antes = userEvents;

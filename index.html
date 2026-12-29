@@ -578,7 +578,7 @@
 }
 
 
-  #view-cambio {
+  #view-cambio-antigo {
     --bg:#fafafc;
     --panel:#ffffff;
     --panel-tint:#f6ecee;
@@ -596,9 +596,9 @@
     --red:#a8394a;
     --radius: 8px;
   }
-  #view-cambio * {box-sizing:border-box;}
-  #view-cambio, #view-cambio {margin:0;padding:0;}
-  #view-cambio {
+  #view-cambio-antigo * {box-sizing:border-box;}
+  #view-cambio-antigo, #view-cambio-antigo {margin:0;padding:0;}
+  #view-cambio-antigo {
     background: var(--bg);
     min-height:100vh;
     font-family:var(--font);
@@ -610,10 +610,10 @@
     font-size:28px; text-align:center; letter-spacing:-.01em; color:var(--ink);
     padding:28px 16px 16px; margin-bottom:8px;
   }
-  #view-cambio #app {max-width: 1000px; margin: 0 auto; padding: 0 16px;}
+  #view-cambio-antigo #app {max-width: 1000px; margin: 0 auto; padding: 0 16px;}
 
   /* ---------- Header ---------- */
-  #view-cambio .topbar {
+  #view-cambio-antigo .topbar {
     position:relative;
     background: #fff;
     border-bottom:1px solid var(--line);
@@ -622,359 +622,359 @@
     display:flex; align-items:center; justify-content:center;
     color:var(--ink);
   }
-  #view-cambio .topbar .menu-wrap {position:absolute; right:22px; top:50%; transform:translateY(-50%);}
-  #view-cambio .brand {display:flex; align-items:center; gap:12px;}
-  #view-cambio .brand-mark {
+  #view-cambio-antigo .topbar .menu-wrap {position:absolute; right:22px; top:50%; transform:translateY(-50%);}
+  #view-cambio-antigo .brand {display:flex; align-items:center; gap:12px;}
+  #view-cambio-antigo .brand-mark {
     font-family:var(--font); font-weight:700; font-size:14px;
     color: var(--green-dark); background: #fff;
     width:36px; height:36px; border-radius:6px;
     display:flex; align-items:center; justify-content:center;
     letter-spacing:-0.5px;
   }
-  #view-cambio .brand-text h1 {font-family:var(--font); font-weight:700; font-size:18px; margin:0;}
-  #view-cambio .topbar-right {display:flex; align-items:center; gap:10px;}
-  #view-cambio .year-control {
+  #view-cambio-antigo .brand-text h1 {font-family:var(--font); font-weight:700; font-size:18px; margin:0;}
+  #view-cambio-antigo .topbar-right {display:flex; align-items:center; gap:10px;}
+  #view-cambio-antigo .year-control {
     display:flex; align-items:center; gap:10px;
     font-family:var(--font); font-weight:700; font-size:14px;
     background: var(--panel-tint); border-radius: 999px; padding: 5px 8px; color:var(--green-dark);
   }
-  #view-cambio .year-control button {
+  #view-cambio-antigo .year-control button {
     width:22px; height:22px; border-radius:50%; border:none; cursor:pointer;
     background: #fff; color: var(--green-dark); font-size:13px; line-height:1; font-weight:700;
   }
-  #view-cambio .year-control button:hover {background:var(--line);}
+  #view-cambio-antigo .year-control button:hover {background:var(--line);}
 
-  #view-cambio .menu-wrap {position:relative;}
-  #view-cambio .hamburger-btn {
+  #view-cambio-antigo .menu-wrap {position:relative;}
+  #view-cambio-antigo .hamburger-btn {
     width:34px; height:34px; border-radius:6px; border:1px solid var(--line);
     background: #fff; color:var(--ink); font-size:15px; cursor:pointer;
   }
-  #view-cambio .hamburger-btn:hover {background: var(--panel-tint);}
-  #view-cambio .menu-panel {
+  #view-cambio-antigo .hamburger-btn:hover {background: var(--panel-tint);}
+  #view-cambio-antigo .menu-panel {
     display:none; position:absolute; right:0; top:calc(100% + 8px); z-index:20;
     background:#fff; border:1px solid var(--line); border-radius:8px;
     padding:10px; min-width:210px; flex-direction:column; gap:6px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   }
-  #view-cambio .menu-panel.open {display:flex;}
-  #view-cambio .menu-panel button, #view-cambio .menu-panel .import-label {
+  #view-cambio-antigo .menu-panel.open {display:flex;}
+  #view-cambio-antigo .menu-panel button, #view-cambio-antigo .menu-panel .import-label {
     font-size:12.5px; font-weight:600; color: var(--ink);
     background: var(--panel-tint); border:1px solid var(--line); border-radius:6px;
     padding: 8px 12px; cursor:pointer; text-align:left;
   }
-  #view-cambio .menu-panel button:hover, #view-cambio .menu-panel .import-label:hover {border-color:var(--green);}
-  #view-cambio .save-indicator {font-size:11px; color:var(--ink-dim); padding:2px 2px 0;}
-  #view-cambio .save-indicator.pulse {color: var(--green-dark); font-weight:700;}
+  #view-cambio-antigo .menu-panel button:hover, #view-cambio-antigo .menu-panel .import-label:hover {border-color:var(--green);}
+  #view-cambio-antigo .save-indicator {font-size:11px; color:var(--ink-dim); padding:2px 2px 0;}
+  #view-cambio-antigo .save-indicator.pulse {color: var(--green-dark); font-weight:700;}
 
   /* ---------- View tabs ---------- */
-  #view-cambio .view-tabs {display:flex; gap:8px; margin: 14px 0 18px;}
-  #view-cambio .view-tab {
+  #view-cambio-antigo .view-tabs {display:flex; gap:8px; margin: 14px 0 18px;}
+  #view-cambio-antigo .view-tab {
     background:none; border:1px solid var(--line-strong); color:var(--ink-dim);
     font-size:12.5px; font-weight:600; padding:7px 16px; border-radius:999px; cursor:pointer;
   }
-  #view-cambio .view-tab.active {background:var(--green); color:#fff; border-color:var(--green);}
-  #view-cambio .view-tab:hover:not(.active) {border-color:var(--green);}
+  #view-cambio-antigo .view-tab.active {background:var(--green); color:#fff; border-color:var(--green);}
+  #view-cambio-antigo .view-tab:hover:not(.active) {border-color:var(--green);}
 
   /* ---------- Month tabs ---------- */
-  #view-cambio .month-tabs {
+  #view-cambio-antigo .month-tabs {
     display:grid; grid-template-columns:repeat(12,1fr); gap:4px;
     background: var(--green-dark);
     margin: 0 -16px; padding: 8px 10px;
     border-bottom: 2px solid var(--green-dark);
   }
   @media(max-width:640px){
-    #view-cambio .month-tabs {grid-template-columns:repeat(6,1fr);}
+    #view-cambio-antigo .month-tabs {grid-template-columns:repeat(6,1fr);}
   }
-  #view-cambio .month-tabs button {
+  #view-cambio-antigo .month-tabs button {
     font-family:var(--font); font-weight:600; font-size:12px;
     padding: 8px 4px; border-radius: 6px; text-align:center;
     background: rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.16);
     color:#e8f2ec; cursor:pointer;
   }
-  #view-cambio .month-tabs button:hover {background: rgba(255,255,255,.20); color:#fff;}
-  #view-cambio .month-tabs button.active {
+  #view-cambio-antigo .month-tabs button:hover {background: rgba(255,255,255,.20); color:#fff;}
+  #view-cambio-antigo .month-tabs button.active {
     color: var(--green-dark); background: #fff;
     border-color: #fff; font-weight:700;
   }
 
-  #view-cambio main {padding-top: 22px;}
+  #view-cambio-antigo main {padding-top: 22px;}
 
   /* ---------- Hero ---------- */
-  #view-cambio .hero {
+  #view-cambio-antigo .hero {
     display:flex; gap:16px; flex-wrap:wrap; align-items:stretch; margin-bottom: 22px;
   }
-  #view-cambio .flipboard-card {
+  #view-cambio-antigo .flipboard-card {
     background: var(--panel); border:1px solid var(--line); border-radius: var(--radius);
     padding: 16px 20px; flex: 1 1 260px;
     display:flex; flex-direction:column; gap:10px;
   }
-  #view-cambio .flip-caption {font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--ink-dim); font-weight:700;}
-  #view-cambio .flipboard {display:flex; gap:4px; flex-wrap:wrap; align-items:center;}
-  #view-cambio .flap {
+  #view-cambio-antigo .flip-caption {font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--ink-dim); font-weight:700;}
+  #view-cambio-antigo .flipboard {display:flex; gap:4px; flex-wrap:wrap; align-items:center;}
+  #view-cambio-antigo .flap {
     font-family:var(--font); font-weight:700; font-size:24px;
     background: var(--panel-tint);
     color: var(--green-dark);
     border-radius:5px; border: 1.5px solid var(--green);
     width: 28px; height:40px; display:flex; align-items:center; justify-content:center;
   }
-  #view-cambio .flap.punct {width:12px; background:transparent; border:none; color:var(--ink-dim); font-size:20px;}
-  #view-cambio .flap.empty {color:var(--ink-dim); border-style:dashed; border-color:var(--line-strong);}
-  #view-cambio .flap.flash {animation: flashflap 0.5s ease;}
+  #view-cambio-antigo .flap.punct {width:12px; background:transparent; border:none; color:var(--ink-dim); font-size:20px;}
+  #view-cambio-antigo .flap.empty {color:var(--ink-dim); border-style:dashed; border-color:var(--line-strong);}
+  #view-cambio-antigo .flap.flash {animation: flashflap 0.5s ease;}
   @keyframes flashflap{
     0%{ background: var(--green-bright); color:#fff; transform: scaleY(0.5);}
     100%{ transform: scaleY(1); }
   }
-  #view-cambio .flip-note {font-size:12px; color:var(--ink-dim);}
+  #view-cambio-antigo .flip-note {font-size:12px; color:var(--ink-dim);}
 
-  #view-cambio .balances {display:flex; flex-direction:column; gap:10px; flex:1 1 220px;}
-  #view-cambio .balance-card {
+  #view-cambio-antigo .balances {display:flex; flex-direction:column; gap:10px; flex:1 1 220px;}
+  #view-cambio-antigo .balance-card {
     flex:1; background: var(--panel); color: var(--ink);
     border-radius: var(--radius); padding: 12px 16px;
     display:flex; flex-direction:column; justify-content:center; gap:2px;
     border:1px solid var(--line); border-left: 4px solid var(--green);
   }
-  #view-cambio .balance-card.peso {border-left-color: var(--blue);}
-  #view-cambio .balance-label {font-size:10.5px; letter-spacing:1px; text-transform:uppercase; font-weight:700; color: var(--ink-dim);}
-  #view-cambio .balance-value {font-family:var(--font); font-size:24px; font-weight:700;}
-  #view-cambio .balance-value.negative {color: var(--red);}
+  #view-cambio-antigo .balance-card.peso {border-left-color: var(--blue);}
+  #view-cambio-antigo .balance-label {font-size:10.5px; letter-spacing:1px; text-transform:uppercase; font-weight:700; color: var(--ink-dim);}
+  #view-cambio-antigo .balance-value {font-family:var(--font); font-size:24px; font-weight:700;}
+  #view-cambio-antigo .balance-value.negative {color: var(--red);}
 
   /* ---------- Ledger blocks ---------- */
-  #view-cambio .ledger-block {
+  #view-cambio-antigo .ledger-block {
     background: var(--panel); color: var(--ink); border-radius: var(--radius);
     border:1px solid var(--line);
     padding: 14px 18px 6px; margin-bottom: 14px;
   }
-  #view-cambio .block-header {
+  #view-cambio-antigo .block-header {
     display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
   }
-  #view-cambio .ledger-block:not(.collapsible) .block-header {margin-bottom:10px;}
-  #view-cambio .block-header h2 {font-family:var(--font); font-size:14.5px; font-weight:700; margin:0;}
-  #view-cambio .block-sub {font-size:12px; color:var(--ink-dim); margin:10px 0 10px;}
-  #view-cambio .add-btn {
+  #view-cambio-antigo .ledger-block:not(.collapsible) .block-header {margin-bottom:10px;}
+  #view-cambio-antigo .block-header h2 {font-family:var(--font); font-size:14.5px; font-weight:700; margin:0;}
+  #view-cambio-antigo .block-sub {font-size:12px; color:var(--ink-dim); margin:10px 0 10px;}
+  #view-cambio-antigo .add-btn {
     background: var(--green); color: #fff; border:none; border-radius:6px;
     font-size:12px; font-weight:600; padding: 7px 14px; cursor:pointer;
   }
-  #view-cambio .add-btn:hover {background: var(--green-dark);}
+  #view-cambio-antigo .add-btn:hover {background: var(--green-dark);}
 
-  #view-cambio .block-toggle {
+  #view-cambio-antigo .block-toggle {
     background:none; border:none; display:flex; align-items:center; gap:8px;
     cursor:pointer; padding:6px 0; flex:1; text-align:left; color:inherit; font:inherit;
   }
-  #view-cambio .chevron {font-size:11px; color:var(--ink-dim); transition:transform .15s ease; display:inline-block;}
-  #view-cambio .ledger-block.collapsible .block-content {display:none; padding-top:4px;}
-  #view-cambio .ledger-block.collapsible.open .block-content {display:block;}
-  #view-cambio .ledger-block.collapsible.open .chevron {transform:rotate(0deg);}
-  #view-cambio .ledger-block.collapsible:not(.open) .chevron {transform:rotate(-90deg);}
-  #view-cambio .ledger-block.collapsible:not(.open) {padding-bottom:14px;}
+  #view-cambio-antigo .chevron {font-size:11px; color:var(--ink-dim); transition:transform .15s ease; display:inline-block;}
+  #view-cambio-antigo .ledger-block.collapsible .block-content {display:none; padding-top:4px;}
+  #view-cambio-antigo .ledger-block.collapsible.open .block-content {display:block;}
+  #view-cambio-antigo .ledger-block.collapsible.open .chevron {transform:rotate(0deg);}
+  #view-cambio-antigo .ledger-block.collapsible:not(.open) .chevron {transform:rotate(-90deg);}
+  #view-cambio-antigo .ledger-block.collapsible:not(.open) {padding-bottom:14px;}
 
-  #view-cambio .info-bar {
+  #view-cambio-antigo .info-bar {
     display:flex; align-items:stretch;
     background: var(--panel); border:1px solid var(--line); border-radius: var(--radius);
     margin-bottom:8px; overflow:hidden;
   }
-  #view-cambio .info-bar-label {
+  #view-cambio-antigo .info-bar-label {
     display:flex; align-items:center; justify-content:center; text-align:center;
     padding:10px 12px; font-size:10.5px; font-weight:700; letter-spacing:0.4px;
     text-transform:uppercase; color:#fff; background:var(--green); line-height:1.35;
     width:110px; flex:0 0 110px;
   }
-  #view-cambio .info-item {
+  #view-cambio-antigo .info-item {
     flex:1; display:flex; flex-direction:column; justify-content:center; gap:2px;
     padding:10px 16px; border-left:1px solid var(--line); min-width:0;
   }
-  #view-cambio .info-item:first-child {border-left:none;}
-  #view-cambio .info-item.highlight {background: var(--panel-tint);}
-  #view-cambio .info-label {font-size:10px; letter-spacing:0.7px; text-transform:uppercase; font-weight:700; color:var(--ink-dim); white-space:nowrap;}
-  #view-cambio .info-value {font-family:var(--font); font-size:17px; font-weight:700; color:var(--money);}
-  #view-cambio .info-value.negative {color:var(--red);}
-  #view-cambio .info-item.editable input {
+  #view-cambio-antigo .info-item:first-child {border-left:none;}
+  #view-cambio-antigo .info-item.highlight {background: var(--panel-tint);}
+  #view-cambio-antigo .info-label {font-size:10px; letter-spacing:0.7px; text-transform:uppercase; font-weight:700; color:var(--ink-dim); white-space:nowrap;}
+  #view-cambio-antigo .info-value {font-family:var(--font); font-size:17px; font-weight:700; color:var(--money);}
+  #view-cambio-antigo .info-value.negative {color:var(--red);}
+  #view-cambio-antigo .info-item.editable input {
     font-family:var(--font); font-size:16px; font-weight:700;
     border:none; background:transparent; padding:0; color:var(--ink); width:100%;
   }
-  #view-cambio .info-item.editable input:focus {outline:none;}
+  #view-cambio-antigo .info-item.editable input:focus {outline:none;}
 
-  #view-cambio .quick-date-bar {
+  #view-cambio-antigo .quick-date-bar {
     display:none; align-items:center; gap:10px; flex-wrap:wrap;
     background: var(--panel-tint); border:1px solid var(--line-strong);
     border-radius: 10px; padding: 12px 14px; margin: 0 0 14px;
   }
-  #view-cambio .quick-date-bar.open {display:flex;}
-  #view-cambio .quick-date-label {font-size:12.5px; font-weight:700; color:var(--green-dark); margin-right:2px;}
-  #view-cambio .quick-date-btn {
+  #view-cambio-antigo .quick-date-bar.open {display:flex;}
+  #view-cambio-antigo .quick-date-label {font-size:12.5px; font-weight:700; color:var(--green-dark); margin-right:2px;}
+  #view-cambio-antigo .quick-date-btn {
     background:#fff; border:1.5px solid var(--green); color:var(--green-dark);
     font-weight:700; font-size:13px; padding: 9px 18px; border-radius:999px;
     cursor:pointer; transition: background .12s, color .12s, transform .05s;
   }
-  #view-cambio .quick-date-btn:hover {background: var(--green); color:#fff;}
-  #view-cambio .quick-date-btn:active {transform: scale(0.97);}
-  #view-cambio .quick-date-or {font-size:12px; color:var(--ink-dim); font-style:italic;}
-  #view-cambio .quick-date-custom {display:flex; align-items:center; gap:6px;}
-  #view-cambio .quick-date-custom span {font-size:16px;}
-  #view-cambio .quick-date-custom input {
+  #view-cambio-antigo .quick-date-btn:hover {background: var(--green); color:#fff;}
+  #view-cambio-antigo .quick-date-btn:active {transform: scale(0.97);}
+  #view-cambio-antigo .quick-date-or {font-size:12px; color:var(--ink-dim); font-style:italic;}
+  #view-cambio-antigo .quick-date-custom {display:flex; align-items:center; gap:6px;}
+  #view-cambio-antigo .quick-date-custom span {font-size:16px;}
+  #view-cambio-antigo .quick-date-custom input {
     font-family:var(--font); font-size:13px; padding:10px 12px;
     border-radius:9px; border:1px solid #e3e3e8; background:#f2f2f5; color:var(--ink);
     transition:border-color .15s, box-shadow .15s, background .15s;
   }
-  #view-cambio .quick-date-custom input:focus {outline:none;background:#fff;border-color:var(--green);box-shadow:0 0 0 3px rgba(47,143,91,.16);}
-  #view-cambio .quick-date-cancel {
+  #view-cambio-antigo .quick-date-custom input:focus {outline:none;background:#fff;border-color:var(--green);box-shadow:0 0 0 3px rgba(47,143,91,.16);}
+  #view-cambio-antigo .quick-date-cancel {
     background:none; border:none; color:var(--ink-dim); font-size:12px; text-decoration:underline;
     cursor:pointer; margin-left:auto; padding:4px;
   }
-  #view-cambio .quick-date-cancel:hover {color:var(--red);}
+  #view-cambio-antigo .quick-date-cancel:hover {color:var(--red);}
 
-  #view-cambio .sobra-row {display:flex; align-items:flex-start; gap:28px; flex-wrap:wrap; padding: 2px 0 14px;}
-  #view-cambio .sobra-field {display:flex; flex-direction:column; gap:5px;}
-  #view-cambio .sobra-field label {font-size:11px; letter-spacing:0.6px; text-transform:uppercase; font-weight:700; color:var(--ink-dim);}
-  #view-cambio .sobra-field input {
+  #view-cambio-antigo .sobra-row {display:flex; align-items:flex-start; gap:28px; flex-wrap:wrap; padding: 2px 0 14px;}
+  #view-cambio-antigo .sobra-field {display:flex; flex-direction:column; gap:5px;}
+  #view-cambio-antigo .sobra-field label {font-size:11px; letter-spacing:0.6px; text-transform:uppercase; font-weight:700; color:var(--ink-dim);}
+  #view-cambio-antigo .sobra-field input {
     font-family:var(--font); font-size:15px; font-weight:700;
     padding:10px 12px; border-radius:9px; border:1px solid #e3e3e8; width:150px;
     background:#f2f2f5; color:var(--ink); transition:border-color .15s, box-shadow .15s, background .15s;
   }
-  #view-cambio .sobra-field input:focus {outline:none;background:#fff;border-color:var(--green);box-shadow:0 0 0 3px rgba(47,143,91,.16);}
-  #view-cambio .hint {font-size:12px; color: var(--ink-dim); font-style:italic;}
-  #view-cambio .clear-override {
+  #view-cambio-antigo .sobra-field input:focus {outline:none;background:#fff;border-color:var(--green);box-shadow:0 0 0 3px rgba(47,143,91,.16);}
+  #view-cambio-antigo .hint {font-size:12px; color: var(--ink-dim); font-style:italic;}
+  #view-cambio-antigo .clear-override {
     font-size:11.5px; color: var(--blue); background:none; border:none; cursor:pointer; text-decoration:underline; padding:0;
   }
 
-  #view-cambio .daily-grid {display:flex; gap:14px; flex-wrap:wrap; margin-bottom:6px;}
-  #view-cambio .daily-item {
+  #view-cambio-antigo .daily-grid {display:flex; gap:14px; flex-wrap:wrap; margin-bottom:6px;}
+  #view-cambio-antigo .daily-item {
     flex:1 1 160px; background:#fafafc; border:1px solid var(--line); border-radius:8px;
     padding:12px 14px; display:flex; flex-direction:column; gap:3px;
   }
-  #view-cambio .daily-item.highlight {background: var(--panel-tint); border-color: var(--green); border-width:1.5px;}
-  #view-cambio .daily-label {font-size:10.5px; letter-spacing:0.8px; text-transform:uppercase; font-weight:700; color:var(--ink-dim);}
-  #view-cambio .daily-value {font-family:var(--font); font-size:22px; font-weight:700; color:var(--money);}
-  #view-cambio .daily-value.negative {color:var(--red);}
-  #view-cambio .daily-sub {font-size:11.5px; color:var(--ink-dim);}
+  #view-cambio-antigo .daily-item.highlight {background: var(--panel-tint); border-color: var(--green); border-width:1.5px;}
+  #view-cambio-antigo .daily-label {font-size:10.5px; letter-spacing:0.8px; text-transform:uppercase; font-weight:700; color:var(--ink-dim);}
+  #view-cambio-antigo .daily-value {font-family:var(--font); font-size:22px; font-weight:700; color:var(--money);}
+  #view-cambio-antigo .daily-value.negative {color:var(--red);}
+  #view-cambio-antigo .daily-sub {font-size:11.5px; color:var(--ink-dim);}
 
-  #view-cambio .table-wrap {overflow-x:auto; padding-bottom: 8px;}
-  #view-cambio table {width:100%; border-collapse:collapse; font-size:13px;}
-  #view-cambio thead th {
+  #view-cambio-antigo .table-wrap {overflow-x:auto; padding-bottom: 8px;}
+  #view-cambio-antigo table {width:100%; border-collapse:collapse; font-size:13px;}
+  #view-cambio-antigo thead th {
     text-align:left; font-size:10.5px; letter-spacing:0.6px; text-transform:uppercase;
     color:#fff; font-weight:700; padding: 7px 8px; white-space:nowrap;
     background: var(--green);
   }
-  #view-cambio thead th:first-child {border-radius:5px 0 0 0;}
-  #view-cambio thead th:last-child {border-radius:0 5px 0 0;}
-  #view-cambio tbody td {padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:middle;}
-  #view-cambio tbody tr:nth-child(even) {background: #fafafc;}
-  #view-cambio tbody tr:hover {background: var(--panel-tint);}
-  #view-cambio tfoot td {
+  #view-cambio-antigo thead th:first-child {border-radius:5px 0 0 0;}
+  #view-cambio-antigo thead th:last-child {border-radius:0 5px 0 0;}
+  #view-cambio-antigo tbody td {padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:middle;}
+  #view-cambio-antigo tbody tr:nth-child(even) {background: #fafafc;}
+  #view-cambio-antigo tbody tr:hover {background: var(--panel-tint);}
+  #view-cambio-antigo tfoot td {
     padding: 9px 8px; font-weight:700; font-family:var(--font);
     border-top: 2px solid var(--green); font-size:13px; background: var(--panel-tint);
   }
-  #view-cambio table input {
+  #view-cambio-antigo table input {
     width:100%; min-width:86px; border:1px solid var(--line-strong); border-radius:5px; padding:6px 7px;
     background:#fafafc; color:var(--ink); font-family:var(--font); font-size:12.5px;
   }
-  #view-cambio table input[type=text] {font-family:var(--font); min-width:110px;}
-  #view-cambio table td.computed {font-family:var(--font); font-weight:700; color: var(--money);}
-  #view-cambio .period-chip {
+  #view-cambio-antigo table input[type=text] {font-family:var(--font); min-width:110px;}
+  #view-cambio-antigo table td.computed {font-family:var(--font); font-weight:700; color: var(--money);}
+  #view-cambio-antigo .period-chip {
     display:inline-block; font-size:11px; font-family:var(--font); font-weight:600;
     background: var(--blue-tint); color: var(--blue); border-radius: 4px; padding: 3px 6px; white-space:nowrap;
   }
-  #view-cambio .period-chip.warn {background:#faece9; color:var(--red);}
-  #view-cambio .del-btn {
+  #view-cambio-antigo .period-chip.warn {background:#faece9; color:var(--red);}
+  #view-cambio-antigo .del-btn {
     display:none;
     background:none; border:none; color:#a9b3ac; cursor:pointer; font-size:16px; line-height:1; padding:2px 6px;
   }
-  #view-cambio .ledger-block.edit-mode .del-btn {display:inline-block;}
-  #view-cambio .sec-edit-btn{
+  #view-cambio-antigo .ledger-block.edit-mode .del-btn {display:inline-block;}
+  #view-cambio-antigo .sec-edit-btn{
     background:none;border:1px solid var(--line-strong);border-radius:12px;
     font-size:10.5px;padding:3px 10px;cursor:pointer;color:var(--ink-dim);font-weight:600;
   }
-  #view-cambio .sec-edit-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
-  #view-cambio .del-btn:hover {color: var(--red);}
-  #view-cambio .actions-cell {white-space:nowrap;}
+  #view-cambio-antigo .sec-edit-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+  #view-cambio-antigo .del-btn:hover {color: var(--red);}
+  #view-cambio-antigo .actions-cell {white-space:nowrap;}
   .edit-toggle-btn-cambio{
     background:none;border:1px solid var(--line);border-radius:14px;
     font-size:11.5px;padding:5px 12px;cursor:pointer;color:var(--ink-dim);font-weight:600;
     font-family:var(--font);
   }
   .edit-toggle-btn-cambio.active{background:var(--ink);color:#fff;border-color:var(--ink);}
-  #view-cambio .icon-btn {
+  #view-cambio-antigo .icon-btn {
     background:none; border:none; cursor:pointer; font-size:14px; line-height:1; padding:4px 6px;
     color:var(--ink-dim); border-radius:4px;
   }
-  #view-cambio .icon-btn:hover {color:var(--green-dark); background:var(--panel-tint);}
-  #view-cambio .icon-btn.confirm {color:var(--green); font-weight:700;}
-  #view-cambio .icon-btn.confirm:hover {color:#fff; background:var(--green);}
-  #view-cambio tr.row-locked {background:#f6f7f5;}
-  #view-cambio tr.row-locked:hover {background:#eef1ed;}
-  #view-cambio td.locked-cell {color:var(--ink); font-family:var(--font); font-size:13px;}
-  #view-cambio td.locked-text {font-family:var(--font);}
-  #view-cambio .empty-row td {text-align:center; color: var(--ink-dim); font-style:italic; padding:14px 8px;}
+  #view-cambio-antigo .icon-btn:hover {color:var(--green-dark); background:var(--panel-tint);}
+  #view-cambio-antigo .icon-btn.confirm {color:var(--green); font-weight:700;}
+  #view-cambio-antigo .icon-btn.confirm:hover {color:#fff; background:var(--green);}
+  #view-cambio-antigo tr.row-locked {background:#f6f7f5;}
+  #view-cambio-antigo tr.row-locked:hover {background:#eef1ed;}
+  #view-cambio-antigo td.locked-cell {color:var(--ink); font-family:var(--font); font-size:13px;}
+  #view-cambio-antigo td.locked-text {font-family:var(--font);}
+  #view-cambio-antigo .empty-row td {text-align:center; color: var(--ink-dim); font-style:italic; padding:14px 8px;}
 
-  #view-cambio .detail-table td.saldo-neg {color:var(--red);}
-  #view-cambio .resumo tbody tr.current {background: var(--panel-tint); font-weight:700;}
-  #view-cambio .resumo tbody tr {cursor:pointer;}
+  #view-cambio-antigo .detail-table td.saldo-neg {color:var(--red);}
+  #view-cambio-antigo .resumo tbody tr.current {background: var(--panel-tint); font-weight:700;}
+  #view-cambio-antigo .resumo tbody tr {cursor:pointer;}
 
   /* ---------- Footer ---------- */
-  #view-cambio .bottombar {
+  #view-cambio-antigo .bottombar {
     position:fixed; left:0; right:0; bottom:0;
     background: var(--green-dark);
     padding: 10px 18px; display:flex; align-items:center; gap:14px; justify-content:center; flex-wrap:wrap;
   }
-  #view-cambio .bottombar button, #view-cambio .import-label {
+  #view-cambio-antigo .bottombar button, #view-cambio-antigo .import-label {
     font-size:12.5px; font-weight:600; color: #fff;
     background: rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.3); border-radius:999px;
     padding: 8px 16px; cursor:pointer;
   }
-  #view-cambio .bottombar button:hover, #view-cambio .import-label:hover {background: rgba(255,255,255,0.26);}
-  #view-cambio .save-indicator {font-size:11.5px; color:#cdeddb;}
-  #view-cambio .save-indicator.pulse {color: #fff; font-weight:700;}
+  #view-cambio-antigo .bottombar button:hover, #view-cambio-antigo .import-label:hover {background: rgba(255,255,255,0.26);}
+  #view-cambio-antigo .save-indicator {font-size:11.5px; color:#cdeddb;}
+  #view-cambio-antigo .save-indicator.pulse {color: #fff; font-weight:700;}
 
   @media (max-width: 620px){
-    #view-cambio .balance-value {font-size:20px;}
-    #view-cambio .flap {width:22px; height:32px; font-size:18px;}
+    #view-cambio-antigo .balance-value {font-size:20px;}
+    #view-cambio-antigo .flap {width:22px; height:32px; font-size:18px;}
   }
 
   /* ---- Financeiro no celular: Trocas e Gastos viram cartões empilhados (sem arrastar pro lado) ---- */
   @media (max-width: 680px){
-    #view-cambio #blockTrocas .table-wrap, #view-cambio #blockGastos .table-wrap { overflow-x: visible; padding-bottom: 0; }
-    #view-cambio #trocasTable, #view-cambio #gastosTable,
-    #view-cambio #trocasTable tbody, #view-cambio #gastosTable tbody,
-    #view-cambio #trocasTable tfoot, #view-cambio #gastosTable tfoot,
-    #view-cambio #trocasTable tr, #view-cambio #gastosTable tr,
-    #view-cambio #trocasTable td, #view-cambio #gastosTable td { display: block; width: 100%; }
-    #view-cambio #trocasTable thead, #view-cambio #gastosTable thead { display: none; }
-    #view-cambio #trocasTable tbody tr, #view-cambio #gastosTable tbody tr {
+    #view-cambio-antigo #blockTrocas .table-wrap, #view-cambio-antigo #blockGastos .table-wrap { overflow-x: visible; padding-bottom: 0; }
+    #view-cambio-antigo #trocasTable, #view-cambio-antigo #gastosTable,
+    #view-cambio-antigo #trocasTable tbody, #view-cambio-antigo #gastosTable tbody,
+    #view-cambio-antigo #trocasTable tfoot, #view-cambio-antigo #gastosTable tfoot,
+    #view-cambio-antigo #trocasTable tr, #view-cambio-antigo #gastosTable tr,
+    #view-cambio-antigo #trocasTable td, #view-cambio-antigo #gastosTable td { display: block; width: 100%; }
+    #view-cambio-antigo #trocasTable thead, #view-cambio-antigo #gastosTable thead { display: none; }
+    #view-cambio-antigo #trocasTable tbody tr, #view-cambio-antigo #gastosTable tbody tr {
       border: 1px solid var(--line-strong); border-radius: 9px; margin-bottom: 10px;
       padding: 6px 12px; background: #fff;
     }
-    #view-cambio #trocasTable tbody tr:nth-child(even),
-    #view-cambio #gastosTable tbody tr:nth-child(even) { background: #fff; }
-    #view-cambio #trocasTable tbody td, #view-cambio #gastosTable tbody td {
+    #view-cambio-antigo #trocasTable tbody tr:nth-child(even),
+    #view-cambio-antigo #gastosTable tbody tr:nth-child(even) { background: #fff; }
+    #view-cambio-antigo #trocasTable tbody td, #view-cambio-antigo #gastosTable tbody td {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       border: none; border-bottom: 1px dashed var(--line); padding: 7px 0;
     }
-    #view-cambio #trocasTable tbody td:last-child, #view-cambio #gastosTable tbody td:last-child { border-bottom: none; }
-    #view-cambio #trocasTable tbody td::before, #view-cambio #gastosTable tbody td::before {
+    #view-cambio-antigo #trocasTable tbody td:last-child, #view-cambio-antigo #gastosTable tbody td:last-child { border-bottom: none; }
+    #view-cambio-antigo #trocasTable tbody td::before, #view-cambio-antigo #gastosTable tbody td::before {
       content: attr(data-label); flex: 0 0 auto;
       font-weight: 700; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-dim);
     }
-    #view-cambio #trocasTable tbody td input, #view-cambio #gastosTable tbody td input {
+    #view-cambio-antigo #trocasTable tbody td input, #view-cambio-antigo #gastosTable tbody td input {
       flex: 1 1 auto; min-width: 0; width: auto;
     }
-    #view-cambio #trocasTable tbody td.actions-cell, #view-cambio #gastosTable tbody td.actions-cell { justify-content: flex-end; }
-    #view-cambio #trocasTable tbody td.actions-cell::before, #view-cambio #gastosTable tbody td.actions-cell::before { display: none; }
-    #view-cambio .ledger-block.edit-mode #trocasTable .del-btn,
-    #view-cambio .ledger-block.edit-mode #gastosTable .del-btn { display: inline-block; }
-    #view-cambio #trocasTable tfoot tr, #view-cambio #gastosTable tfoot tr {
+    #view-cambio-antigo #trocasTable tbody td.actions-cell, #view-cambio-antigo #gastosTable tbody td.actions-cell { justify-content: flex-end; }
+    #view-cambio-antigo #trocasTable tbody td.actions-cell::before, #view-cambio-antigo #gastosTable tbody td.actions-cell::before { display: none; }
+    #view-cambio-antigo .ledger-block.edit-mode #trocasTable .del-btn,
+    #view-cambio-antigo .ledger-block.edit-mode #gastosTable .del-btn { display: inline-block; }
+    #view-cambio-antigo #trocasTable tfoot tr, #view-cambio-antigo #gastosTable tfoot tr {
       display: flex; flex-wrap: wrap; gap: 4px 16px;
       border-top: 2px solid var(--green); background: var(--panel-tint);
       padding: 9px 12px; border-radius: 0 0 9px 9px; margin-bottom: 4px;
     }
-    #view-cambio #trocasTable tfoot td, #view-cambio #gastosTable tfoot td {
+    #view-cambio-antigo #trocasTable tfoot td, #view-cambio-antigo #gastosTable tfoot td {
       display: inline; width: auto; border: none; padding: 0; background: none;
     }
-    #view-cambio #trocasTable tfoot td:empty, #view-cambio #gastosTable tfoot td:empty { display: none; }
-    #view-cambio #trocasTable tfoot td[data-label]::before, #view-cambio #gastosTable tfoot td[data-label]::before {
+    #view-cambio-antigo #trocasTable tfoot td:empty, #view-cambio-antigo #gastosTable tfoot td:empty { display: none; }
+    #view-cambio-antigo #trocasTable tfoot td[data-label]::before, #view-cambio-antigo #gastosTable tfoot td[data-label]::before {
       content: attr(data-label) " "; font-weight: 700; font-size: 10px; text-transform: uppercase; color: var(--ink-dim);
     }
-    #view-cambio #trocasTable .empty-row td, #view-cambio #gastosTable .empty-row td { text-align: center; }
-    #view-cambio #trocasTable .empty-row td::before, #view-cambio #gastosTable .empty-row td::before { display: none; }
-    #view-cambio .quick-date-bar { flex-wrap: wrap; }
+    #view-cambio-antigo #trocasTable .empty-row td, #view-cambio-antigo #gastosTable .empty-row td { text-align: center; }
+    #view-cambio-antigo #trocasTable .empty-row td::before, #view-cambio-antigo #gastosTable .empty-row td::before { display: none; }
+    #view-cambio-antigo .quick-date-bar { flex-wrap: wrap; }
   }
   * { box-sizing: border-box; }
   #view-dieta-antigo { font-family:var(--font); background: linear-gradient(180deg, #fafafc 0%, #fafafc 260px); color: #1d1d1f; margin: 0; min-height: 100vh; }
@@ -1413,7 +1413,7 @@
     #view-dieta-antigo input, #view-dieta-antigo select, #view-dieta-antigo textarea,
     #view-treino input, #view-treino select, #view-treino textarea,
     #view-agenda input, #view-agenda select, #view-agenda textarea,
-    #view-cambio input, #view-cambio select, #view-cambio textarea,
+    #view-cambio-antigo input, #view-cambio-antigo select, #view-cambio-antigo textarea,
     #view-ideias-antigo input, #view-ideias-antigo select, #view-ideias-antigo textarea{ font-size:16px; }
 
     #view-dieta-antigo input, #view-treino input,
@@ -1784,7 +1784,7 @@
     color-scheme:light;
   }
   body[data-app="agenda"],    #view-agenda{ --accent:#4f46e5; }
-  body[data-app="cambio"],    #view-cambio{ --accent:#07875a; }
+  body[data-app="cambio"],    #view-cambio-antigo{ --accent:#07875a; }
   body[data-app="dieta"],     #view-dieta-antigo{ --accent:#e0590b; }
   body[data-app="treino"],    #view-treino{ --accent:#d6336c; }
   body[data-app="ideias"],    #view-ideias-antigo{ --accent:#8b3fd9; }
@@ -1966,7 +1966,7 @@
   .app-view:not(.nv-view).show{ animation:viewIn .5s var(--ease) backwards; }
   @keyframes viewIn{ from{ opacity:0; } }
   #view-agenda{ padding:92px 20px 70px; font-family:var(--font); --paper:#f5f5f7; --paper-line:#e3e3e8; --today:var(--accent); }
-  #view-cambio{ padding:70px 0 110px; font-family:var(--font); --bg:#f5f5f7; }
+  #view-cambio-antigo{ padding:70px 0 110px; font-family:var(--font); --bg:#f5f5f7; }
   #view-dieta-antigo, #view-treino{ padding-top:64px; font-family:var(--font); }
   #view-ideias-antigo{ padding:92px 20px 70px; }
   #view-faculdade .fac-wrap{ padding-top:92px; font-family:var(--font); }
@@ -1981,24 +1981,24 @@
   #view-faculdade h1::after{ display:none; }
 
   /* abas em "controle segmentado" */
-  #view-agenda .agenda-toggle, #view-cambio .view-tabs, #view-faculdade .fac-tabs, #view-dieta-antigo #tabsDieta-antigo, #view-treino #tabsTreino{
+  #view-agenda .agenda-toggle, #view-cambio-antigo .view-tabs, #view-faculdade .fac-tabs, #view-dieta-antigo #tabsDieta-antigo, #view-treino #tabsTreino{
     display:flex; flex-wrap:nowrap; gap:2px; width:fit-content; max-width:calc(100% - 24px); overflow-x:auto; scrollbar-width:none;
     margin:20px auto 0; padding:4px; border:none; border-radius:999px; background:rgba(120,120,128,.12);
   }
-  #view-cambio .view-tabs{ margin:16px auto; }
-  #view-agenda .agenda-toggle .agenda-toggle-btn, #view-cambio .view-tabs .view-tab, #view-faculdade .fac-tabs .fac-tab-btn,
+  #view-cambio-antigo .view-tabs{ margin:16px auto; }
+  #view-agenda .agenda-toggle .agenda-toggle-btn, #view-cambio-antigo .view-tabs .view-tab, #view-faculdade .fac-tabs .fac-tab-btn,
   #view-dieta-antigo #tabsDieta-antigo .tab-btn, #view-treino #tabsTreino .tab-btn{
     border:none; border-radius:999px; margin:0; padding:8px 18px; background:transparent; color:#424245;
     font-size:13px; font-weight:600; letter-spacing:0; white-space:nowrap; transition:background .25s, color .25s, box-shadow .25s;
   }
-  #view-agenda .agenda-toggle .agenda-toggle-btn.active, #view-cambio .view-tabs .view-tab.active, #view-faculdade .fac-tabs .fac-tab-btn.active,
+  #view-agenda .agenda-toggle .agenda-toggle-btn.active, #view-cambio-antigo .view-tabs .view-tab.active, #view-faculdade .fac-tabs .fac-tab-btn.active,
   #view-dieta-antigo #tabsDieta-antigo .tab-btn.active, #view-treino #tabsTreino .tab-btn.active{
     background:#fff; color:var(--accent); box-shadow:0 2px 8px rgba(0,0,0,.10);
   }
 
   /* cartões */
-  #view-dieta-antigo .card, #view-treino .card, #view-cambio .ledger-block, #view-cambio .flipboard-card, #view-cambio .balance-card,
-  #view-cambio .info-bar, #view-agenda .day-card, #view-agenda .pend-box, #view-ideias-antigo .ideias-col, #view-faculdade .fac-clase,
+  #view-dieta-antigo .card, #view-treino .card, #view-cambio-antigo .ledger-block, #view-cambio-antigo .flipboard-card, #view-cambio-antigo .balance-card,
+  #view-cambio-antigo .info-bar, #view-agenda .day-card, #view-agenda .pend-box, #view-ideias-antigo .ideias-col, #view-faculdade .fac-clase,
   #view-faculdade .cort-card, #view-faculdade .fac-app, #view-faculdade .plano-side, #view-faculdade .exam-side,
   #view-faculdade details.grd, #view-faculdade .vr-plan{
     border-color:var(--hair); border-radius:20px; box-shadow:var(--shadow);
@@ -2009,16 +2009,16 @@
   #view-treino .section-measurements .card.card-form, #view-treino .section-config .card.card-form, #view-dieta-antigo .section-diet #metasCard{
     background:#fff; border-color:var(--hair);
   }
-  #view-dieta-antigo .card:hover, #view-treino .card:hover, #view-cambio .ledger-block:hover, #view-ideias-antigo .ideias-col:hover,
+  #view-dieta-antigo .card:hover, #view-treino .card:hover, #view-cambio-antigo .ledger-block:hover, #view-ideias-antigo .ideias-col:hover,
   #view-faculdade .cort-card:hover, #view-faculdade .fac-app:hover{ box-shadow:var(--shadow-up); }
-  #view-dieta-antigo .card, #view-treino .card, #view-ideias-antigo .ideias-col, #view-cambio .ledger-block{ transition:box-shadow .35s var(--ease); }
+  #view-dieta-antigo .card, #view-treino .card, #view-ideias-antigo .ideias-col, #view-cambio-antigo .ledger-block{ transition:box-shadow .35s var(--ease); }
   #view-dieta-antigo .card-title, #view-treino .card-title{ text-transform:none; letter-spacing:-.01em; font-size:15px; color:var(--ink); }
   #view-dieta-antigo .nutri-box, #view-treino .nutri-box{ border:1px solid color-mix(in srgb,var(--accent) 22%,#fff); border-radius:16px; background:#fff; }
   #view-dieta-antigo .nutri-head, #view-treino .nutri-head{ border-bottom:1px solid color-mix(in srgb,var(--accent) 22%,#fff); background:color-mix(in srgb,var(--accent) 9%,#fff); }
 
   /* botões e campos */
-  #view-dieta-antigo .btn, #view-treino .btn, #view-cambio .add-btn, #view-agenda .agenda-quickadd .btn, #view-agenda .form-save-btn,
-  #view-faculdade .fac-save-btn, #view-cambio .quick-date-btn{ border-radius:999px; }
+  #view-dieta-antigo .btn, #view-treino .btn, #view-cambio-antigo .add-btn, #view-agenda .agenda-quickadd .btn, #view-agenda .form-save-btn,
+  #view-faculdade .fac-save-btn, #view-cambio-antigo .quick-date-btn{ border-radius:999px; }
   .app-view:not(.nv-view) button{ transition:background .2s, color .2s, border-color .2s, transform .15s var(--ease), box-shadow .2s, opacity .2s; }
   .app-view:not(.nv-view) button:active{ transform:scale(.96); }
   .app-view:not(.nv-view) input:not([type=checkbox]):not([type=radio]):not([type=range]), .app-view:not(.nv-view) select, .app-view:not(.nv-view) textarea{ border-radius:11px; }
@@ -2042,26 +2042,26 @@
   #view-agenda .sidebar, #view-agenda .agenda-left{ top:80px; max-height:calc(100vh - 100px); }
 
   /* financeiro */
-  #view-cambio .topbar{ background:transparent; border:none; }
-  #view-cambio .month-tabs{ margin:0 0 4px; padding:5px; border:1px solid var(--hair); border-radius:18px; background:#fff; box-shadow:var(--shadow); }
-  #view-cambio .month-tabs button{ background:transparent; border:none; color:#424245; border-radius:12px; }
-  #view-cambio .month-tabs button:hover{ background:rgba(120,120,128,.12); color:var(--ink); }
-  #view-cambio .month-tabs button.active{ background:var(--accent); color:#fff; box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 34%,transparent); }
-  #view-cambio thead th{ background:transparent; color:var(--muted); border-bottom:1px solid var(--paper-line); }
-  #view-cambio tfoot td{ border-top:1px solid var(--paper-line); }
-  #view-cambio tbody tr:nth-child(even){ background:#fafafc; }
-  #view-cambio .balance-card, #view-cambio .balance-card.peso{ border-left:1px solid var(--hair); }
-  #view-cambio .balance-value, #view-cambio .info-value, #view-cambio .daily-value{ letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
-  #view-cambio .flap{ border:1px solid color-mix(in srgb,var(--accent) 28%,#fff); border-radius:9px; }
-  #view-cambio .flap.punct{ border:none; }
-  #view-cambio .daily-item{ background:#fafafc; border-radius:14px; border-color:var(--hair); }
-  #view-cambio .info-bar-label{ background:color-mix(in srgb,var(--accent) 12%,#fff); color:var(--accent); }
-  #view-cambio .bottombar{
+  #view-cambio-antigo .topbar{ background:transparent; border:none; }
+  #view-cambio-antigo .month-tabs{ margin:0 0 4px; padding:5px; border:1px solid var(--hair); border-radius:18px; background:#fff; box-shadow:var(--shadow); }
+  #view-cambio-antigo .month-tabs button{ background:transparent; border:none; color:#424245; border-radius:12px; }
+  #view-cambio-antigo .month-tabs button:hover{ background:rgba(120,120,128,.12); color:var(--ink); }
+  #view-cambio-antigo .month-tabs button.active{ background:var(--accent); color:#fff; box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 34%,transparent); }
+  #view-cambio-antigo thead th{ background:transparent; color:var(--muted); border-bottom:1px solid var(--paper-line); }
+  #view-cambio-antigo tfoot td{ border-top:1px solid var(--paper-line); }
+  #view-cambio-antigo tbody tr:nth-child(even){ background:#fafafc; }
+  #view-cambio-antigo .balance-card, #view-cambio-antigo .balance-card.peso{ border-left:1px solid var(--hair); }
+  #view-cambio-antigo .balance-value, #view-cambio-antigo .info-value, #view-cambio-antigo .daily-value{ letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  #view-cambio-antigo .flap{ border:1px solid color-mix(in srgb,var(--accent) 28%,#fff); border-radius:9px; }
+  #view-cambio-antigo .flap.punct{ border:none; }
+  #view-cambio-antigo .daily-item{ background:#fafafc; border-radius:14px; border-color:var(--hair); }
+  #view-cambio-antigo .info-bar-label{ background:color-mix(in srgb,var(--accent) 12%,#fff); color:var(--accent); }
+  #view-cambio-antigo .bottombar{
     left:50%; right:auto; bottom:14px; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 24px);
     border-radius:999px; background:rgba(29,29,31,.86); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); box-shadow:0 14px 34px rgba(0,0,0,.22);
   }
 
-  #view-cambio{ --panel-tint:#eef8f3; }
+  #view-cambio-antigo{ --panel-tint:#eef8f3; }
 
   /* ideias */
   #view-ideias-antigo .ideias-item{ background:#f5f5f7; border-radius:11px; padding:9px 11px; transition:transform .2s var(--ease), background .2s; }
@@ -2097,7 +2097,7 @@
     #nav{ height:58px; padding:0 12px; }
     body{ padding-bottom:76px; }
     .toast{ bottom:88px; }
-    #view-cambio .bottombar{ bottom:calc(82px + env(safe-area-inset-bottom)); }
+    #view-cambio-antigo .bottombar{ bottom:calc(82px + env(safe-area-inset-bottom)); }
     #view-treino .rest-bar{ bottom:84px; }
     #view-agenda .mensal-subheader .legend{ flex-wrap:wrap; justify-content:center; }
     #view-agenda .agenda-dock{ top:auto; bottom:calc(84px + env(safe-area-inset-bottom)); right:10px; transform:none; }
@@ -2109,8 +2109,8 @@
     .dash-apps{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
     .nav-acts button{ padding:0 12px; }
     #menu a{ font-size:9px; letter-spacing:-.02em; }
-    #view-cambio .info-bar-label{ flex:0 0 92px; }
-    #view-cambio .info-bar .info-label{ font-size:9px; letter-spacing:0; }
+    #view-cambio-antigo .info-bar-label{ flex:0 0 92px; }
+    #view-cambio-antigo .info-bar .info-label{ font-size:9px; letter-spacing:0; }
   }
   @media(prefers-reduced-motion:reduce){
     *, *::before, *::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
@@ -2130,16 +2130,16 @@
   }
 
   /* ---------- caixinhas de marcar ---------- */
-  :is(#home,#view-agenda,#view-cambio,#view-dieta-antigo,#view-treino,#view-ideias-antigo,#view-faculdade,#pendPanel,#pendSchedBox) input[type=checkbox][type=checkbox]{
+  :is(#home,#view-agenda,#view-cambio-antigo,#view-dieta-antigo,#view-treino,#view-ideias-antigo,#view-faculdade,#pendPanel,#pendSchedBox) input[type=checkbox][type=checkbox]{
     -webkit-appearance:none; appearance:none; box-sizing:border-box; display:inline-block;
     width:19px; height:19px; min-width:19px; min-height:19px; flex:0 0 19px; margin:0; padding:0; cursor:pointer; vertical-align:middle;
     border:1.8px solid #c7c7cc; border-radius:7px; background:#fff center/13px no-repeat; box-shadow:0 1px 2px rgba(0,0,0,.05);
     transition:background-color .2s, border-color .2s, transform .2s var(--ease), box-shadow .2s;
   }
-  :is(#home,#view-agenda,#view-cambio,#view-dieta-antigo,#view-treino,#view-ideias-antigo,#view-faculdade,#pendPanel,#pendSchedBox) input[type=checkbox][type=checkbox]:hover{
+  :is(#home,#view-agenda,#view-cambio-antigo,#view-dieta-antigo,#view-treino,#view-ideias-antigo,#view-faculdade,#pendPanel,#pendSchedBox) input[type=checkbox][type=checkbox]:hover{
     border-color:var(--accent); transform:scale(1.08); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent);
   }
-  :is(#home,#view-agenda,#view-cambio,#view-dieta-antigo,#view-treino,#view-ideias-antigo,#view-faculdade,#pendPanel,#pendSchedBox) input[type=checkbox][type=checkbox]:checked{
+  :is(#home,#view-agenda,#view-cambio-antigo,#view-dieta-antigo,#view-treino,#view-ideias-antigo,#view-faculdade,#pendPanel,#pendSchedBox) input[type=checkbox][type=checkbox]:checked{
     border-color:var(--accent); background-color:var(--accent);
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.200 3.200L13 4.800'/%3E%3C/svg%3E");
     animation:pop .32s var(--ease);
@@ -2147,14 +2147,14 @@
   @keyframes pop{ 40%{ transform:scale(1.22); } }
 
   /* ---------- caixas de digitar ---------- */
-  :is(#home,#view-agenda,#view-cambio,#view-dieta-antigo,#view-treino,#view-ideias-antigo,#view-faculdade,#pendPanel,#pendSchedBox)
+  :is(#home,#view-agenda,#view-cambio-antigo,#view-dieta-antigo,#view-treino,#view-ideias-antigo,#view-faculdade,#pendPanel,#pendSchedBox)
   :is(input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],input:not([type]),select,textarea){
     background-color:#f2f2f5; border:1.5px solid transparent; border-radius:12px; color:var(--ink); font-family:var(--font); outline:none;
     transition:background-color .2s, border-color .2s, box-shadow .2s;
   }
-  :is(#home,#view-agenda,#view-cambio,#view-dieta-antigo,#view-treino,#view-ideias-antigo,#view-faculdade,#pendPanel,#pendSchedBox)
+  :is(#home,#view-agenda,#view-cambio-antigo,#view-dieta-antigo,#view-treino,#view-ideias-antigo,#view-faculdade,#pendPanel,#pendSchedBox)
   :is(input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],input:not([type]),select,textarea):hover{ background-color:#ececf1; }
-  :is(#home,#view-agenda,#view-cambio,#view-dieta-antigo,#view-treino,#view-ideias-antigo,#view-faculdade,#pendPanel,#pendSchedBox)
+  :is(#home,#view-agenda,#view-cambio-antigo,#view-dieta-antigo,#view-treino,#view-ideias-antigo,#view-faculdade,#pendPanel,#pendSchedBox)
   :is(input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],input:not([type]),select,textarea):focus{
     background-color:#fff; border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent);
   }
@@ -2277,9 +2277,9 @@
   :is(#view-treino,#view-dieta-antigo) :is(.wex-carga-val,.wex-rest){ border-radius:999px; }
 
   /* ---------- financeiro ---------- */
-  #view-cambio td input{ padding-top:8px; padding-bottom:8px; }
-  #view-cambio tbody tr{ transition:background .2s; }
-  #view-cambio tbody tr:hover{ background:color-mix(in srgb,var(--accent) 7%,#fff); }
+  #view-cambio-antigo td input{ padding-top:8px; padding-bottom:8px; }
+  #view-cambio-antigo tbody tr{ transition:background .2s; }
+  #view-cambio-antigo tbody tr:hover{ background:color-mix(in srgb,var(--accent) 7%,#fff); }
 
   /* rolagem fina */
   ::-webkit-scrollbar{ width:11px; height:11px; }
@@ -2345,7 +2345,7 @@
   /* título na mesma altura em todas as páginas */
   @media(min-width:861px){
     #view-agenda.app-view:not(.nv-view), #view-ideias-antigo.app-view:not(.nv-view){ padding-top:74px; }
-    #view-cambio.app-view:not(.nv-view){ padding-top:66px; }
+    #view-cambio-antigo.app-view:not(.nv-view){ padding-top:66px; }
     #view-dieta-antigo.app-view:not(.nv-view), #view-treino.app-view:not(.nv-view){ padding-top:64px; }
     #view-faculdade.app-view:not(.nv-view){ padding-top:64px; }
     #view-agenda > .wrap > header, #view-ideias-antigo .ideias-header, #view-faculdade .fac-head, .pg-head{ min-height:104px; box-sizing:border-box; padding-top:26px; margin-top:0; }
@@ -2598,65 +2598,65 @@
   #view-treino .pg-medidas > .card:not(:first-child){ overflow-x:auto; }
 
   /* ================= FINANCEIRO ================= */
-  #view-cambio{ padding-left:0; padding-right:0; }
-  #view-cambio #app{ max-width:1224px; margin:0 auto; padding:0 22px 110px; box-sizing:border-box; }
-  #view-cambio main{ max-width:none; margin:0; padding:0; }
-  #view-cambio #app > .pg-head{ padding-left:0; padding-right:0; }
-  #view-cambio .topbar{ display:none; }
-  #view-cambio .year-control{ background:var(--vidro); box-shadow:var(--shadow),0 0 0 1px var(--hair); padding:5px 8px; border-radius:18px; font-size:15px; }
-  #view-cambio .year-control button{ width:32px; height:32px; border-radius:50%; background:#efeff4; }
-  #view-cambio .month-tabs{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:4px; margin:0 0 18px; padding:7px; border-radius:22px; background:var(--vidro); box-shadow:var(--shadow),0 0 0 1px var(--hair); }
-  #view-cambio .month-tabs button{ padding:12px 0; border-radius:15px; font-size:13.5px; font-weight:700; }
-  #view-cambio .month-tabs button.active{ background:linear-gradient(145deg,#2fc48d,var(--accent)); color:#fff; box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 32%,transparent); }
-  #view-cambio #viewLivro:not([hidden]){ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }
-  #view-cambio #viewLivro > *{ grid-column:1 / -1; margin:0; min-width:0; }
-  #view-cambio #viewLivro > .info-bar{ grid-column:auto; }
-  #view-cambio .hero{ display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:18px; }
-  #view-cambio .balances{ display:contents; }
-  #view-cambio :is(.flipboard-card,.balance-card){ display:flex; flex-direction:column; justify-content:center; margin:0; padding:26px 28px; border:1px solid rgba(255,255,255,.95); border-radius:30px; background-color:var(--vidro); box-shadow:var(--shadow),0 0 0 1px var(--hair); min-height:180px; text-align:left; align-items:flex-start; }
-  #view-cambio .balance-label, #view-cambio .flip-caption{ text-transform:none; letter-spacing:0; font-size:13.5px; font-weight:700; }
-  #view-cambio .balance-value{ font-size:clamp(28px,3.2vw,44px); font-weight:800; letter-spacing:-.045em; }
-  #view-cambio .balance-card.peso{ border:none; color:#fff; background:linear-gradient(150deg,#31c48d,#07875a 62%,#045c46); box-shadow:0 20px 42px rgba(7,135,90,.36); }
-  #view-cambio .balance-card.peso *{ color:#fff; }
-  #view-cambio .flipboard{ gap:2px; margin:6px 0; justify-content:flex-start; }
-  #view-cambio .flap{ width:auto; min-width:0; height:auto; padding:0; border:none; background:none; box-shadow:none; font-size:clamp(42px,4.6vw,62px); font-weight:800; letter-spacing:-.05em; color:var(--ink); line-height:1.05; }
-  #view-cambio .flap::after, #view-cambio .flap::before{ display:none; }
-  #view-cambio .flap.punct{ width:auto; color:var(--accent); }
-  #view-cambio .info-bar{ display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; padding:20px; border:1px solid rgba(255,255,255,.95); border-radius:30px; background:var(--vidro); box-shadow:var(--shadow),0 0 0 1px var(--hair); }
-  #view-cambio .info-bar-label{ flex:0 0 100%; justify-content:flex-start; gap:10px; padding:0; background:none; border:none; color:var(--ink); font-size:16.5px; font-weight:800; letter-spacing:-.022em; text-transform:none; text-align:left; }
-  #view-cambio .info-bar-label::before{ content:""; width:10px; height:10px; border-radius:3px; background:var(--accent); }
-  #view-cambio .info-item{ flex:1 1 110px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; min-width:0; border:none; border-radius:20px; background:rgba(255,255,255,.8); box-shadow:0 0 0 1px var(--hair); padding:14px; align-items:flex-start; text-align:left; }
-  #view-cambio .info-label{ font-size:12px; font-weight:700; text-transform:none; letter-spacing:0; color:var(--muted); }
-  #view-cambio .info-value{ font-size:26px; font-weight:800; letter-spacing:-.035em; min-height:44px; display:flex; align-items:center; }
-  #view-cambio .info-item input{ width:100%; font-size:18px !important; font-weight:800; }
-  #view-cambio .ledger-block{ margin:0; padding:22px; border:1px solid rgba(255,255,255,.95); border-radius:30px; background-color:var(--vidro); box-shadow:var(--shadow),0 0 0 1px var(--hair); }
-  #view-cambio .block-header{ display:flex; align-items:center; gap:10px; }
-  #view-cambio .block-toggle{ margin-right:auto; display:flex; align-items:center; gap:12px; }
-  #view-cambio .chevron{ width:36px; height:36px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; background:color-mix(in srgb,var(--accent) 13%,#fff); color:var(--accent); font-size:20px; }
-  #view-cambio .chevron.chevron{ font-size:0; }
-  #view-cambio .chevron::after{ content:""; width:8px; height:8px; margin-top:-4px; border:solid currentColor; border-width:0 2.5px 2.5px 0; border-radius:2px; transform:rotate(45deg); }
-  #view-cambio .ledger-block h2{ font-size:22px; font-weight:800; letter-spacing:-.035em; text-transform:none; }
-  #view-cambio .add-btn{ padding:0 22px; background:linear-gradient(120deg,#2fc48d,var(--accent)); box-shadow:0 10px 22px color-mix(in srgb,var(--accent) 32%,transparent); border:none; color:#fff; }
-  #view-cambio .add-btn::first-letter{ text-transform:uppercase; }
-  #view-cambio .quick-date-bar{ display:flex; flex-wrap:wrap; align-items:center; padding:12px 14px; border:none; border-radius:20px; background:rgba(239,239,244,.75); gap:8px; }
-  #view-cambio .quick-date-bar[hidden]{ display:none; }
-  #view-cambio .quick-date-btn{ min-height:40px; border:none; border-radius:13px; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.08); font-weight:700; padding:0 18px; }
-  #view-cambio .quick-date-btn:hover{ background:var(--accent); color:#fff; }
-  #view-cambio .quick-date-custom{ display:flex; align-items:center; margin:0; padding:0; border:none; background:none; }
-  #view-cambio .quick-date-custom > span:first-child{ display:none; }
-  #view-cambio .quick-date-custom .ui-campo{ background:#fff !important; }
-  #view-cambio .quick-date-cancel{ min-height:40px; border:none; background:none; font-weight:700; color:var(--muted); margin-left:auto; }
-  #view-cambio table{ border-collapse:separate; border-spacing:0 7px; width:100%; }
-  #view-cambio thead th{ border:none; font-size:12px; font-weight:700; text-transform:none; letter-spacing:0; color:var(--muted); }
-  #view-cambio tbody tr, #view-cambio tbody tr:nth-child(even){ background:none; }
-  #view-cambio tbody td{ border:none; background:rgba(255,255,255,.85); padding:8px 10px; transition:background .2s; }
-  #view-cambio tbody tr:hover td{ background:color-mix(in srgb,var(--accent) 9%,#fff); }
-  #view-cambio tbody td:first-child, #view-cambio tfoot td:first-child{ border-radius:16px 0 0 16px; }
-  #view-cambio tbody td:last-child, #view-cambio tfoot td:last-child{ border-radius:0 16px 16px 0; }
-  #view-cambio tbody td input, #view-cambio tbody td .ui-campo{ width:100%; min-height:40px; }
-  #view-cambio tfoot td{ border:none; background:color-mix(in srgb,var(--accent) 14%,#fff); font-weight:800; padding:14px 10px; }
-  #view-cambio #viewRelatorios > *{ padding:22px; border-radius:30px; border:1px solid rgba(255,255,255,.95); background-color:var(--vidro); box-shadow:var(--shadow),0 0 0 1px var(--hair); margin-bottom:18px; overflow-x:auto; }
-  #view-cambio #viewRelatorios h2, #view-cambio #viewRelatorios h3{ font-size:22px; font-weight:800; letter-spacing:-.035em; }
+  #view-cambio-antigo{ padding-left:0; padding-right:0; }
+  #view-cambio-antigo #app{ max-width:1224px; margin:0 auto; padding:0 22px 110px; box-sizing:border-box; }
+  #view-cambio-antigo main{ max-width:none; margin:0; padding:0; }
+  #view-cambio-antigo #app > .pg-head{ padding-left:0; padding-right:0; }
+  #view-cambio-antigo .topbar{ display:none; }
+  #view-cambio-antigo .year-control{ background:var(--vidro); box-shadow:var(--shadow),0 0 0 1px var(--hair); padding:5px 8px; border-radius:18px; font-size:15px; }
+  #view-cambio-antigo .year-control button{ width:32px; height:32px; border-radius:50%; background:#efeff4; }
+  #view-cambio-antigo .month-tabs{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:4px; margin:0 0 18px; padding:7px; border-radius:22px; background:var(--vidro); box-shadow:var(--shadow),0 0 0 1px var(--hair); }
+  #view-cambio-antigo .month-tabs button{ padding:12px 0; border-radius:15px; font-size:13.5px; font-weight:700; }
+  #view-cambio-antigo .month-tabs button.active{ background:linear-gradient(145deg,#2fc48d,var(--accent)); color:#fff; box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 32%,transparent); }
+  #view-cambio-antigo #viewLivro:not([hidden]){ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:stretch; }
+  #view-cambio-antigo #viewLivro > *{ grid-column:1 / -1; margin:0; min-width:0; }
+  #view-cambio-antigo #viewLivro > .info-bar{ grid-column:auto; }
+  #view-cambio-antigo .hero{ display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:18px; }
+  #view-cambio-antigo .balances{ display:contents; }
+  #view-cambio-antigo :is(.flipboard-card,.balance-card){ display:flex; flex-direction:column; justify-content:center; margin:0; padding:26px 28px; border:1px solid rgba(255,255,255,.95); border-radius:30px; background-color:var(--vidro); box-shadow:var(--shadow),0 0 0 1px var(--hair); min-height:180px; text-align:left; align-items:flex-start; }
+  #view-cambio-antigo .balance-label, #view-cambio-antigo .flip-caption{ text-transform:none; letter-spacing:0; font-size:13.5px; font-weight:700; }
+  #view-cambio-antigo .balance-value{ font-size:clamp(28px,3.2vw,44px); font-weight:800; letter-spacing:-.045em; }
+  #view-cambio-antigo .balance-card.peso{ border:none; color:#fff; background:linear-gradient(150deg,#31c48d,#07875a 62%,#045c46); box-shadow:0 20px 42px rgba(7,135,90,.36); }
+  #view-cambio-antigo .balance-card.peso *{ color:#fff; }
+  #view-cambio-antigo .flipboard{ gap:2px; margin:6px 0; justify-content:flex-start; }
+  #view-cambio-antigo .flap{ width:auto; min-width:0; height:auto; padding:0; border:none; background:none; box-shadow:none; font-size:clamp(42px,4.6vw,62px); font-weight:800; letter-spacing:-.05em; color:var(--ink); line-height:1.05; }
+  #view-cambio-antigo .flap::after, #view-cambio-antigo .flap::before{ display:none; }
+  #view-cambio-antigo .flap.punct{ width:auto; color:var(--accent); }
+  #view-cambio-antigo .info-bar{ display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; padding:20px; border:1px solid rgba(255,255,255,.95); border-radius:30px; background:var(--vidro); box-shadow:var(--shadow),0 0 0 1px var(--hair); }
+  #view-cambio-antigo .info-bar-label{ flex:0 0 100%; justify-content:flex-start; gap:10px; padding:0; background:none; border:none; color:var(--ink); font-size:16.5px; font-weight:800; letter-spacing:-.022em; text-transform:none; text-align:left; }
+  #view-cambio-antigo .info-bar-label::before{ content:""; width:10px; height:10px; border-radius:3px; background:var(--accent); }
+  #view-cambio-antigo .info-item{ flex:1 1 110px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; min-width:0; border:none; border-radius:20px; background:rgba(255,255,255,.8); box-shadow:0 0 0 1px var(--hair); padding:14px; align-items:flex-start; text-align:left; }
+  #view-cambio-antigo .info-label{ font-size:12px; font-weight:700; text-transform:none; letter-spacing:0; color:var(--muted); }
+  #view-cambio-antigo .info-value{ font-size:26px; font-weight:800; letter-spacing:-.035em; min-height:44px; display:flex; align-items:center; }
+  #view-cambio-antigo .info-item input{ width:100%; font-size:18px !important; font-weight:800; }
+  #view-cambio-antigo .ledger-block{ margin:0; padding:22px; border:1px solid rgba(255,255,255,.95); border-radius:30px; background-color:var(--vidro); box-shadow:var(--shadow),0 0 0 1px var(--hair); }
+  #view-cambio-antigo .block-header{ display:flex; align-items:center; gap:10px; }
+  #view-cambio-antigo .block-toggle{ margin-right:auto; display:flex; align-items:center; gap:12px; }
+  #view-cambio-antigo .chevron{ width:36px; height:36px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; background:color-mix(in srgb,var(--accent) 13%,#fff); color:var(--accent); font-size:20px; }
+  #view-cambio-antigo .chevron.chevron{ font-size:0; }
+  #view-cambio-antigo .chevron::after{ content:""; width:8px; height:8px; margin-top:-4px; border:solid currentColor; border-width:0 2.5px 2.5px 0; border-radius:2px; transform:rotate(45deg); }
+  #view-cambio-antigo .ledger-block h2{ font-size:22px; font-weight:800; letter-spacing:-.035em; text-transform:none; }
+  #view-cambio-antigo .add-btn{ padding:0 22px; background:linear-gradient(120deg,#2fc48d,var(--accent)); box-shadow:0 10px 22px color-mix(in srgb,var(--accent) 32%,transparent); border:none; color:#fff; }
+  #view-cambio-antigo .add-btn::first-letter{ text-transform:uppercase; }
+  #view-cambio-antigo .quick-date-bar{ display:flex; flex-wrap:wrap; align-items:center; padding:12px 14px; border:none; border-radius:20px; background:rgba(239,239,244,.75); gap:8px; }
+  #view-cambio-antigo .quick-date-bar[hidden]{ display:none; }
+  #view-cambio-antigo .quick-date-btn{ min-height:40px; border:none; border-radius:13px; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.08); font-weight:700; padding:0 18px; }
+  #view-cambio-antigo .quick-date-btn:hover{ background:var(--accent); color:#fff; }
+  #view-cambio-antigo .quick-date-custom{ display:flex; align-items:center; margin:0; padding:0; border:none; background:none; }
+  #view-cambio-antigo .quick-date-custom > span:first-child{ display:none; }
+  #view-cambio-antigo .quick-date-custom .ui-campo{ background:#fff !important; }
+  #view-cambio-antigo .quick-date-cancel{ min-height:40px; border:none; background:none; font-weight:700; color:var(--muted); margin-left:auto; }
+  #view-cambio-antigo table{ border-collapse:separate; border-spacing:0 7px; width:100%; }
+  #view-cambio-antigo thead th{ border:none; font-size:12px; font-weight:700; text-transform:none; letter-spacing:0; color:var(--muted); }
+  #view-cambio-antigo tbody tr, #view-cambio-antigo tbody tr:nth-child(even){ background:none; }
+  #view-cambio-antigo tbody td{ border:none; background:rgba(255,255,255,.85); padding:8px 10px; transition:background .2s; }
+  #view-cambio-antigo tbody tr:hover td{ background:color-mix(in srgb,var(--accent) 9%,#fff); }
+  #view-cambio-antigo tbody td:first-child, #view-cambio-antigo tfoot td:first-child{ border-radius:16px 0 0 16px; }
+  #view-cambio-antigo tbody td:last-child, #view-cambio-antigo tfoot td:last-child{ border-radius:0 16px 16px 0; }
+  #view-cambio-antigo tbody td input, #view-cambio-antigo tbody td .ui-campo{ width:100%; min-height:40px; }
+  #view-cambio-antigo tfoot td{ border:none; background:color-mix(in srgb,var(--accent) 14%,#fff); font-weight:800; padding:14px 10px; }
+  #view-cambio-antigo #viewRelatorios > *{ padding:22px; border-radius:30px; border:1px solid rgba(255,255,255,.95); background-color:var(--vidro); box-shadow:var(--shadow),0 0 0 1px var(--hair); margin-bottom:18px; overflow-x:auto; }
+  #view-cambio-antigo #viewRelatorios h2, #view-cambio-antigo #viewRelatorios h3{ font-size:22px; font-weight:800; letter-spacing:-.035em; }
 
   /* ================= IDEIAS ================= */
   #view-ideias-antigo.app-view:not(.nv-view){ max-width:1224px; padding-left:22px; padding-right:22px; box-sizing:border-box; }
@@ -2796,13 +2796,13 @@
     .r-resumo, .r-registrar, .r-stats, .r-medidas, .r-freq{ grid-template-columns:minmax(0,1fr); }
     .r-cardio-topo, .r-cardio{ grid-template-columns:minmax(0,1fr); }
     #view-treino .r-cardio-topo .nutri-box{ grid-template-columns:1fr 1fr; }
-    #view-cambio .hero{ grid-template-columns:1fr 1fr; }
-    #view-cambio .hero .flipboard-card{ grid-column:1 / -1; }
+    #view-cambio-antigo .hero{ grid-template-columns:1fr 1fr; }
+    #view-cambio-antigo .hero .flipboard-card{ grid-column:1 / -1; }
   }
   @media(max-width:860px){
     .r-sessao, .r-prog{ grid-template-columns:minmax(0,1fr); }
-    #view-cambio .month-tabs{ grid-template-columns:repeat(6,minmax(0,1fr)); }
-    #view-cambio #viewLivro > .info-bar{ grid-column:1 / -1; }
+    #view-cambio-antigo .month-tabs{ grid-template-columns:repeat(6,minmax(0,1fr)); }
+    #view-cambio-antigo #viewLivro > .info-bar{ grid-column:1 / -1; }
     #view-faculdade #facMedintList, #view-faculdade .fac-apps, #view-faculdade .grd-pane > .grd-body{ grid-template-columns:minmax(0,1fr); }
     #view-faculdade .fac-app{ min-height:170px; }
     #view-ideias-antigo .ideias-cols{ grid-template-columns:minmax(0,1fr); }
@@ -2817,13 +2817,13 @@
   }
   @media(max-width:640px){
     .pg-head{ padding-left:12px; padding-right:12px; }
-    #view-cambio #app > .pg-head{ padding-left:0; padding-right:0; }
+    #view-cambio-antigo #app > .pg-head{ padding-left:0; padding-right:0; }
     #view-dieta-antigo #contentDieta, #view-treino #contentTreino{ padding-left:12px; padding-right:12px; }
-    #view-cambio #app{ padding-left:10px; padding-right:10px; }
-    #view-cambio .hero{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    #view-cambio :is(.flipboard-card,.balance-card){ min-height:0; padding:18px 16px; border-radius:22px; }
-    #view-cambio .balance-value{ font-size:22px; }
-    #view-cambio .ledger-block{ padding:16px 12px; }
+    #view-cambio-antigo #app{ padding-left:10px; padding-right:10px; }
+    #view-cambio-antigo .hero{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    #view-cambio-antigo :is(.flipboard-card,.balance-card){ min-height:0; padding:18px 16px; border-radius:22px; }
+    #view-cambio-antigo .balance-value{ font-size:22px; }
+    #view-cambio-antigo .ledger-block{ padding:16px 12px; }
     #view-dieta-antigo .nutri-box{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto; padding:18px; }
     #view-dieta-antigo .nutri-box .nutri-row.pg-kcal{ grid-column:1 / -1; grid-row:auto; }
     #view-dieta-antigo #addFoodCard > .card-title + .row{ grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -2915,6 +2915,121 @@
   .app-view:not(.nv-view) :is(.sec-edit-btn){ min-height:34px; padding:0 14px; border:none; border-radius:11px; background:#efeff4; color:var(--ink); font-size:12.5px; font-weight:700; }
   .app-view:not(.nv-view) :is(.sec-edit-btn):hover{ background:#e5e5ec; }
   .app-view:not(.nv-view) :is(.icon-btn,.meals-nav){ border-radius:50%; }
+
+  /* ---------- financeiro ---------- */
+  .n-mes-pilula{ display:flex; align-items:center; height:52px; padding:0 6px; border-radius:999px; background:rgba(255,255,255,.82); box-shadow:0 8px 24px rgba(0,0,0,.08); }
+  .nv .n-mes-pilula button{ height:40px; min-width:38px; border-radius:999px; font-size:19px; font-weight:800; }
+  .nv .n-mes-pilula button[data-v="mes"]{ min-width:168px; font-size:14.5px; letter-spacing:-.02em; }
+  .nv .n-mes-pilula button:hover{ background:var(--fraco); }
+  .n-carteiras{ position:relative; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .n-carteira{ position:relative; overflow:hidden; min-width:0; padding:28px 30px 24px; border-radius:34px; color:#fff; box-shadow:0 22px 44px color-mix(in srgb,var(--c) 38%,transparent); transition:transform .45s cubic-bezier(.3,1.6,.5,1); }
+  .n-carteira:hover{ transform:perspective(900px) rotateX(5deg) translateY(-5px); }
+  .n-carteira::after{ content:""; position:absolute; width:260px; height:260px; right:-70px; top:-110px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.34),transparent 70%); }
+  .n-carteira.reais{ --c:#07875a; background:linear-gradient(135deg,#0ba36b,#045c43 90%); }
+  .n-carteira.pesos{ --c:#2563c9; background:linear-gradient(135deg,#4c8df0,#2a3fae 90%); }
+  .n-carteira > span{ display:block; font-size:13px; font-weight:700; opacity:.82; }
+  .n-carteira > b{ display:block; margin:12px 0 14px; font-size:clamp(34px,4.4vw,54px); font-weight:800; letter-spacing:-.05em; line-height:1; overflow-wrap:anywhere; }
+  .n-carteira > b em{ font-style:normal; font-size:.5em; opacity:.75; letter-spacing:-.02em; }
+  .n-carteira > b strong{ font-weight:800; }
+  .n-carteira > b.neg{ color:#ffd0d0; }
+  .n-carteira > small{ font-size:12.5px; font-weight:600; opacity:.8; }
+  .n-moeda{ position:absolute; left:50%; top:50%; z-index:2; width:86px; height:86px; margin:-43px 0 0 -43px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:conic-gradient(from 30deg,#fff3c4,#f2b84b,#fff0bd,#d99a2b,#fff3c4); box-shadow:0 10px 26px rgba(0,0,0,.25), inset 0 0 0 5px rgba(255,255,255,.55); color:#5b3d05; animation:nMoeda 6s ease-in-out infinite; }
+  .n-moeda small{ font-size:9.5px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; opacity:.75; }
+  .n-moeda b{ font-size:23px; font-weight:800; letter-spacing:-.04em; }
+  @keyframes nMoeda{ 0%,82%,100%{ transform:rotateY(0); } 90%{ transform:rotateY(180deg); } 91%{ transform:rotateY(180deg); } 98%{ transform:rotateY(360deg); } }
+  .n-atalhos{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .nv .n-atalho{ display:flex; align-items:center; gap:16px; min-height:84px; padding:14px 18px; border-radius:999px; text-align:left; background:rgba(255,255,255,.82); box-shadow:0 10px 28px rgba(0,0,0,.07); transition:transform .3s cubic-bezier(.3,1.7,.5,1), box-shadow .3s; }
+  .nv .n-atalho:hover{ transform:translateY(-4px); box-shadow:0 18px 36px color-mix(in srgb,var(--c) 26%,transparent); }
+  .n-atalho.saida{ --c:#e5484d; }
+  .n-atalho.entrada{ --c:#07875a; }
+  .n-atalho i{ width:54px; height:54px; flex:0 0 54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:28px; font-weight:800; color:#fff; background:var(--c); }
+  .n-atalho b{ display:block; font-size:19px; font-weight:800; letter-spacing:-.03em; }
+  .n-atalho small{ display:block; font-size:12.5px; font-weight:600; color:var(--muted); }
+  .n-pordia b{ display:block; font-size:clamp(40px,5vw,62px); font-weight:800; letter-spacing:-.05em; line-height:1.05; color:var(--accent); }
+  .n-pordia b strong{ font-weight:800; }
+  .n-pordia b.neg{ color:#d70015; }
+  .n-pordia span{ font-size:14px; font-weight:600; color:var(--muted); }
+  .n-bolinhas{ display:grid; grid-template-columns:repeat(auto-fill,minmax(34px,1fr)); gap:6px; margin-top:20px; }
+  .nv .n-bolinhas button{ aspect-ratio:1; border-radius:50%; padding:0; font-size:11.5px; font-weight:800; transition:transform .25s cubic-bezier(.3,1.8,.5,1); }
+  .nv .n-bolinhas button:hover{ transform:scale(1.22); }
+  .nv .n-bolinhas button.foi{ background:var(--fraco); color:#a1a1a8; }
+  .nv .n-bolinhas button.vem{ background:color-mix(in srgb,var(--accent) 14%,#fff); color:var(--accent); }
+  .nv .n-bolinhas button.gastou{ box-shadow:inset 0 0 0 2.5px #e5484d; }
+  .nv .n-bolinhas button.hoje{ background:var(--accent); color:#fff; box-shadow:0 6px 14px color-mix(in srgb,var(--accent) 42%,transparent); }
+  .nv .n-sobra{ display:grid; grid-template-columns:1fr auto; width:100%; gap:2px 10px; margin-top:10px; padding:18px 20px; border-radius:24px; text-align:left; background:var(--fraco); transition:transform .25s var(--mola), background .2s; }
+  .nv .n-sobra:hover{ transform:scale(1.02); background:color-mix(in srgb,var(--accent) 10%,#fff); }
+  .n-sobra span{ font-size:12.5px; font-weight:700; color:var(--muted); }
+  .n-sobra small{ grid-row:span 2; grid-column:2; grid-row-start:1; align-self:center; font-size:11px; font-weight:700; color:var(--muted); }
+  .n-sobra b{ font-size:26px; font-weight:800; letter-spacing:-.04em; }
+  .n-diario{ margin-top:14px; }
+  .n-dia-nome{ display:flex; justify-content:space-between; gap:10px; margin:0 4px 8px; font-size:12.5px; color:var(--muted); }
+  .n-dia-nome b{ font-weight:800; }
+  .n-dia-nome span{ font-weight:700; }
+  .nv .n-mov{ display:flex; align-items:center; gap:14px; width:100%; min-height:66px; padding:10px 16px 10px 10px; margin-bottom:6px; border-radius:22px; text-align:left; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.05); transition:transform .25s cubic-bezier(.3,1.7,.5,1), box-shadow .25s; }
+  .nv .n-mov:hover{ transform:translateX(8px); box-shadow:0 10px 24px rgba(0,0,0,.10); }
+  .n-mov i{ width:46px; height:46px; flex:0 0 46px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:19px; font-weight:800; }
+  .n-mov.saida i{ background:#fdebec; color:#c93b41; }
+  .n-mov.entrada i{ background:#e2f5ec; color:#07875a; }
+  .n-mov span{ flex:1; min-width:0; }
+  .n-mov span b{ display:block; font-size:15px; font-weight:800; letter-spacing:-.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .n-mov span small{ display:block; font-size:12px; font-weight:600; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .n-mov em{ font-style:normal; font-size:16px; font-weight:800; letter-spacing:-.03em; white-space:nowrap; }
+  .n-mov.entrada em{ color:#07875a; }
+  .n-oco{ padding:30px 0 14px; text-align:center; color:var(--muted); font-weight:700; }
+  .n-oco i{ font-style:normal; font-size:42px; display:block; }
+  .n-envelopes{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+  .n-envelope{ position:relative; overflow:hidden; padding:20px; border-radius:26px; background:#eef9f4; }
+  .n-env-agua{ position:absolute; left:0; right:0; bottom:0; background:linear-gradient(180deg,rgba(229,72,77,.10),rgba(229,72,77,.20)); transition:height .8s cubic-bezier(.3,1.3,.5,1); }
+  .n-envelope > :not(.n-env-agua){ position:relative; }
+  .n-envelope > small{ display:block; font-size:12px; font-weight:800; color:var(--muted); }
+  .n-envelope > b{ display:block; margin-top:6px; font-size:30px; font-weight:800; letter-spacing:-.045em; color:#056b47; }
+  .n-envelope > span{ font-size:12px; font-weight:700; color:var(--muted); }
+  .n-envelope.estourou{ background:#fdeced; }
+  .n-envelope.estourou > b{ color:#d70015; }
+  .n-envelope dl{ margin:14px 0 0; }
+  .n-envelope dl div{ display:flex; justify-content:space-between; gap:8px; padding-top:5px; font-size:12px; }
+  .n-envelope dt{ color:var(--muted); font-weight:600; }
+  .n-envelope dd{ margin:0; font-weight:800; text-align:right; }
+  .n-valor{ display:flex; align-items:baseline; justify-content:center; gap:8px; margin-top:8px; }
+  .n-valor em{ font-style:normal; font-size:26px; font-weight:800; color:var(--accent); }
+  .n-fundo .n-valor input[type=text]{ width:min(100%,300px); height:76px; border:0; background:none; padding:0; font-size:56px; font-weight:800; letter-spacing:-.05em; text-align:left; border-bottom:3px solid color-mix(in srgb,var(--accent) 35%,transparent); border-radius:0; }
+  .n-fundo .n-valor input[type=text]:focus{ background:none; border-color:var(--accent); }
+  .n-previa{ margin:10px 0 0; text-align:center; font-size:14px; font-weight:600; color:var(--muted); }
+  .n-previa b{ color:var(--ink); font-weight:800; }
+  .n-ano-troca{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .n-ano-troca b{ font-size:30px; font-weight:800; letter-spacing:-.04em; }
+  .n-fundo .n-ano-troca button{ width:44px; height:44px; border-radius:50%; background:var(--fraco); font-size:20px; font-weight:800; }
+  .n-doze{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .n-fundo .n-doze button{ min-height:56px; border-radius:18px; background:#f2f2f6; font-size:15px; font-weight:800; }
+  .n-fundo .n-doze button.sel{ background:var(--accent); color:#fff; }
+  .n-fundo .n-arquivo{ display:flex; align-items:center; justify-content:center; min-height:52px; margin-top:10px; border-radius:18px; background:#f2f2f6; font-weight:800; font-size:15px; cursor:pointer; }
+  @media(max-width:880px){ .n-moeda{ width:70px; height:70px; margin:-35px 0 0 -35px; } .n-moeda b{ font-size:19px; } }
+  @media(max-width:640px){
+    .n-carteiras{ grid-template-columns:1fr; gap:10px; }
+    .n-carteira{ padding:22px 22px 20px; border-radius:28px; }
+    .n-moeda{ left:auto; right:22px; margin-left:0; }
+    .n-atalhos{ grid-template-columns:1fr 1fr; gap:10px; }
+    .nv .n-atalho{ gap:10px; min-height:70px; padding:10px 12px 10px 10px; }
+    .n-atalho i{ width:44px; height:44px; flex-basis:44px; font-size:22px; }
+    .n-atalho small{ display:none; }
+    .nv .n-mes-pilula button[data-v="mes"]{ min-width:140px; }
+    .nv .n-mov{ gap:10px; padding-right:12px; }
+  }
+  .n-anual{ display:flex; gap:4px; height:200px; }
+  .nv .n-mescol{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px; padding:6px 0; border-radius:16px; transition:background .2s; }
+  .nv .n-mescol:hover, .nv .n-mescol.sel{ background:var(--fraco); }
+  .n-mescol > span{ flex:1; width:100%; display:flex; align-items:flex-end; justify-content:center; }
+  .n-mescol i{ display:block; width:min(62%,34px); border-radius:10px; background:linear-gradient(180deg,#18b57a,var(--accent)); opacity:.55; transform-origin:50% 100%; transition:opacity .2s; }
+  .n-mescol.sel i, .n-mescol:hover i{ opacity:1; }
+  .n-mescol small{ font-size:11px; font-weight:700; color:var(--muted); }
+  .n-mescol.sel small{ color:var(--accent); }
+  .n-ficha.seis dl{ grid-template-columns:repeat(6,minmax(0,1fr)); }
+  @media(max-width:880px){ .n-ficha.seis dl{ grid-template-columns:repeat(3,minmax(0,1fr)); } .n-ficha.seis dd{ font-size:16px; } }
+  @media(max-width:640px){ .n-anual{ gap:1px; height:150px; } .n-mescol small{ font-size:9.5px; } }
+  .n-c5{ grid-column:span 5; } .n-c7{ grid-column:span 7; } .n-c12{ grid-column:1 / -1; }
+  @media(max-width:880px){ .n-c5, .n-c7{ grid-column:1 / -1; } }
+  .nv .n-ferr .n-mes-pilula button{ width:auto; min-height:40px; height:40px; padding:0 8px; background:none; box-shadow:none; transform:none; color:var(--ink); }
+  .nv .n-ferr .n-mes-pilula button:hover{ background:var(--fraco); transform:none; color:var(--accent); }
 
   /* ---------- ideias ---------- */
   .n-ideia{ margin:0 0 18px; padding:14px; border-radius:34px; background:rgba(255,255,255,.72); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); box-shadow:0 14px 40px color-mix(in srgb,var(--c,#8b3fd9) 18%,transparent), inset 0 0 0 1px rgba(255,255,255,.8); transition:box-shadow .4s; }
@@ -3766,173 +3881,8 @@ async function storageGetWithRetry(key){
 </div>
 </div>
 
-<div class="app-view" id="view-cambio">
-<div class="cambio-entry-title">💵 FINANCEIRO</div>
-<div id="app">
+<div class="app-view nv-view" id="view-cambio" style="--accent:#07875a"><div class="nv" id="nvCambio"></div></div>
 
-  <div class="topbar">
-      <div class="year-control">
-        <button id="yearMinus" aria-label="ano anterior">‹</button>
-        <span id="yearLabel">2026</span>
-        <button id="yearPlus" aria-label="próximo ano">›</button>
-      </div>
-      <div class="menu-wrap">
-        <button id="menuBtn" class="hamburger-btn" aria-label="menu">☰</button>
-        <div id="menuPanel" class="menu-panel">
-          <button id="exportBtn">⬇ Exportar backup</button>
-          <label class="import-label">⬆ Importar backup<input type="file" id="importInput" accept="application/json" hidden></label>
-          <span class="save-indicator" id="saveIndicator">tudo salvo neste navegador</span>
-        </div>
-      </div>
-  </div>
-
-  <nav class="month-tabs" id="monthTabs"></nav>
-
-  <div class="view-tabs">
-    <button id="viewLivroBtn" class="view-tab active">Livro</button>
-    <button id="viewRelatoriosBtn" class="view-tab">Relatórios</button>
-  </div>
-
-  <main>
-    <div id="viewLivro">
-      <div class="hero">
-        <div class="flipboard-card">
-          <span class="flip-caption">Cotação vigente</span>
-          <div class="flipboard" id="flipboard"></div>
-          <span class="flip-note" id="flipNote"></span>
-        </div>
-        <div class="balances">
-          <div class="balance-card real">
-            <span class="balance-label">Caixa R$</span>
-            <span class="balance-value" id="caixaR">R$ 0,00</span>
-          </div>
-          <div class="balance-card peso">
-            <span class="balance-label">Caixa $ (peso)</span>
-            <span class="balance-value" id="caixaP">$ 0,00</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="info-bar">
-        <span class="info-bar-label">Sobra do mês anterior</span>
-        <div class="info-item">
-          <span class="info-label">Dias faltam</span>
-          <span class="info-value" id="dailyDays">0</span>
-        </div>
-        <div class="info-item editable">
-          <span class="info-label">Reais</span>
-          <input type="number" id="sobraInputR" step="0.01">
-        </div>
-        <div class="info-item editable">
-          <span class="info-label">Pesos</span>
-          <input type="number" id="sobraInputP" step="0.01">
-        </div>
-      </div>
-
-      <div class="info-bar">
-        <span class="info-bar-label">Quanto dá pra gastar por dia</span>
-        <div class="info-item highlight">
-          <span class="info-label">Reais</span>
-          <span class="info-value" id="dailyPerDayR">R$ 0,00</span>
-        </div>
-        <div class="info-item highlight">
-          <span class="info-label">Pesos</span>
-          <span class="info-value" id="dailyPerDay">$ 0,00</span>
-        </div>
-      </div>
-
-      <div class="ledger-block collapsible open" id="blockTrocas">
-        <div class="block-header">
-          <button class="block-toggle"><span class="chevron">⌄</span><h2>Trocas</h2></button>
-          <button class="sec-edit-btn" data-block="blockTrocas">✎ Editar</button>
-          <button class="add-btn" id="addTroca">+ Nova troca</button>
-        </div>
-        <div class="block-content">
-          <div class="quick-date-bar" id="trocaDateBar">
-            <span class="quick-date-label">Data da troca:</span>
-            <button class="quick-date-btn" data-offset="0">Hoje</button>
-            <button class="quick-date-btn" data-offset="1">Ontem</button>
-            <button class="quick-date-btn" data-offset="2">Anteontem</button>
-            <span class="quick-date-or">ou</span>
-            <label class="quick-date-custom"><span>📅</span><input type="date" id="trocaCustomDate"></label>
-            <button class="quick-date-cancel" id="trocaDateCancel">Cancelar</button>
-          </div>
-          <div class="table-wrap">
-            <table id="trocasTable">
-              <thead><tr>
-                <th>Data</th><th>Recebido (R$)</th><th>Cotação</th><th>Convertido ($)</th><th></th>
-              </tr></thead>
-              <tbody id="trocasBody"></tbody>
-              <tfoot><tr>
-                <td>Total</td><td id="totalTrocaR" data-label="R$">—</td><td></td><td id="totalTrocaP" data-label="$">—</td><td></td>
-              </tr></tfoot>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="ledger-block collapsible open" id="blockGastos">
-        <div class="block-header">
-          <button class="block-toggle"><span class="chevron">⌄</span><h2>Gastos</h2></button>
-          <button class="sec-edit-btn" data-block="blockGastos">✎ Editar</button>
-          <button class="add-btn" id="addGasto">+ Novo gasto</button>
-        </div>
-        <div class="block-content">
-          <div class="quick-date-bar" id="gastoDateBar">
-            <span class="quick-date-label">Data do gasto:</span>
-            <button class="quick-date-btn" data-offset="0">Hoje</button>
-            <button class="quick-date-btn" data-offset="1">Ontem</button>
-            <button class="quick-date-btn" data-offset="2">Anteontem</button>
-            <span class="quick-date-or">ou</span>
-            <label class="quick-date-custom"><span>📅</span><input type="date" id="gastoCustomDate"></label>
-            <button class="quick-date-cancel" id="gastoDateCancel">Cancelar</button>
-          </div>
-          <div class="table-wrap">
-            <table id="gastosTable">
-              <thead><tr>
-                <th>Data</th><th>Descrição</th><th>Obs</th><th>Custo ($)</th><th>Câmbio aplicado</th><th>Custo (R$)</th><th></th>
-              </tr></thead>
-              <tbody id="gastosBody"></tbody>
-              <tfoot><tr>
-                <td colspan="3">Total</td><td id="totalGastoP" data-label="$">—</td><td></td><td id="totalGastoR" data-label="R$">—</td><td></td>
-              </tr></tfoot>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="viewRelatorios" style="display:none;">
-      <div class="ledger-block">
-        <div class="block-header"><h2>Detalhamento por período de câmbio</h2></div>
-        <p class="block-sub">Quanto entrou, quanto saiu e quanto sobrou em cada cotação usada no mês.</p>
-        <div class="table-wrap">
-          <table class="detail-table" id="detailTable">
-            <thead><tr>
-              <th>Período</th><th>Cotação</th><th>Trocado ($)</th><th>Gasto ($)</th><th>Gasto (R$)</th><th>Saldo ($)</th>
-            </tr></thead>
-            <tbody id="detailBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="ledger-block resumo">
-        <div class="block-header"><h2>Resumo do ano</h2></div>
-        <div class="table-wrap">
-          <table id="resumoTable">
-            <thead><tr>
-              <th>Mês</th><th>Sobra ant. R$</th><th>Sobra ant. $</th><th>Recebido R$</th><th>Gastos R$</th><th>Caixa R$</th><th>Caixa $</th>
-            </tr></thead>
-            <tbody id="resumoBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </main>
-
-</div>
-
-</div>
 <div class="app-view nv-view" id="view-dieta" style="--accent:#e0590b"><div class="nv" id="nvDieta"></div></div>
 
 <div class="app-view" id="view-treino">
@@ -4882,7 +4832,7 @@ document.addEventListener('pointermove', e => {
 (function(){
   if(document.getElementById('semanim') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('fx-ligado');
-  const BLOCOS = '#home.show :is(.hj-card, .app-tile), .app-view.show :is(.n-cartao, .card:not(.card-plan), .ledger-block, .info-bar, .balance-card, .flipboard-card, .ideias-col, .wex, .day-card, .fac-clase, .vr-opt, .vr-plan, .fac-app, details.grd, .nutri-box, .water-block, .pg-sec, .pg-mes)';
+  const BLOCOS = '#home.show :is(.hj-card, .app-tile), .app-view.show :is(.n-cartao, .n-carteiras, .n-atalhos, .card:not(.card-plan), .ledger-block, .info-bar, .balance-card, .flipboard-card, .ideias-col, .wex, .day-card, .fac-clase, .vr-opt, .vr-plan, .fac-app, details.grd, .nutri-box, .water-block, .pg-sec, .pg-mes)';
   const SUAVE = 'cubic-bezier(.16,1,.3,1)', MOLA = 'cubic-bezier(.3,1.55,.5,1)';
   let lista = [], pedido = false;
   // posição sem contar o deslocamento do próprio efeito
@@ -4955,9 +4905,9 @@ document.addEventListener('pointermove', e => {
     setTimeout(() => { r.remove(); el.classList.remove('fx-borda'); }, 1400);
     const anima = (sel, quadros, dur, passo, curva) => [...el.querySelectorAll(sel)].slice(0, 70).forEach((x, i) =>
       x.animate(quadros, { duration:dur, delay:140 + i * passo, easing:curva || MOLA, fill:'backwards' }));
-    anima('.n-prato, .n-bolha, .hj-pend > *, .n-item, .n-bloco, .n-etiqueta', [{ opacity:0, translate:'0 50px', scale:'.4' }, { opacity:1, translate:'0 0', scale:'1' }], 750, 60);
+    anima('.n-prato, .n-bolha, .hj-pend > *, .n-item, .n-bloco, .n-etiqueta, .n-carteira, .n-atalho, .n-mov', [{ opacity:0, translate:'0 50px', scale:'.4' }, { opacity:1, translate:'0 0', scale:'1' }], 750, 60);
     anima('.n-macro, .n-exerc, .n-trio > div, .n-numeros > div, .n-ficha dl > div, .n-mapa-linha, .n-linha', [{ opacity:0, translate:'-40px 0' }, { opacity:1, translate:'0 0' }], 800, 70, SUAVE);
-    anima('.n-col i', [{ scale:'1 0' }, { scale:'1 1' }], 900, 26);
+    anima('.n-col i, .n-mescol i', [{ scale:'1 0' }, { scale:'1 1' }], 900, 26);
     anima('.n-trilho i', [{ width:'0%' }, {}], 1200, 90, SUAVE);
     anima('.n-roda .valor, .n-dia circle.v, .n-louca circle.v', [{ strokeDashoffset:'100' }, {}], 1400, 60, SUAVE);
     anima('.n-copos button', [{ opacity:0, translate:'0 30px' }, { opacity:1, translate:'0 0' }], 600, 55);
@@ -7069,682 +7019,292 @@ function cambioCalc(getState){
 }
 
 window.init_cambio = function(){
-  "use strict";
+const { MES, esc, iso, lerNum, data:comoData, curta, calendario, janela, doisToques, aviso, chips, seg, campo, icone } = window.NV;
+const CHAVE = 'livro_cambio_v2';
+let st = { year:new Date().getFullYear(), currentMonth:new Date().getMonth(), months:{} }, lido = false;
+const c = cambioCalc(() => st);
+const agora = new Date();
+let tela = { ano:agora.getFullYear(), mes:agora.getMonth(), filtro:'tudo' };
+try{ const g = JSON.parse(sessionStorage.getItem('tela_cambio') || 'null'); if(g && g.dia === iso(agora)) tela = g.tela; }catch(e){}
 
-  var STORAGE_KEY = "livro_cambio_v2";
-  var FLOOR_YEAR = 2000;
-  var MONTH_NAMES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-  var MONTH_ABBR = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const num = v => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };   // o NV.num formata, não serve para contas
+const n2 = v => (Math.round(num(v) * 100) / 100).toLocaleString('pt-BR', { minimumFractionDigits:2, maximumFractionDigits:2 });
+const n0 = v => Math.round(num(v)).toLocaleString('pt-BR');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const vazio = () => ({ sobraOverride:null, trocas:[], gastos:[] });
+function doMes(cria){
+  const k = c.monthKey(tela.ano, tela.mes);
+  if(!st.months[k] && cria) st.months[k] = vazio();
+  const m = st.months[k] || vazio();
+  m.trocas = m.trocas || []; m.gastos = m.gastos || [];
+  return m;
+}
+function gravar(){
+  if(!lido) return aviso('⚠ Ainda sem conexão: nada foi salvo.');
+  st.year = tela.ano; st.currentMonth = tela.mes;
+  storageSetWithRetry(CHAVE, JSON.stringify(st));
+}
+const lembrar = () => { try{ sessionStorage.setItem('tela_cambio', JSON.stringify({ dia:iso(new Date()), tela })); }catch(e){} };
 
-  var today = new Date();
-  var state = {
-    year: today.getFullYear(),
-    currentMonth: today.getMonth(),
-    months: {}
+const raiz = document.getElementById('nvCambio');
+raiz.innerHTML = `
+  <header class="n-heroi"><div><h1 class="n-nome">Financeiro.</h1><p class="n-quando" data-v="quando"></p></div>
+    <div class="n-ferr">
+      <div class="n-mes-pilula"><button type="button" data-a="mes-" aria-label="Mês anterior">‹</button><button type="button" data-a="meses" data-v="mes"></button><button type="button" data-a="mes+" aria-label="Próximo mês">›</button></div>
+      <button type="button" class="n-redondo" data-a="ajustes" aria-label="Backup">${icone('<path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/>')}</button>
+    </div>
+  </header>
+  <div class="n-grade">
+    <div class="n-carteiras n-c12" data-v="carteiras"></div>
+    <div class="n-atalhos n-c12">
+      <button type="button" class="n-atalho saida" data-a="novo-gasto"><i>−</i><span><b>Gastei</b><small>lançar um gasto em pesos</small></span></button>
+      <button type="button" class="n-atalho entrada" data-a="nova-troca"><i>⇄</i><span><b>Troquei</b><small>reais por pesos</small></span></button>
+    </div>
+    <section class="n-cartao n-c7" data-v="dia"></section>
+    <section class="n-cartao n-c5" data-v="sobra"></section>
+    <section class="n-cartao n-c12" data-v="extrato"></section>
+    <section class="n-cartao n-c12" data-v="envelopes"></section>
+    <section class="n-cartao n-c12" data-v="ano"></section>
+  </div>`;
+const V = n => raiz.querySelector(`[data-v="${n}"]`);
+
+function pinta(){
+  lembrar();
+  const t = c.computeTotals(tela.ano, tela.mes, {}), m = doMes();
+  const trocas = c.sortedTrocasWithDates(m), ultima = trocas[trocas.length - 1];
+  const ant = c.prevMonthOf(tela.ano, tela.mes);
+  const cot = ultima ? num(ultima.cotacao) : c.vigenteAtEndOf(ant.year, ant.idx);
+  V('mes').textContent = `${MES[tela.mes]} ${tela.ano}`;
+  V('quando').textContent = `1 real = $ ${n2(cot)}${ultima ? ' desde ' + curta(ultima.data) : ' (mês anterior)'}`;
+
+  V('carteiras').innerHTML = `
+    <article class="n-carteira reais"><span>Caixa em reais</span><b class="${t.caixaR < 0 ? 'neg' : ''}"><em>R$</em> <strong class="n-conta-sobe">${n2(t.caixaR)}</strong></b><small>trocado no mês: R$ ${n2(t.totalTrocaR)}</small></article>
+    <div class="n-moeda" title="Cotação vigente"><small>cotação</small><b>${n0(cot)}</b></div>
+    <article class="n-carteira pesos"><span>Caixa em pesos</span><b class="${t.caixaP < 0 ? 'neg' : ''}"><em>$</em> <strong class="n-conta-sobe">${n0(t.caixaP)}</strong></b><small>gasto no mês: $ ${n0(t.totalGastoP)}</small></article>`;
+
+  // quanto dá por dia, com os dias do mês desenhados
+  const faltam = c.daysRemainingInMonth(tela.ano, tela.mes), total = c.daysInMonth(tela.ano, tela.mes);
+  const porP = faltam > 0 ? t.caixaP / faltam : 0, porR = faltam > 0 ? t.caixaR / faltam : 0;
+  const gastoDia = {};
+  m.gastos.forEach(g => { gastoDia[g.data] = (gastoDia[g.data] || 0) + num(g.custoP); });
+  V('dia').innerHTML = `<div class="n-cab"><b>Dá pra gastar por dia</b></div>
+    <div class="n-pordia"><b class="${porP < 0 ? 'neg' : ''}">$ <strong class="n-conta-sobe">${n0(porP)}</strong></b><span>ou R$ ${n2(porR)} · ${faltam} ${faltam === 1 ? 'dia' : 'dias'} pela frente</span></div>
+    <div class="n-bolinhas">${Array.from({ length:total }, (_, i) => {
+      const d = iso(new Date(tela.ano, tela.mes, i + 1)), passou = i < total - faltam, hoje = d === iso(new Date()), g = gastoDia[d];
+      return `<button type="button" data-a="no-dia" data-d="${d}" class="${passou ? 'foi' : 'vem'}${hoje ? ' hoje' : ''}${g ? ' gastou' : ''}" title="${g ? '$ ' + n0(g) : 'novo gasto em ' + curta(d)}">${i + 1}</button>`;
+    }).join('')}</div>`;
+
+  const manual = m.sobraOverride !== null && m.sobraOverride !== undefined && m.sobraOverride !== '';
+  const manualP = m.sobraOverrideP !== null && m.sobraOverrideP !== undefined && m.sobraOverrideP !== '';
+  V('sobra').innerHTML = `<div class="n-cab"><b>Veio de ${MES[ant.idx].toLowerCase()}</b></div>
+    <button type="button" class="n-sobra" data-a="sobra" data-k="sobraOverride"><span>Reais</span><b>R$ ${n2(t.sobraAnterior)}</b><small>${manual ? 'ajustado à mão' : 'automático'}</small></button>
+    <button type="button" class="n-sobra" data-a="sobra" data-k="sobraOverrideP"><span>Pesos</span><b>$ ${n0(t.sobraAnteriorP)}</b><small>${manualP ? 'ajustado à mão' : 'automático'}</small></button>`;
+
+  // extrato: trocas e gastos juntos, por dia
+  let itens = [
+    ...m.trocas.map(x => ({ tipo:'troca', x, d:x.data || '' })),
+    ...m.gastos.map(x => ({ tipo:'gasto', x, d:x.data || '' })),
+  ].filter(i => tela.filtro === 'tudo' || i.tipo === tela.filtro).sort((a, b) => b.d.localeCompare(a.d));
+  const grupos = [];
+  itens.forEach(i => { let g = grupos[grupos.length - 1]; if(!g || g.d !== i.d) grupos.push(g = { d:i.d, l:[] }); g.l.push(i); });
+  V('extrato').innerHTML = `<div class="n-cab"><b>Extrato</b>${seg('filtro', [['tudo', 'Tudo'], ['gasto', 'Gastos'], ['troca', 'Trocas']], tela.filtro)}</div>
+    ${grupos.length ? grupos.map(g => {
+      const saiu = g.l.filter(i => i.tipo === 'gasto').reduce((s, i) => s + num(i.x.custoP), 0);
+      return `<div class="n-diario"><p class="n-dia-nome"><b>${g.d ? rotulo(g.d) : 'Sem data'}</b>${saiu ? `<span>− $ ${n0(saiu)}</span>` : ''}</p>
+      ${g.l.map(({ tipo, x }) => {
+        if(tipo === 'troca') return `<button type="button" class="n-mov entrada n-linha" data-a="troca" data-id="${x.id}"><i>⇄</i><span><b>Troca de R$ ${n2(x.valorR)}</b><small>cotação ${n2(x.cotacao)}</small></span><em>+ $ ${n0(num(x.valorR) * num(x.cotacao))}</em></button>`;
+        const r = c.gastoRate(m, x, tela.ano, tela.mes);
+        return `<button type="button" class="n-mov saida n-linha" data-a="gasto" data-id="${x.id}"><i>${esc((x.desc || '?').trim().charAt(0).toUpperCase())}</i><span><b>${esc(x.desc || 'Sem descrição')}</b><small>${x.obs ? esc(x.obs) + ' · ' : ''}R$ ${n2(num(x.custoP) / (r.cot || 1))}</small></span><em>− $ ${n0(x.custoP)}</em></button>`;
+      }).join('')}</div>`;
+    }).join('') : `<div class="n-oco"><i>🧾</i><p>Nada neste mês ainda.</p></div>`}`;
+
+  // envelopes: quanto de cada troca já foi embora
+  const pre = { nome:'Sobra do mês anterior', cot:c.vigenteAtEndOf(ant.year, ant.idx), entrou:t.sobraAnteriorP, saiu:0 };
+  const porTroca = {};
+  trocas.forEach((x, i) => porTroca[x.id] = { nome:`${curta(x.data)} ${trocas[i + 1] ? 'até ' + curta(trocas[i + 1].data) : 'até o fim'}`, cot:num(x.cotacao), entrou:num(x.valorR) * num(x.cotacao), saiu:0 });
+  m.gastos.forEach(g => { const r = c.gastoRate(m, g, tela.ano, tela.mes); (r.troca && porTroca[r.troca.id] || pre).saiu += num(g.custoP); });
+  const envs = [...(pre.saiu > 0 || !trocas.length && pre.entrou ? [pre] : []), ...trocas.map(x => porTroca[x.id])];
+  V('envelopes').hidden = !envs.length;
+  V('envelopes').innerHTML = `<div class="n-cab"><b>Por troca</b></div><div class="n-envelopes">${envs.map(e => {
+    const uso = e.entrou > 0 ? Math.min(1, e.saiu / e.entrou) : (e.saiu ? 1 : 0), resta = e.entrou - e.saiu;
+    return `<div class="n-envelope n-bloco${resta < 0 ? ' estourou' : ''}"><div class="n-env-agua" style="height:${(uso * 100).toFixed(1)}%"></div>
+      <small>${e.nome}</small><b>$ ${n0(resta)}</b><span>${resta < 0 ? 'passou' : 'sobrando'}</span>
+      <dl><div><dt>Cotação</dt><dd>${n2(e.cot)}</dd></div><div><dt>Entrou</dt><dd>$ ${n0(e.entrou)}</dd></div><div><dt>Gasto</dt><dd>$ ${n0(e.saiu)} · R$ ${n2(e.cot ? e.saiu / e.cot : 0)}</dd></div></dl></div>`;
+  }).join('')}</div>`;
+
+  // o ano inteiro
+  const cache = {}, meses = MES.map((nome, i) => c.computeTotals(tela.ano, i, cache));
+  const maior = Math.max(1, ...meses.map(x => x.totalGastoR));
+  V('ano').innerHTML = `<div class="n-cab"><b>${tela.ano}, mês a mês</b><small class="n-nota">gasto em reais</small></div>
+    <div class="n-anual">${meses.map((x, i) => `<button type="button" class="n-mescol${i === tela.mes ? ' sel' : ''}" data-a="vai-mes" data-i="${i}" aria-label="${MES[i]}"><span><i style="height:${x.totalGastoR ? Math.max(4, x.totalGastoR / maior * 100) : 0}%"></i></span><small>${MES[i].slice(0, 3)}</small></button>`).join('')}</div>
+    <div class="n-ficha seis"><h3><span>${MES[tela.mes]}</span></h3><dl>
+      <div><dt>Veio R$</dt><dd>${n2(t.sobraAnterior)}</dd></div><div><dt>Veio $</dt><dd>${n0(t.sobraAnteriorP)}</dd></div>
+      <div><dt>Trocado R$</dt><dd>${n2(t.totalTrocaR)}</dd></div><div><dt>Gasto R$</dt><dd>${n2(t.totalGastoR)}</dd></div>
+      <div><dt>Caixa R$</dt><dd>${n2(t.caixaR)}</dd></div><div><dt>Caixa $</dt><dd>${n0(t.caixaP)}</dd></div>
+    </dl></div>`;
+}
+function rotulo(d){
+  const hoje = iso(new Date()), o = comoData(hoje); o.setDate(o.getDate() - 1);
+  if(d === hoje) return 'Hoje';
+  if(d === iso(o)) return 'Ontem';
+  const x = comoData(d);
+  return `${['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][x.getDay()]}, ${x.getDate()} de ${MES[x.getMonth()].toLowerCase()}`;
+}
+function irMes(ano, mes){ const d = new Date(ano, mes, 1); tela.ano = d.getFullYear(); tela.mes = d.getMonth(); pinta(); }
+
+// ---------- lançar ou editar ----------
+function dataPadrao(){
+  const h = new Date();
+  return h.getFullYear() === tela.ano && h.getMonth() === tela.mes ? iso(h) : iso(new Date(tela.ano, tela.mes, 1));
+}
+function movimento(tipo, id, dia){
+  const m = doMes();
+  const item = id ? m[tipo === 'gasto' ? 'gastos' : 'trocas'].find(x => x.id === id) : null;
+  const trocas = c.sortedTrocasWithDates(m), ant = c.prevMonthOf(tela.ano, tela.mes);
+  const f = item ? { ...item } : { data:dia || dataPadrao(), desc:'', obs:'', custoP:'', valorR:'', cotacao:trocas.length ? trocas[trocas.length - 1].cotacao : c.vigenteAtEndOf(ant.year, ant.idx) };
+  let calAberto = false, mesCal = (f.data || dataPadrao()).slice(0, 7);
+  const valorBom = v => v === '' || v == null ? '' : String(v).replace('.', ',');
+  const txt = { custoP:valorBom(f.custoP), valorR:valorBom(f.valorR), cotacao:valorBom(f.cotacao), desc:f.desc || '', obs:f.obs || '' };
+  const previa = () => {
+    if(tipo === 'troca'){ const v = lerNum(txt.valorR), k = lerNum(txt.cotacao); return v > 0 && k > 0 ? `viram <b>$ ${n0(v * k)}</b>` : 'quanto você trocou e a que cotação'; }
+    const v = lerNum(txt.custoP); if(!(v > 0)) return 'quanto saiu, em pesos';
+    const r = c.gastoRate(m, { data:f.data }, tela.ano, tela.mes);
+    return `são <b>R$ ${n2(v / (r.cot || 1))}</b> a ${n2(r.cot)}`;
   };
-
-  var _calc = cambioCalc(function(){ return state; });
-  var monthKey = _calc.monthKey, num = _calc.num, prevMonthOf = _calc.prevMonthOf, getMonthRaw = _calc.getMonthRaw,
-      sortedTrocasWithDates = _calc.sortedTrocasWithDates, vigenteAtEndOf = _calc.vigenteAtEndOf, findApplicableTroca = _calc.findApplicableTroca,
-      gastoRate = _calc.gastoRate, computeTotals = _calc.computeTotals, daysInMonth = _calc.daysInMonth, daysRemainingInMonth = _calc.daysRemainingInMonth;
-
-  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-  function ensureMonth(year, idx){
-    var key = monthKey(year, idx);
-    if(!state.months[key]){
-      state.months[key] = { sobraOverride: null, trocas: [], gastos: [] };
+  const salvar = j => {
+    const alvo = doMes(true), lista = alvo[tipo === 'gasto' ? 'gastos' : 'trocas'];
+    const v = lerNum(tipo === 'gasto' ? txt.custoP : txt.valorR);
+    if(!(v > 0)) return aviso('⚠ Escreva o valor.');
+    if(tipo === 'troca' && !(lerNum(txt.cotacao) > 0)) return aviso('⚠ Escreva a cotação.');
+    const novo = tipo === 'gasto' ? { data:f.data, desc:txt.desc.trim(), obs:txt.obs.trim(), custoP:String(v) } : { data:f.data, valorR:String(v), cotacao:String(lerNum(txt.cotacao)) };
+    if(item) Object.assign(item, novo); else lista.push({ id:uid(), ...novo, locked:false });
+    // a data escolhida pode cair em outro mês
+    const [a, mm] = f.data.split('-').map(Number);
+    if(a !== tela.ano || mm - 1 !== tela.mes){
+      const x = item || lista[lista.length - 1];
+      lista.splice(lista.indexOf(x), 1);
+      tela.ano = a; tela.mes = mm - 1;
+      doMes(true)[tipo === 'gasto' ? 'gastos' : 'trocas'].push(x);
     }
-    return state.months[key];
-  }
-
-  function fmtR(n){ return "R$ " + (Math.round(n*100)/100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
-  function fmtP(n){ return "$ " + (Math.round(n*100)/100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
-  function fmtPlain(n){ return (Math.round(n*100)/100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
-  function fmtDateShort(d){
-    if(!d) return "";
-    var parts = d.split('-');
-    if(parts.length !== 3) return d;
-    return parts[2] + "/" + parts[1];
-  }
-
-  function clampNonNegative(inputEl){
-    if(num(inputEl.value) < 0) inputEl.value = 0;
-  }
-
-  function refreshTrocaRow(tr){
-    var id = tr.getAttribute('data-id');
-    var data = ensureMonth(state.year, state.currentMonth);
-    var t = (data.trocas||[]).find(function(x){ return x.id === id; });
-    if(!t) return;
-    var td = tr.querySelector('td.computed');
-    if(td) td.textContent = fmtPlain(num(t.valorR) * num(t.cotacao));
-  }
-  function refreshAllTrocaRows(){
-    Array.prototype.forEach.call(document.querySelectorAll('#trocasBody tr[data-id]'), refreshTrocaRow);
-  }
-
-  function refreshGastoRow(tr){
-    var id = tr.getAttribute('data-id');
-    var data = ensureMonth(state.year, state.currentMonth);
-    var g = (data.gastos||[]).find(function(x){ return x.id === id; });
-    if(!g) return;
-    var rate = gastoRate(data, g, state.year, state.currentMonth);
-    var chip = tr.querySelector('.period-chip');
-    if(chip){
-      chip.className = 'period-chip' + (rate.before ? ' warn' : '');
-      chip.textContent = rate.troca ? (fmtDateShort(rate.troca.data) + ' · ' + fmtPlain(rate.cot)) : ('mês anterior · ' + fmtPlain(rate.cot));
-    }
-    var td = tr.querySelector('td.computed');
-    if(td) td.textContent = fmtPlain(num(g.custoP) / (rate.cot || 1));
-  }
-  function refreshAllGastoRows(){
-    Array.prototype.forEach.call(document.querySelectorAll('#gastosBody tr[data-id]'), refreshGastoRow);
-  }
-
-  function refreshTotals(){
-    var cache = {};
-    var totals = computeTotals(state.year, state.currentMonth, cache);
-    document.getElementById('totalTrocaR').textContent = fmtPlain(totals.totalTrocaR);
-    document.getElementById('totalTrocaP').textContent = fmtPlain(totals.totalTrocaP);
-    document.getElementById('totalGastoP').textContent = fmtPlain(totals.totalGastoP);
-    document.getElementById('totalGastoR').textContent = fmtPlain(totals.totalGastoR);
-    var caixaREl = document.getElementById('caixaR');
-    caixaREl.textContent = fmtR(totals.caixaR);
-    caixaREl.classList.toggle('negative', totals.caixaR < 0);
-    var caixaPEl = document.getElementById('caixaP');
-    caixaPEl.textContent = fmtP(totals.caixaP);
-    caixaPEl.classList.toggle('negative', totals.caixaP < 0);
-  }
-
-  function refreshFlipboard(){
-    var data = ensureMonth(state.year, state.currentMonth);
-    var list = sortedTrocasWithDates(data);
-    var vigente = list.length ? num(list[list.length-1].cotacao) : 0;
-    renderFlipboard(vigente, list.length > 0);
-  }
-
-  /* Updates all derived numbers without rebuilding the input elements
-     (so the field being typed into never loses focus mid-keystroke). */
-  function lightUpdate(){
-    refreshAllTrocaRows();
-    refreshAllGastoRows();
-    refreshTotals();
-    refreshFlipboard();
-    var totals = computeTotals(state.year, state.currentMonth, {});
-    renderDaily(totals);
-    renderDetail();
-    renderResumo();
-    saveState();
-  }
-
-  function saveState(){
-    storageSetWithRetry(STORAGE_KEY, JSON.stringify(state));
-    var ind = document.getElementById('saveIndicator');
-    ind.textContent = "salvo agora";
-    ind.classList.add('pulse');
-    clearTimeout(saveState._t);
-    saveState._t = setTimeout(function(){
-      ind.textContent = "tudo salvo neste navegador";
-      ind.classList.remove('pulse');
-    }, 1200);
-  }
-
-  function loadStateWS(){
-    return storageGetWithRetry(STORAGE_KEY).then(function(r){
-      if(!r || r.value === undefined) return null;
-      try{
-        var parsed = JSON.parse(r.value);
-        if(parsed && parsed.months) return parsed;
-        return null;
-      }catch(e){ return null; }
-    });
-  }
-
-  /* ---------------- Rendering ---------------- */
-
-  function renderMonthTabs(){
-    var wrap = document.getElementById('monthTabs');
-    wrap.innerHTML = "";
-    MONTH_ABBR.forEach(function(label, idx){
-      var btn = document.createElement('button');
-      btn.textContent = label;
-      if(idx === state.currentMonth) btn.classList.add('active');
-      btn.addEventListener('click', function(){
-        state.currentMonth = idx;
-        saveState();
-        renderAll();
-      });
-      wrap.appendChild(btn);
-    });
-  }
-
-  var lastFlipValue = null;
-  function renderFlipboard(cotacao, hasTrocas){
-    var board = document.getElementById('flipboard');
-    var note = document.getElementById('flipNote');
-    board.innerHTML = "";
-    if(!hasTrocas){
-      for(var j=0;j<6;j++){
-        var f = document.createElement('div');
-        f.className = 'flap empty';
-        f.textContent = '·';
-        board.appendChild(f);
+    gravar(); j.fechar(); pinta(); aviso(item ? 'Alterado.' : tipo === 'gasto' ? 'Gasto lançado.' : 'Troca lançada.');
+  };
+  janela({
+    titulo:item ? (tipo === 'gasto' ? 'Gasto' : 'Troca') : (tipo === 'gasto' ? 'Novo gasto' : 'Nova troca'),
+    cor:tipo === 'gasto' ? '#e5484d' : '#07875a',
+    desenha(){
+      const hoje = iso(new Date()), o = comoData(hoje); o.setDate(o.getDate() - 1);
+      const qual = f.data === hoje ? 'hoje' : f.data === iso(o) ? 'ontem' : 'outro';
+      return `<label class="n-valor"><em>${tipo === 'gasto' ? '$' : 'R$'}</em><input type="text" inputmode="decimal" autocomplete="off" data-n="${tipo === 'gasto' ? 'custoP' : 'valorR'}" value="${esc(tipo === 'gasto' ? txt.custoP : txt.valorR)}" placeholder="0"></label>
+        <p class="n-previa">${previa()}</p>
+        ${tipo === 'gasto' ? campo('desc', 'No que foi', txt.desc, 'mercado, aluguel…') + campo('obs', 'Observação', txt.obs, 'opcional') : campo('cotacao', 'Cotação (pesos por 1 real)', txt.cotacao, '0', true)}
+        <p class="n-rotulo">Quando</p>
+        ${chips('quando', [['hoje', 'Hoje'], ['ontem', 'Ontem'], ['outro', qual === 'outro' ? curta(f.data) : 'Outro dia']], qual)}
+        ${calAberto ? calendario({ mes:mesCal, sel:f.data }) : ''}
+        <button type="button" class="n-cheio" data-a="salvar">${item ? 'Salvar' : 'Lançar'}</button>
+        ${item ? `<button type="button" class="n-perigo" data-a="apagar">Apagar</button>` : ''}`;
+    },
+    entrada(el, j){
+      txt[el.dataset.n] = el.value;
+      const p = j.corpo.querySelector('.n-previa'); if(p) p.innerHTML = previa();
+    },
+    enter:salvar,
+    clique(a, b, j){
+      if(a === 'quando'){
+        if(b.dataset.k === 'outro'){ calAberto = !calAberto; }
+        else { const d = new Date(); if(b.dataset.k === 'ontem') d.setDate(d.getDate() - 1); f.data = iso(d); calAberto = false; }
+        j.desenhar();
       }
-      note.textContent = "cadastre uma troca para definir a cotação deste mês";
-      lastFlipValue = null;
-      return;
-    }
-    var str = (Math.round(num(cotacao)*100)/100).toFixed(2);
-    for(var i=0;i<str.length;i++){
-      var ch = str[i];
-      var flap = document.createElement('div');
-      flap.className = 'flap' + (/[0-9]/.test(ch) ? '' : ' punct');
-      flap.textContent = ch;
-      board.appendChild(flap);
-    }
-    if(lastFlipValue !== null && lastFlipValue !== str){
-      Array.prototype.forEach.call(board.children, function(el){ el.classList.add('flash'); });
-    }
-    lastFlipValue = str;
-    note.textContent = "1 real = " + fmtPlain(cotacao) + " pesos, pela troca mais recente do mês";
-  }
-
-  function renderHero(){
-    var y = state.year, m = state.currentMonth;
-    var data = ensureMonth(y,m);
-    var list = sortedTrocasWithDates(data);
-    var vigente = list.length ? num(list[list.length-1].cotacao) : 0;
-    renderFlipboard(vigente, list.length > 0);
-
-    var cache = {};
-    var totals = computeTotals(y,m,cache);
-
-    var caixaREl = document.getElementById('caixaR');
-    caixaREl.textContent = fmtR(totals.caixaR);
-    caixaREl.classList.toggle('negative', totals.caixaR < 0);
-
-    var caixaPEl = document.getElementById('caixaP');
-    caixaPEl.textContent = fmtP(totals.caixaP);
-    caixaPEl.classList.toggle('negative', totals.caixaP < 0);
-
-    document.getElementById('totalTrocaR').textContent = fmtPlain(totals.totalTrocaR);
-    document.getElementById('totalTrocaP').textContent = fmtPlain(totals.totalTrocaP);
-    document.getElementById('totalGastoP').textContent = fmtPlain(totals.totalGastoP);
-    document.getElementById('totalGastoR').textContent = fmtPlain(totals.totalGastoR);
-
-    var sobraInputR = document.getElementById('sobraInputR');
-    if(data.sobraOverride !== null && data.sobraOverride !== undefined && data.sobraOverride !== ""){
-      sobraInputR.value = data.sobraOverride;
-    } else {
-      sobraInputR.value = (Math.round(totals.sobraAnterior*100)/100);
-    }
-
-    var sobraInputP = document.getElementById('sobraInputP');
-    if(data.sobraOverrideP !== null && data.sobraOverrideP !== undefined && data.sobraOverrideP !== ""){
-      sobraInputP.value = data.sobraOverrideP;
-    } else {
-      sobraInputP.value = (Math.round(totals.sobraAnteriorP*100)/100);
-    }
-
-    renderDaily(totals);
-  }
-
-  function renderDaily(totals){
-    var y = state.year, m = state.currentMonth;
-    var days = daysRemainingInMonth(y, m);
-    var perDayP = days > 0 ? (totals.caixaP / days) : 0;
-    var perDayR = days > 0 ? (totals.caixaR / days) : 0;
-
-    document.getElementById('dailyDays').textContent = days;
-
-    var perDayPEl = document.getElementById('dailyPerDay');
-    perDayPEl.textContent = fmtP(perDayP);
-    perDayPEl.classList.toggle('negative', perDayP < 0);
-
-    var perDayREl = document.getElementById('dailyPerDayR');
-    perDayREl.textContent = fmtR(perDayR);
-    perDayREl.classList.toggle('negative', perDayR < 0);
-  }
-
-  function fmtDateFull(d){
-    if(!d) return '—';
-    var p = d.split('-');
-    if(p.length !== 3) return d;
-    return p[2] + '/' + p[1] + '/' + p[0];
-  }
-
-  function renderTrocas(){
-    var y = state.year, m = state.currentMonth;
-    var data = ensureMonth(y,m);
-    var body = document.getElementById('trocasBody');
-    body.innerHTML = "";
-    if(!data.trocas.length){
-      var tr = document.createElement('tr');
-      tr.className = 'empty-row';
-      tr.innerHTML = '<td colspan="5">nenhuma troca lançada neste mês ainda</td>';
-      body.appendChild(tr);
-      return;
-    }
-    data.trocas.forEach(function(t){
-      var tr = document.createElement('tr');
-      tr.setAttribute('data-id', t.id);
-
-      var tdData = document.createElement('td');
-      tdData.setAttribute('data-label', 'Data');
-      var inpData = document.createElement('input');
-      inpData.type = 'date'; inpData.value = t.data || '';
-      inpData.addEventListener('change', function(){ t.data = inpData.value; saveState(); lightUpdate(); });
-      tdData.appendChild(inpData);
-      tr.appendChild(tdData);
-
-      var tdVal = document.createElement('td');
-      tdVal.setAttribute('data-label', 'Recebido (R$)');
-      var inpVal = document.createElement('input');
-      inpVal.type = 'number'; inpVal.step = '0.01'; inpVal.min = '0'; inpVal.value = t.valorR;
-      inpVal.addEventListener('input', function(){
-        clampNonNegative(inpVal);
-        t.valorR = inpVal.value;
-        lightUpdate();
-      });
-      tdVal.appendChild(inpVal);
-      tr.appendChild(tdVal);
-
-      var tdCot = document.createElement('td');
-      tdCot.setAttribute('data-label', 'Cotação');
-      var inpCot = document.createElement('input');
-      inpCot.type = 'number'; inpCot.step = '0.01'; inpCot.min = '0'; inpCot.value = t.cotacao;
-      inpCot.addEventListener('input', function(){
-        clampNonNegative(inpCot);
-        t.cotacao = inpCot.value;
-        lightUpdate();
-      });
-      tdCot.appendChild(inpCot);
-      tr.appendChild(tdCot);
-
-      var tdConv = document.createElement('td');
-      tdConv.className = 'computed';
-      tdConv.setAttribute('data-label', 'Convertido ($)');
-      tdConv.textContent = fmtPlain(num(t.valorR) * num(t.cotacao));
-      tr.appendChild(tdConv);
-
-      var tdActions = document.createElement('td');
-      tdActions.className = 'actions-cell';
-      var delBtn = document.createElement('button');
-      delBtn.className = 'del-btn'; delBtn.innerHTML = '&times;'; delBtn.title = 'remover';
-      delBtn.addEventListener('click', function(){
-        data.trocas = data.trocas.filter(function(x){ return x.id !== t.id; });
-        saveState(); renderAll();
-      });
-      tdActions.appendChild(delBtn);
-      tr.appendChild(tdActions);
-
-      body.appendChild(tr);
-    });
-  }
-
-  function renderGastos(){
-    var y = state.year, m = state.currentMonth;
-    var data = ensureMonth(y,m);
-    var body = document.getElementById('gastosBody');
-    body.innerHTML = "";
-    if(!data.gastos.length){
-      var tr = document.createElement('tr');
-      tr.className = 'empty-row';
-      tr.innerHTML = '<td colspan="7">nenhum gasto lançado neste mês ainda</td>';
-      body.appendChild(tr);
-      return;
-    }
-    data.gastos.forEach(function(g){
-      var tr = document.createElement('tr');
-      tr.setAttribute('data-id', g.id);
-
-      var tdData = document.createElement('td');
-      tdData.setAttribute('data-label', 'Data');
-      var inpData = document.createElement('input');
-      inpData.type = 'date'; inpData.value = g.data || '';
-      inpData.addEventListener('change', function(){ g.data = inpData.value; lightUpdate(); });
-      tdData.appendChild(inpData);
-      tr.appendChild(tdData);
-
-      var tdDesc = document.createElement('td');
-      tdDesc.setAttribute('data-label', 'Descrição');
-      var inpDesc = document.createElement('input');
-      inpDesc.type = 'text'; inpDesc.placeholder = 'ex: aluguel'; inpDesc.value = g.desc || '';
-      inpDesc.addEventListener('input', function(){ g.desc = inpDesc.value; saveState(); });
-      tdDesc.appendChild(inpDesc);
-      tr.appendChild(tdDesc);
-
-      var tdObs = document.createElement('td');
-      tdObs.setAttribute('data-label', 'Obs');
-      var inpObs = document.createElement('input');
-      inpObs.type = 'text'; inpObs.placeholder = 'obs'; inpObs.value = g.obs || '';
-      inpObs.addEventListener('input', function(){ g.obs = inpObs.value; saveState(); });
-      tdObs.appendChild(inpObs);
-      tr.appendChild(tdObs);
-
-      var tdCusto = document.createElement('td');
-      tdCusto.setAttribute('data-label', 'Custo ($)');
-      var inpCusto = document.createElement('input');
-      inpCusto.type = 'number'; inpCusto.step='0.01'; inpCusto.min='0'; inpCusto.value = g.custoP;
-      inpCusto.addEventListener('input', function(){
-        clampNonNegative(inpCusto);
-        g.custoP = inpCusto.value;
-        lightUpdate();
-      });
-      tdCusto.appendChild(inpCusto);
-      tr.appendChild(tdCusto);
-
-      var rate = gastoRate(data, g, y, m);
-      var tdChip = document.createElement('td');
-      tdChip.setAttribute('data-label', 'Câmbio aplicado');
-      var chip = document.createElement('span');
-      chip.className = 'period-chip' + (rate.before ? ' warn' : '');
-      chip.textContent = rate.troca ? (fmtDateShort(rate.troca.data) + ' · ' + fmtPlain(rate.cot)) : ('mês anterior · ' + fmtPlain(rate.cot));
-      tdChip.appendChild(chip); tr.appendChild(tdChip);
-
-      var tdR = document.createElement('td');
-      tdR.className = 'computed';
-      tdR.setAttribute('data-label', 'Custo (R$)');
-      tdR.textContent = fmtPlain(num(g.custoP) / (rate.cot || 1));
-      tr.appendChild(tdR);
-
-      var tdActions = document.createElement('td');
-      tdActions.className = 'actions-cell';
-      var delBtn = document.createElement('button');
-      delBtn.className = 'del-btn'; delBtn.innerHTML = '&times;'; delBtn.title = 'remover';
-      delBtn.addEventListener('click', function(){
-        data.gastos = data.gastos.filter(function(x){ return x.id !== g.id; });
-        saveState(); renderAll();
-      });
-      tdActions.appendChild(delBtn);
-      tr.appendChild(tdActions);
-
-      body.appendChild(tr);
-    });
-  }
-
-  function renderDetail(){
-    var y = state.year, m = state.currentMonth;
-    var data = ensureMonth(y,m);
-    var body = document.getElementById('detailBody');
-    body.innerHTML = "";
-    var list = sortedTrocasWithDates(data);
-
-    if(!list.length && !(data.gastos||[]).length){
-      body.innerHTML = '<tr class="empty-row"><td colspan="6">lance trocas e gastos para ver o detalhamento por período</td></tr>';
-      return;
-    }
-
-    var p = prevMonthOf(y,m);
-    var preRate = vigenteAtEndOf(p.year, p.idx);
-    var buckets = [];
-    var preBucket = { label: 'antes da 1ª troca (sobra do mês anterior)', cot: preRate, tradedP: 0, gastoP: 0 };
-    var byTrocaId = {};
-    list.forEach(function(t){
-      byTrocaId[t.id] = { troca: t, cot: num(t.cotacao), tradedP: num(t.valorR) * num(t.cotacao), gastoP: 0 };
-    });
-
-    (data.gastos||[]).forEach(function(g){
-      var rate = gastoRate(data, g, y, m);
-      var cp = num(g.custoP);
-      if(rate.troca && byTrocaId[rate.troca.id]){
-        byTrocaId[rate.troca.id].gastoP += cp;
-      } else {
-        preBucket.gastoP += cp;
+      if(a === 'dia'){ f.data = b.dataset.d; calAberto = false; j.desenhar(); }
+      if(a === 'mes'){ mesCal = b.dataset.m; j.desenhar(); }
+      if(a === 'salvar') salvar(j);
+      if(a === 'apagar' && doisToques(b)){ const l = doMes()[tipo === 'gasto' ? 'gastos' : 'trocas']; l.splice(l.findIndex(x => x.id === item.id), 1); gravar(); j.fechar(); pinta(); aviso('Apagado.'); }
+    },
+  });
+}
+function sobra(chave){
+  const m = doMes(), t = c.computeTotals(tela.ano, tela.mes, {}), pesos = chave === 'sobraOverrideP';
+  const atual = pesos ? t.sobraAnteriorP : t.sobraAnterior;
+  let v = String(Math.round(atual * 100) / 100).replace('.', ',');
+  const salvar = j => {
+    const x = lerNum(v); if(isNaN(x)) return aviso('⚠ Escreva um valor.');
+    doMes(true)[chave] = String(x); gravar(); j.fechar(); pinta();
+  };
+  janela({
+    titulo:'Sobra em ' + (pesos ? 'pesos' : 'reais'), cor:'#07875a',
+    desenha:() => `<label class="n-valor"><em>${pesos ? '$' : 'R$'}</em><input type="text" inputmode="decimal" autocomplete="off" data-n="v" value="${esc(v)}"></label>
+      <p class="n-previa">o que sobrou do mês anterior</p>
+      <button type="button" class="n-cheio" data-a="salvar">Salvar</button>
+      ${m[chave] !== null && m[chave] !== undefined && m[chave] !== '' ? `<button type="button" class="n-perigo" data-a="auto">Voltar ao automático</button>` : ''}`,
+    entrada(el){ v = el.value; },
+    enter:salvar,
+    clique(a, b, j){
+      if(a === 'salvar') salvar(j);
+      if(a === 'auto'){ doMes(true)[chave] = null; gravar(); j.fechar(); pinta(); }
+    },
+  });
+}
+function escolherMes(){
+  let ano = tela.ano;
+  janela({
+    titulo:'Ir para', cor:'#07875a',
+    desenha:() => `<div class="n-ano-troca"><button type="button" data-a="ano" data-s="-1">‹</button><b>${ano}</b><button type="button" data-a="ano" data-s="1">›</button></div>
+      <div class="n-doze">${MES.map((m, i) => `<button type="button" class="${ano === tela.ano && i === tela.mes ? 'sel' : ''}" data-a="m" data-i="${i}">${m.slice(0, 3)}</button>`).join('')}</div>`,
+    clique(a, b, j){
+      if(a === 'ano'){ ano += Number(b.dataset.s); j.desenhar(); }
+      if(a === 'm'){ j.fechar(); irMes(ano, Number(b.dataset.i)); }
+    },
+  });
+}
+function ajustes(){
+  let pendente = null;
+  janela({
+    titulo:'Backup', cor:'#07875a',
+    desenha:() => pendente
+      ? `<p class="n-previa">Importar vai <b>substituir</b> todo o Financeiro atual.</p><button type="button" class="n-cheio" data-a="confirmar">Substituir pelos dados do arquivo</button>`
+      : `<button type="button" class="n-cheio" data-a="exportar">Baixar backup do Financeiro</button>
+         <label class="n-arquivo">Importar um backup<input type="file" accept="application/json" hidden></label>`,
+    mudanca(el, j){
+      const f = el.files && el.files[0]; if(!f) return;
+      const r = new FileReader();
+      r.onload = () => { try{ const p = JSON.parse(r.result); if(!p || !p.months) throw 0; pendente = p; j.desenhar(); }catch(e){ aviso('⚠ Esse arquivo não é um backup válido.'); } };
+      r.readAsText(f);
+    },
+    clique(a, b, j){
+      if(a === 'exportar'){
+        const u = URL.createObjectURL(new Blob([JSON.stringify(st, null, 2)], { type:'application/json' })), l = document.createElement('a');
+        l.href = u; l.download = 'backup-livro-cambio-' + iso(new Date()) + '.json'; document.body.append(l); l.click(); l.remove(); URL.revokeObjectURL(u);
       }
-    });
+      if(a === 'confirmar'){ st = pendente; gravar(); j.fechar(); pinta(); aviso('Backup importado.'); }
+    },
+  });
+}
 
-    if(preBucket.gastoP > 0){
-      buckets.push(preBucket);
-    }
-    list.forEach(function(t){ buckets.push(byTrocaId[t.id]); });
+raiz.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if(!b) return;
+  const a = b.dataset.a;
+  if(!lido && /novo|nova|sobra|troca|gasto|no-dia/.test(a)) return aviso('⚠ Ainda carregando.');
+  if(a === 'mes-') irMes(tela.ano, tela.mes - 1);
+  else if(a === 'mes+') irMes(tela.ano, tela.mes + 1);
+  else if(a === 'meses') escolherMes();
+  else if(a === 'vai-mes') irMes(tela.ano, Number(b.dataset.i));
+  else if(a === 'ajustes') ajustes();
+  else if(a === 'novo-gasto') movimento('gasto');
+  else if(a === 'nova-troca') movimento('troca');
+  else if(a === 'no-dia') movimento('gasto', null, b.dataset.d);
+  else if(a === 'gasto' || a === 'troca') movimento(a, b.dataset.id);
+  else if(a === 'sobra') sobra(b.dataset.k);
+  else if(a === 'filtro'){ tela.filtro = b.dataset.k; pinta(); }
+});
 
-    buckets.forEach(function(b, i){
-      var tr = document.createElement('tr');
-      var label, vigenciaEnd = null;
-      if(b.troca){
-        var nextIdx = list.indexOf(b.troca) + 1;
-        vigenciaEnd = list[nextIdx] ? list[nextIdx].data : null;
-        label = 'de ' + fmtDateShort(b.troca.data) + (vigenciaEnd ? (' até ' + fmtDateShort(vigenciaEnd)) : ' até fim do mês');
-      } else {
-        var firstDate = list.length ? fmtDateShort(list[0].data) : null;
-        label = b.label + (firstDate ? (' até ' + firstDate) : '');
-      }
-      var gastoR = b.cot ? (b.gastoP / b.cot) : 0;
-      var saldoP = (b.tradedP || 0) - b.gastoP;
-
-      tr.innerHTML =
-        '<td>'+label+'</td>' +
-        '<td>'+fmtPlain(b.cot)+'</td>' +
-        '<td>'+(b.tradedP !== undefined ? fmtPlain(b.tradedP) : '—')+'</td>' +
-        '<td>'+fmtPlain(b.gastoP)+'</td>' +
-        '<td>'+fmtPlain(gastoR)+'</td>' +
-        '<td class="'+(saldoP<0?'saldo-neg':'')+'">'+fmtPlain(saldoP)+'</td>';
-      body.appendChild(tr);
-    });
+storageGetWithRetry(CHAVE).then(r => {
+  if(!window.__getFalhou.has(CHAVE)){
+    lido = true;
+    try{ const p = r && r.value !== undefined ? JSON.parse(r.value) : null; if(p && p.months) st = p; }catch(e){ lido = false; }
   }
-
-  function renderResumo(){
-    var body = document.getElementById('resumoBody');
-    body.innerHTML = "";
-    var cache = {};
-    for(var i=0;i<12;i++){
-      var totals = computeTotals(state.year, i, cache);
-      var tr = document.createElement('tr');
-      if(i === state.currentMonth) tr.classList.add('current');
-      tr.innerHTML =
-        '<td>'+MONTH_NAMES[i]+'</td>' +
-        '<td>'+fmtPlain(totals.sobraAnterior)+'</td>' +
-        '<td>'+fmtPlain(totals.sobraAnteriorP)+'</td>' +
-        '<td>'+fmtPlain(totals.totalTrocaR)+'</td>' +
-        '<td>'+fmtPlain(totals.totalGastoR)+'</td>' +
-        '<td>'+fmtPlain(totals.caixaR)+'</td>' +
-        '<td>'+fmtPlain(totals.caixaP)+'</td>';
-      tr.addEventListener('click', function(idx){
-        return function(){ state.currentMonth = idx; saveState(); renderAll(); };
-      }(i));
-      body.appendChild(tr);
-    }
-  }
-
-  function renderAll(){
-    document.getElementById('yearLabel').textContent = state.year;
-    renderMonthTabs();
-    renderHero();
-    renderTrocas();
-    renderGastos();
-    renderDetail();
-    renderResumo();
-    saveState();
-  }
-
-  /* ---------------- Events ---------------- */
-
-  document.getElementById('yearMinus').addEventListener('click', function(){ state.year -= 1; renderAll(); });
-  document.getElementById('yearPlus').addEventListener('click', function(){ state.year += 1; renderAll(); });
-
-  document.getElementById('sobraInputR').addEventListener('input', function(e){
-    var data = ensureMonth(state.year, state.currentMonth);
-    data.sobraOverride = e.target.value;
-    lightUpdate();
-  });
-
-  document.getElementById('sobraInputP').addEventListener('input', function(e){
-    var data = ensureMonth(state.year, state.currentMonth);
-    data.sobraOverrideP = e.target.value;
-    lightUpdate();
-  });
-
-  function dateStrFromOffset(offsetDays){
-    var d = new Date();
-    d.setDate(d.getDate() - offsetDays);
-    var y = d.getFullYear();
-    var mo = ('0'+(d.getMonth()+1)).slice(-2);
-    var da = ('0'+d.getDate()).slice(-2);
-    return y+'-'+mo+'-'+da;
-  }
-
-  function closeDateBars(){
-    document.getElementById('trocaDateBar').classList.remove('open');
-    document.getElementById('gastoDateBar').classList.remove('open');
-  }
-
-  function createTroca(dateStr){
-    var data = ensureMonth(state.year, state.currentMonth);
-    var list = sortedTrocasWithDates(data);
-    var p = prevMonthOf(state.year, state.currentMonth);
-    var defCot = list.length ? list[list.length-1].cotacao : vigenteAtEndOf(p.year, p.idx);
-    var newId = uid();
-    data.trocas.push({ id: newId, data: dateStr, valorR: '', cotacao: defCot, locked: false });
-    closeDateBars();
-    renderAll();
-    var row = document.querySelector('#trocasBody tr[data-id="'+newId+'"] input[type=number]');
-    if(row) row.focus();
-  }
-
-  function createGasto(dateStr){
-    var data = ensureMonth(state.year, state.currentMonth);
-    var newId = uid();
-    data.gastos.push({ id: newId, data: dateStr, desc: '', obs: '', custoP: '', locked: false });
-    closeDateBars();
-    renderAll();
-    var row = document.querySelector('#gastosBody tr[data-id="'+newId+'"] input[type=text]');
-    if(row) row.focus();
-  }
-
-  document.getElementById('addTroca').addEventListener('click', function(){
-    var bar = document.getElementById('trocaDateBar');
-    document.getElementById('gastoDateBar').classList.remove('open');
-    bar.classList.toggle('open');
-  });
-
-  document.getElementById('addGasto').addEventListener('click', function(){
-    var bar = document.getElementById('gastoDateBar');
-    document.getElementById('trocaDateBar').classList.remove('open');
-    bar.classList.toggle('open');
-  });
-
-  document.getElementById('trocaDateBar').addEventListener('click', function(e){
-    if(e.target.classList.contains('quick-date-btn')){
-      createTroca(dateStrFromOffset(Number(e.target.getAttribute('data-offset'))));
-    }
-  });
-  document.getElementById('gastoDateBar').addEventListener('click', function(e){
-    if(e.target.classList.contains('quick-date-btn')){
-      createGasto(dateStrFromOffset(Number(e.target.getAttribute('data-offset'))));
-    }
-  });
-
-  document.getElementById('trocaCustomDate').addEventListener('change', function(e){
-    if(e.target.value) createTroca(e.target.value);
-    e.target.value = '';
-  });
-  document.getElementById('gastoCustomDate').addEventListener('change', function(e){
-    if(e.target.value) createGasto(e.target.value);
-    e.target.value = '';
-  });
-
-  document.getElementById('trocaDateCancel').addEventListener('click', closeDateBars);
-  document.getElementById('gastoDateCancel').addEventListener('click', closeDateBars);
-
-  function handleRowEnter(e, tbodyId, createFn){
-    if(e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
-    e.preventDefault();
-    var tr = e.target.closest('tr');
-    if(!tr || !tr.getAttribute('data-id')) return;
-    var body = document.getElementById(tbodyId);
-    var rows = Array.prototype.slice.call(body.querySelectorAll('tr[data-id]'));
-    var isLast = rows.indexOf(tr) === rows.length - 1;
-    var dateInput = tr.querySelector('input[type=date]');
-    var dateVal = (dateInput && dateInput.value) ? dateInput.value : dateStrFromOffset(0);
-    e.target.blur();
-    saveState();
-    if(isLast) createFn(dateVal);
-  }
-
-  document.getElementById('trocasBody').addEventListener('keydown', function(e){ handleRowEnter(e, 'trocasBody', createTroca); });
-  document.getElementById('gastosBody').addEventListener('keydown', function(e){ handleRowEnter(e, 'gastosBody', createGasto); });
-
-  document.getElementById('exportBtn').addEventListener('click', function(){
-    var blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    var stamp = new Date().toISOString().slice(0,10);
-    a.href = url;
-    a.download = 'backup-livro-cambio-' + stamp + '.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  });
-
-  document.getElementById('importInput').addEventListener('change', function(e){
-    var file = e.target.files[0];
-    if(!file) return;
-    var reader = new FileReader();
-    reader.onload = function(ev){
-      try{
-        var parsed = JSON.parse(ev.target.result);
-        if(!parsed || !parsed.months){ throw new Error('formato inválido'); }
-        if(confirm('Importar este backup vai substituir os dados atuais salvos neste navegador. Continuar?')){
-          state = parsed;
-          if(typeof state.year !== 'number') state.year = today.getFullYear();
-          if(typeof state.currentMonth !== 'number') state.currentMonth = today.getMonth();
-          renderAll();
-        }
-      }catch(err){
-        alert('Não consegui ler esse arquivo como backup válido.');
-      }
-      e.target.value = '';
-    };
-    reader.readAsText(file);
-  });
-
-  /* ---------------- Menu, views & collapsibles ---------------- */
-
-  var menuBtn = document.getElementById('menuBtn');
-  var menuPanel = document.getElementById('menuPanel');
-  menuBtn.addEventListener('click', function(e){
-    e.stopPropagation();
-    menuPanel.classList.toggle('open');
-  });
-  document.addEventListener('click', function(e){
-    if(menuPanel.classList.contains('open') && !menuPanel.contains(e.target) && e.target !== menuBtn){
-      menuPanel.classList.remove('open');
-    }
-  });
-
-  function setView(v){
-    document.getElementById('viewLivro').style.display = (v === 'livro') ? '' : 'none';
-    document.getElementById('viewRelatorios').style.display = (v === 'relatorios') ? '' : 'none';
-    document.getElementById('viewLivroBtn').classList.toggle('active', v === 'livro');
-    document.getElementById('viewRelatoriosBtn').classList.toggle('active', v === 'relatorios');
-  }
-  document.getElementById('viewLivroBtn').addEventListener('click', function(){ setView('livro'); });
-  document.getElementById('viewRelatoriosBtn').addEventListener('click', function(){ setView('relatorios'); });
-
-  Array.prototype.forEach.call(document.querySelectorAll('.block-toggle'), function(btn){
-    btn.addEventListener('click', function(){
-      btn.closest('.ledger-block').classList.toggle('open');
-    });
-  });
-
-  /* ---------------- Init ---------------- */
-  loadStateWS().then(function(loaded){
-    if(loaded){ state = loaded; }
-    renderAll();
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('#view-cambio .sec-edit-btn'), function(btn){
-    btn.addEventListener('click', function(){
-      var block = document.getElementById(btn.getAttribute('data-block'));
-      var on = block.classList.toggle('edit-mode');
-      btn.classList.toggle('active', on);
-      btn.textContent = on ? '✓ Pronto' : '✎ Editar';
-    });
-  });
-
+  pinta();
+});
 };
+
 
 
 // ---------- Peças das telas novas: janela, calendário e formatação ----------

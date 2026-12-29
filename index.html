@@ -3157,9 +3157,6 @@
   .nv .ag-it.prova em{ color:#fff; }
   .nv .ag-it.brasil .ag-hr{ background:#fff; color:#00702a; text-shadow:none; }
   .ag-ev .ag-hr{ flex-basis:82px; height:32px; font-size:13.5px; }
-  .ag-legenda{ display:flex; flex-wrap:wrap; gap:6px 16px; margin:0 2px 14px; font-size:12.5px; font-weight:800; color:var(--muted); }
-  .ag-legenda span{ display:inline-flex; align-items:center; gap:6px; }
-  .ag-legenda i{ width:12px; height:12px; border-radius:4px; background:var(--c); }
   .mk-cats{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; flex:0 0 auto; }
   .n-fundo .mk-cats button{ min-width:0; padding:11px 2px; border-radius:13px; background:color-mix(in srgb,var(--c) 10%,#fff); color:var(--c); font-size:12.5px; font-weight:800; }
   .n-fundo .mk-cats button.sel{ background:var(--c); color:#fff; }
@@ -3173,6 +3170,12 @@
   .nv .ag-it.argentina span::before, .ag-pl.argentina::before{ content:""; display:inline-block; width:23px; height:16px; margin-right:8px; vertical-align:-2px; border-radius:3px; box-shadow:0 0 0 1.5px #fff; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 16'%3E%3Crect width='23' height='16' fill='%2374acdf'/%3E%3Crect y='5.3' width='23' height='5.4' fill='%23fff'/%3E%3Ccircle cx='11.5' cy='8' r='2.2' fill='%23f6b40e'/%3E%3C/svg%3E") center/cover; }
   .ag-logo.argentina b{ background:linear-gradient(140deg,#74acdf,#3f86c6); color:#fff; box-shadow:0 8px 18px rgba(78,147,208,.35); }
   .ag-logo.argentina b em{ color:#fff; }
+
+  /* dias que passaram */
+  .ag-hist{ display:flex; gap:8px; margin-bottom:12px; }
+  .ag-hist .ag-mais{ flex:1; margin:0; }
+  .ag-hist .ag-mais + .ag-mais{ flex:0 0 auto; padding-left:18px; padding-right:18px; }
+  .ag-dc.passado{ background:#f7f7f9; }
 
   /* ---------- financeiro ---------- */
   .n-mes-pilula{ display:flex; align-items:center; height:52px; padding:0 6px; border-radius:999px; background:rgba(255,255,255,.82); box-shadow:0 8px 24px rgba(0,0,0,.08); }
@@ -6406,7 +6409,7 @@ function comFoto(e){
 // caixinha da hora
 function caixaHora(e){
   const p = PERIODO_ICONE[periodoDe(e)];
-  return p ? `<i class="ag-hr" title="${p[0]}">${icone(p[1])}${esc(e.t)}</i>` : '<i class="ag-hr sem">dia</i>';
+  return p ? `<i class="ag-hr" title="${p[0]}">${icone(p[1])}${esc(e.t)}</i>` : '<i class="ag-hr sem">dia todo</i>';
 }
 function tipo(e){
   const cat = CATS[categoriaDe(e)], prova = /-strong$/.test(e.c || '');
@@ -6427,7 +6430,7 @@ function guarda(e, s){
 }
 
 // ---------- estado da tela ----------
-const tela = { vista:'mensal', ini:'', sel:hojeIso(), dias:30 };
+const tela = { vista:'mensal', ini:'', sel:hojeIso(), dias:30, atras:0 };
 try{ const g = JSON.parse(sessionStorage.getItem('tela_agenda') || 'null'); if(g && g.dia === hojeIso()) Object.assign(tela, g.tela); }catch(e){}
 if(tela.vista !== 'cuadri') tela.vista = 'mensal';
 const lembrar = () => { try{ sessionStorage.setItem('tela_agenda', JSON.stringify({ dia:hojeIso(), tela })); }catch(e){} };
@@ -6531,6 +6534,7 @@ const DIAS_PL = ['Todo domingo','Toda segunda','Toda terça','Toda quarta','Toda
 // ---------- mensal: a lista dos dias, uma linha por dia ----------
 // vários do mesmo assunto no mesmo dia viram uma linha só
 const GRUPOS = [
+  { nome:'Temas de estudo', teste:/^📖\s*/, soConta:true },
   { nome:'Inscrições', teste:/^inscri[^—–-]*[—–-]\s*/i },
   { nome:'Asignações', teste:/^asigna[^—–-]*[—–-]\s*/i },
   { nome:'Cursadas', teste:/\s·\s.*$/ },
@@ -6552,7 +6556,7 @@ function linhaDia(s, todos){
     const passou = s === h && e.t && valorHora(e) < agora.getHours() * 100 + agora.getMinutes();
     return `<button type="button" class="ag-it${passou ? ' passou' : ''}${ti.nome === 'Prova' ? ' prova' : ''}${daViagem(e)}" style="--c:${ti.cor}" data-a="editar" data-ref="${r}" draggable="${r >= 0}" title="${esc(e.ti + (e.w ? ' · ' + e.w : ''))}">${caixaHora(e)}<span>${esc(comFoto(e))}</span>${daViagem(e) ? '' : `<em>${ti.cat}</em>`}</button>`;
   };
-  const junto = ({ g, lista }) => `<button type="button" class="ag-it junto" style="--c:${tipo(lista[0]).cor}" data-a="sel" data-dia="${s}" title="${esc(lista.map(e => e.ti).join('\n'))}"><i class="ag-hr sem">dia</i><span><b>${lista.length} ${g.nome.toLowerCase()}</b> ${esc(lista.map(e => curtinho(g, e.ti)).join(', '))}</span></button>`;
+  const junto = ({ g, lista }) => `<button type="button" class="ag-it junto" style="--c:${tipo(lista[0]).cor}" data-a="sel" data-dia="${s}" title="${esc(lista.map(e => e.ti).join('\n'))}"><i class="ag-hr sem">dia todo</i><span><b>${lista.length} ${g.nome.toLowerCase()}</b> ${g.soConta ? '📖' : esc(lista.map(e => curtinho(g, e.ti)).join(', '))}</span></button>`;
   const sozinhos = itens.filter(e => !agrupado(e)).map(e => ({ e, html:linha(e) }))
     .concat(juntos.map(x => ({ e:x.lista[0], html:junto(x) })))
     .sort((a, b) => (a.e.t || '').localeCompare(b.e.t || ''));
@@ -6563,7 +6567,7 @@ function linhaDia(s, todos){
     return (vira ? '<hr class="ag-virada">' : '') + html.replace('class="ag-it', `class="ag-it ${p}`);
   }).join('');
   const semana = d.toLocaleDateString('pt-BR', { weekday:'long' });
-  return `<div class="ag-dc${dif === 0 ? ' hoje' : ''}${d.getDay() === 0 || d.getDay() === 6 ? ' fds' : ''}${itens.length ? '' : ' livre'}" data-dia="${s}">
+  return `<div class="ag-dc${dif === 0 ? ' hoje' : dif < 0 ? ' passado' : ''}${d.getDay() === 0 || d.getDay() === 6 ? ' fds' : ''}${itens.length ? '' : ' livre'}" data-dia="${s}">
     <div class="ag-topo"><strong>${d.getDate()}</strong><span>${maiuscula(semana)}</span>${dif === 0 ? '<b>Hoje</b>' : dif === 1 ? '<b>Amanhã</b>' : ''}
       <div class="ag-botoes">${apagados ? `<button type="button" class="ag-mini-b" data-a="voltar-escondidos" data-dia="${s}" title="Trazer de volta o que foi apagado" aria-label="Trazer de volta o que foi apagado">↺</button>` : ''}<button type="button" class="ag-mini-b" data-a="novo" data-dia="${s}" aria-label="Marcar em ${curta(s)}">＋</button></div></div>
     ${corpo ? `<div class="ag-its">${corpo}</div>` : ''}
@@ -6591,9 +6595,11 @@ function painelDepois(){
 function vistaMensal(){
   refs = [];
   const h = hojeIso(), todos = todosEventos();
-  const dias = Array.from({ length:tela.dias }, (_, i) => soma(h, i));
+  const passados = Array.from({ length:tela.atras }, (_, i) => soma(h, i - tela.atras)).filter(s => itensDoDia(s, todos).length);
+  const dias = passados.concat(Array.from({ length:tela.dias }, (_, i) => soma(h, i)));
+  const historico = `<div class="ag-hist"><button type="button" class="ag-mais" data-a="antes">↑ ${tela.atras ? 'Voltar mais 30 dias' : 'Ver o que passou'}</button>${tela.atras ? '<button type="button" class="ag-mais" data-a="sem-antes">Esconder</button>' : ''}</div>${tela.atras && !passados.length ? '<p class="ag-nota">Nada marcado nesse período.</p>' : ''}`;
   return `<div class="ag-tela">
-    <div class="ag-col">${listaDias(dias, todos)}
+    <div class="ag-col">${historico}${listaDias(dias, todos)}
       <button type="button" class="ag-mais" data-a="mais-dias">Mostrar mais 30 dias</button></div>
     <div class="ag-lado">${painelChegando(todos)}${painelDepois()}</div>
   </div>`;
@@ -6606,7 +6612,7 @@ function desenhar(){
   V('quando').textContent = tela.vista === 'mensal' ? `De ${curta(hojeIso())} a ${curta(soma(hojeIso(), tela.dias - 1))}` : 'O mês inteiro, dia a dia';
   V('vistas').innerHTML = [['mensal','mensal','Mensal'],['cuadri','cuadri','Cuadrimestre']]
     .map(([k, v, t]) => `<button type="button" class="${tela.vista === k ? 'sel' : ''}" data-a="vista" data-k="${k}" data-view="${v}">${t}</button>`).join('');
-  V('corpo').innerHTML = `<div class="ag-legenda">${Object.values(CATS).map(c => `<span style="--c:${c.cor}"><i></i>${c.nome}</span>`).join('')}</div>` + (tela.vista === 'mensal' ? vistaMensal() : vistaCuadri());
+  V('corpo').innerHTML = tela.vista === 'mensal' ? vistaMensal() : vistaCuadri();
 }
 // escolhe um dia; se ele estiver fora do que está na tela, leva a tela até lá
 function irPara(s){
@@ -6874,6 +6880,15 @@ raiz.addEventListener('click', ev => {
   else if(a === 'sel'){ tela.sel = b.dataset.dia; janelaDia(b.dataset.dia); }
   else if(a === 'ir'){ irPara(b.dataset.dia); desenhar(); if(tela.vista === 'mensal') mostraDia(b.dataset.dia); }
   else if(a === 'mais-dias'){ tela.dias += 30; desenhar(); }
+  else if(a === 'antes' || a === 'sem-antes'){
+    // hoje fica no mesmo lugar da tela; o que passou aparece para cima
+    const onde = () => raiz.querySelector(`.ag-dc[data-dia="${hojeIso()}"]`)?.getBoundingClientRect().top || 0;
+    const antes = onde();
+    tela.atras = a === 'antes' ? tela.atras + 30 : 0;
+    desenhar();
+    window.scrollBy({ top:onde() - antes, behavior:'instant' });
+    if(a === 'antes') setTimeout(() => window.scrollBy({ top:-280, behavior:'smooth' }), 60);
+  }
   else if(a === 'novo') novo(b.dataset.dia, b.dataset.tipo);
   else if(a === 'editar') editar(refs[Number(b.dataset.ref)]);
   else if(a === 'voltar-escondidos'){

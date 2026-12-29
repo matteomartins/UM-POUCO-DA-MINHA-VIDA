@@ -3097,7 +3097,15 @@
   .n-fundo .mk-dias button.fds{ background:#ececf3; }
   .n-fundo .mk-dias button.sel{ background:var(--accent); color:#fff; box-shadow:0 8px 18px rgba(75,80,216,.35); }
   .mk-dias button.sel small, .mk-dias button.sel em{ color:#fff; }
-  .n-fundo .mk-dias button.mk-cal{ justify-content:center; }
+  .mk-fita{ display:flex; flex:0 0 auto; align-items:flex-start; gap:6px; }
+  .mk-fita .mk-dias{ flex:1 1 auto; min-width:0; }
+  .n-fundo .mk-fita > button{ flex:0 0 auto; height:68px; margin-top:2px; border-radius:16px; background:#f6f6f9; }
+  .n-fundo .mk-fita > .mk-seta{ width:30px; font-size:24px; font-weight:800; color:var(--accent); }
+  .n-fundo .mk-fita > .mk-cal{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; width:52px; }
+  .n-fundo .mk-fita > .mk-cal.sel{ background:var(--accent); color:#fff; }
+  .mk-cal small{ font-size:10px; font-weight:800; text-transform:uppercase; }
+  .mk-cal b{ font-size:20px; }
+  @media(hover:none){ .mk-fita > .mk-seta{ display:none; } }
   .mk-dupla{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
   .n-fundo .mk-dupla button{ min-height:44px; border-radius:13px; background:#f6f6f9; font-size:13.5px; font-weight:800; }
   .n-fundo .mk-dupla button.sel{ background:var(--accent); color:#fff; }
@@ -5318,6 +5326,20 @@ document.addEventListener('pointermove', e => {
   ['wheel','touchstart','keydown','pointerdown'].forEach(ev => addEventListener(ev, e => { if(e.isTrusted && voltando) para(); }, { passive:true }));
 })();
 
+// ---------- mouse: fileiras que só rolam para o lado andam com a rodinha ----------
+addEventListener('wheel', e => {
+  if(e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  for(let el = e.target; el && el !== document.body && el.nodeType === 1; el = el.parentElement){
+    if(el.scrollWidth <= el.clientWidth + 4 || el.scrollHeight > el.clientHeight + 2) continue;
+    if(!/auto|scroll/.test(getComputedStyle(el).overflowX)) continue;
+    const fim = el.scrollWidth - el.clientWidth;
+    if((e.deltaY < 0 && el.scrollLeft <= 0) || (e.deltaY > 0 && el.scrollLeft >= fim - 1)) return;
+    e.preventDefault();
+    el.scrollLeft += e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+    return;
+  }
+}, { passive:false });
+
 const BACKUP_KEYS = [
   'agenda_pendencias', 'agenda_user_events', 'agenda_routine_overrides', 'agenda_recurring', 'agenda_event_overrides',
   'livro_cambio_v2',
@@ -6551,7 +6573,7 @@ function seletorDia(st){
   const h = hojeIso(), ini = st.d < h ? st.d : h;
   const dias = Array.from({ length:21 }, (_, i) => soma(ini, i));
   if(!dias.includes(st.d)) dias.unshift(st.d);
-  return `<div class="mk-dias">${dias.map(s => `<button type="button" class="${s === st.d ? 'sel' : ''}${data(s).getDay() % 6 === 0 ? ' fds' : ''}" data-a="dia" data-dia="${s}"><small>${s === h ? 'hoje' : DIA3(s)}</small><b>${data(s).getDate()}</b><em>${MES[data(s).getMonth()].slice(0, 3)}</em></button>`).join('')}
+  return `<div class="mk-fita"><button type="button" class="mk-seta" data-a="rola" data-k="-1" aria-label="Dias anteriores">‹</button><div class="mk-dias">${dias.map(s => `<button type="button" class="${s === st.d ? 'sel' : ''}${data(s).getDay() % 6 === 0 ? ' fds' : ''}" data-a="dia" data-dia="${s}"><small>${s === h ? 'hoje' : DIA3(s)}</small><b>${data(s).getDate()}</b><em>${MES[data(s).getMonth()].slice(0, 3)}</em></button>`).join('')}</div><button type="button" class="mk-seta" data-a="rola" data-k="1" aria-label="Próximos dias">›</button>
     <button type="button" class="mk-cal${st.cal ? ' sel' : ''}" data-a="abre-cal" aria-label="Abrir o calendário"><b>📅</b><small>outro</small></button></div>
     ${st.cal ? calendario({ mes:st.mes, sel:st.d }) : ''}`;
 }
@@ -6590,6 +6612,7 @@ const quandoTexto = st => `${DIA3(st.d)}, ${curta(st.d)}${st.t ? ' · ' + st.t :
 const rodape = st => `<div class="mk-pe"><button type="button" class="mk-salvar" data-a="ok"><b>Salvar</b><small>${quandoTexto(st)}</small></button></div>`;
 // cliques comuns das janelas com dia e hora
 function cliqueDataHora(a, b, st, api){
+  if(a === 'rola'){ const f = api.corpo.querySelector('.mk-dias'); f.scrollBy({ left:Number(b.dataset.k) * (f.clientWidth - 58), behavior:'smooth' }); return true; }
   if(a === 'abre-cal'){ st.cal = !st.cal; st.mes = st.d.slice(0, 7); }
   else if(a === 'dia'){ st.d = b.dataset.dia; st.cal = false; }
   else if(a === 'mes'){ st.mes = b.dataset.mes; }
@@ -6599,7 +6622,12 @@ function cliqueDataHora(a, b, st, api){
   // a fita de dias continua onde estava
   const x = api.corpo.querySelector('.mk-dias'), pos = x ? x.scrollLeft : 0;
   api.desenhar();
-  const n = api.corpo.querySelector('.mk-dias'); if(n) n.scrollLeft = pos;
+  const n = api.corpo.querySelector('.mk-dias'); if(n){
+    n.scrollLeft = pos;
+    // o dia escolhido no calendário tem que aparecer na fita
+    const s = n.querySelector('.sel');
+    if(s){ const x = s.offsetLeft - n.offsetLeft; if(x < n.scrollLeft || x + s.offsetWidth > n.scrollLeft + n.clientWidth) n.scrollLeft = x - 60; }
+  }
   return true;
 }
 function abreMk(op){

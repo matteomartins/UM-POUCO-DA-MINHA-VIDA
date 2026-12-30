@@ -3215,8 +3215,8 @@
   /* ---------- detalhes de um compromisso ---------- */
   .ag-det{ display:inline-block; width:13px; height:13px; margin-left:5px; vertical-align:-2px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; opacity:.55; }
   @media(max-width:640px){ .nv .ag-cels .ag-det{ display:none; } }
-  .n-fundo .mk textarea.mk-det{ flex:0 0 auto; min-height:96px; margin-top:12px; border:0; border-radius:14px; }
-  .n-fundo .mk textarea.mk-det:focus{ box-shadow:inset 0 0 0 2px var(--accent); }
+  .n-fundo textarea.mk-det{ flex:0 0 auto; min-height:96px; margin-top:12px; border:0; border-radius:14px; }
+  .n-fundo textarea.mk-det:focus{ box-shadow:inset 0 0 0 2px var(--accent); }
   .ag-quando{ margin:0 0 6px; font-size:14px; font-weight:600; line-height:1.6; color:var(--muted); overflow-wrap:anywhere; }
   .ag-lista-det, .hj-det ul{ list-style:none; margin:6px 0 14px; padding:0; }
   .ag-lista-det li{ position:relative; padding:11px 4px 11px 22px; border-bottom:1px solid #eeeef3; font-size:15px; font-weight:600; line-height:1.45; overflow-wrap:anywhere; }
@@ -3228,6 +3228,36 @@
   .hj-det[open] summary .hj-seta{ transform:rotate(180deg); }
   .hj-det ul{ margin:2px 0 10px 14px; padding-left:12px; border-left:3px solid var(--cat); }
   .hj-det li{ padding:4px 0; font-size:13.5px; font-weight:600; line-height:1.4; overflow-wrap:anywhere; }
+
+  /* ---------- ver: só ler ---------- */
+  .n-fundo .n-janela.ver{ overflow:hidden; }
+  .n-fundo .ver .n-janela-topo{ align-items:flex-start; padding:24px 22px 18px; background:var(--accent); }
+  .n-fundo .ver .n-janela-topo h2{ color:#fff; font-size:26px; line-height:1.2; overflow-wrap:anywhere; }
+  .n-fundo .ver .n-x{ flex:0 0 auto; background:rgba(255,255,255,.22); color:#fff; }
+  .n-fundo .ver .n-janela-corpo{ padding-top:16px; }
+  .ver-quando{ margin:0 0 4px; font-size:14px; font-weight:700; color:var(--muted); overflow-wrap:anywhere; }
+  .ver-local{ margin:6px 0 0; font-size:15px; font-weight:600; overflow-wrap:anywhere; }
+  .ver-cab{ display:flex; align-items:center; justify-content:space-between; margin-top:20px; }
+  .ver-cab b{ font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
+  .n-fundo .ver-cab button{ padding:6px 12px; border-radius:10px; background:#f2f2f6; font-size:13px; font-weight:800; color:var(--ink); }
+  .n-fundo .ver-por{ flex:0 0 auto; width:100%; margin-top:18px; padding:22px 14px; border:2px dashed color-mix(in srgb,var(--accent) 45%,#fff); border-radius:18px; background:color-mix(in srgb,var(--accent) 5%,#fff); font-size:15px; font-weight:800; color:var(--accent); }
+  .n-fundo .ver-editar{ flex:0 0 auto; align-self:center; margin-top:18px; padding:10px 18px; border-radius:12px; background:none; font-size:14px; font-weight:800; color:var(--muted); }
+  .n-fundo .ver-editar:hover{ background:#f2f2f6; color:var(--ink); }
+  /* ---------- editar: um resumo, abre só o que for tocado ---------- */
+  .ed-rotulo{ margin:0 2px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
+  .ed-dica{ margin:16px 2px 8px; font-size:13px; font-weight:600; color:var(--muted); }
+  .ed-lista{ flex:0 0 auto; border-radius:18px; background:#f6f6f9; padding:2px 12px; }
+  .ed-lin + .ed-lin{ border-top:1px solid #e6e6ee; }
+  .n-fundo .ed-cab{ display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:0 2px; background:none; text-align:left; }
+  .ed-cab span{ flex:0 0 auto; font-size:14px; font-weight:700; color:var(--muted); }
+  .ed-cab b{ flex:1; min-width:0; text-align:right; font-size:15px; font-weight:800; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .ed-cab b u{ display:inline-block; width:10px; height:10px; margin-right:7px; border-radius:50%; background:var(--c); }
+  .ed-cab i{ font-style:normal; font-size:20px; color:#b4b4bd; transition:transform .2s; }
+  .ed-lin.aberta .ed-cab i{ transform:rotate(90deg); }
+  .ed-miolo{ padding:2px 0 14px; }
+  .n-fundo .mk .ed-miolo input[type=text].mk-campo{ margin:0; background:#fff; }
+  /* menos de 16px faz o celular dar zoom ao tocar no campo */
+  .n-fundo textarea.mk-det, .n-fundo .mk input[type=text].mk-campo:not(.mk-titulo){ font-size:16px; }
 
   /* ---------- financeiro ---------- */
   .n-mes-pilula{ display:flex; align-items:center; height:52px; padding:0 6px; border-radius:999px; background:rgba(255,255,255,.82); box-shadow:0 8px 24px rgba(0,0,0,.08); }
@@ -6590,7 +6620,7 @@ function resumo(e){
 const temDet = e => e.det ? '<svg class="ag-det" viewBox="0 0 24 24" aria-label="tem detalhes"><path d="M5 7h14M5 12h14M5 17h9"/></svg>' : '';
 const campoDet = st => st.maisDet || st.det
   ? `<textarea class="mk-det" data-n="det" rows="3" placeholder="Um item por linha: endereço, como ir, o que levar, confirmados…">${esc(st.det)}</textarea>`
-  : `<button type="button" class="mk-abre" data-a="maisdet">📝 Detalhes <span>＋</span></button>`;
+  : `<button type="button" class="mk-abre" data-a="maisdet">📝 Descrição <span>＋</span></button>`;
 const abreDet = (st, api) => { st.maisDet = true; api.desenhar(); api.corpo.querySelector('.mk-det')?.focus(); };
 const figura = e => (comFoto(e).match(/\p{Extended_Pictographic}\uFE0F?/u) || [''])[0];
 const horaCurta = t => (t || '').replace(':00', 'h');
@@ -6766,6 +6796,7 @@ function escolheNaRoda(corpo, col, i){
   corpo.querySelector('.mk-roda').className = 'mk-roda ' + faixaDaHora(Number(st.t.slice(0, 2)));
   corpo.querySelector('.mk-sem').classList.remove('sel');
   const pe = corpo.querySelector('.mk-salvar small'); if(pe) pe.textContent = quandoTexto(st);
+  const lin = corpo.querySelector('[data-v="hora"]'); if(lin) lin.textContent = st.t;
 }
 function posicionaRoda(corpo){
   corpo.querySelectorAll('.mk-col').forEach(col => {
@@ -6924,36 +6955,98 @@ function mover(ref, dia){
   irPara(dia); desenhar(); aviso('Movido para ' + curta(dia) + '.');
 }
 const comLinks = t => esc(t).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
-function verDetalhes(ref, ev){
-  const itens = ev.det.split('\n').map(l => l.replace(/^\s*(?:[-•*]\s+)?/, '').trim()).filter(Boolean);
-  janela({
+function verCompromisso(ref, ev){
+  const itens = (ev.det || '').split('\n').map(l => l.replace(/^\s*(?:[-•*]\s+)?/, '').trim()).filter(Boolean);
+  const api = janela({
     titulo:comFoto(ev), cor:tipo(ev).cor,
-    desenha:() => `<p class="ag-quando">${porExtenso(ev.d)}${ev.t ? ' · ' + esc(ev.t) + (ev.f ? '–' + esc(ev.f) : '') : ''}${ev.w ? '<br>📍 ' + comLinks(ev.w) : ''}</p>
-      <ul class="ag-lista-det">${itens.map(l => `<li>${comLinks(l)}</li>`).join('')}</ul>
-      <button type="button" class="n-cheio" data-a="edita">Editar</button>`,
-    clique:(a, b, api) => { if(a === 'edita'){ api.fechar(); setTimeout(() => editar(ref, true), 60); } },
+    desenha:() => `<p class="ver-quando">${porExtenso(ev.d)}${ev.t ? ' · ' + esc(ev.t) + (ev.f ? '–' + esc(ev.f) : '') : ''}</p>
+      ${ev.w ? `<p class="ver-local">📍 ${comLinks(ev.w)}</p>` : ''}
+      ${itens.length ? `<div class="ver-cab"><b>Descrição</b><button type="button" data-a="desc">✎ Mudar</button></div>
+        <ul class="ag-lista-det">${itens.map(l => `<li>${comLinks(l)}</li>`).join('')}</ul>`
+      : '<button type="button" class="ver-por" data-a="desc">＋ Colocar descrição</button>'}
+      <button type="button" class="ver-editar" data-a="edita">Editar compromisso</button>`,
+    clique:(a, b, api) => {
+      if(a === 'desc'){ api.fechar(); setTimeout(() => escreveDescricao(ref, ev), 60); }
+      else if(a === 'edita'){ api.fechar(); setTimeout(() => editar(ref, true), 60); }
+    },
   });
+  api.corpo.closest('.n-janela').classList.add('ver');
+}
+// guarda só a descrição, sem mexer no resto do compromisso
+function salvaDescricao(ref, texto){
+  if(ref.tipo === 'user'){
+    const e = userEvents.find(x => x.id === ref.id);
+    if(!e) return null;
+    const antes = e.det;
+    if(texto) e.det = texto; else delete e.det;
+    if(!salvaEventos()){ e.det = antes; return null; }
+    return e;
+  }
+  if(falhou(CHAVES.ajustes)){ aviso('⚠ Sem conexão: não salvei.'); return null; }
+  let o = ajusteDe(ref.key, ref.d0);
+  if(!o){ o = { id:uid(), key:ref.key, d:ref.d0 }; eventOverrides.push(o); }
+  o.det = texto;
+  salvaAjustes();
+  ref.ajustado = true;
+  return ref.atual = Object.assign({}, ref.atual, { det:texto });
+}
+function escreveDescricao(ref, ev){
+  let texto = ev.det || '';
+  const api = janela({
+    titulo:'Descrição', cor:tipo(ev).cor,
+    desenha:() => `<p class="ver-quando">${esc(comFoto(ev))} · ${curta(ev.d)}</p>
+      <textarea class="mk-det" data-n="det" rows="6" placeholder="Um item por linha:&#10;endereço&#10;como ir&#10;confirmados">${esc(texto)}</textarea>
+      ${ref.tipo === 'base' && String(ref.key).startsWith('rc:') ? '<p class="ag-nota">Vale só para este dia.</p>' : ''}
+      <button type="button" class="n-cheio" data-a="ok">Salvar descrição</button>`,
+    entrada:el => { texto = el.value; },
+    clique:(a, b, api) => {
+      if(a !== 'ok') return;
+      const novo = salvaDescricao(ref, texto.trim());
+      if(!novo) return;
+      api.fechar(); desenhar(); aviso('Salvo.');
+      setTimeout(() => verCompromisso(ref, novo), 60);
+    },
+  });
+  const t = api.corpo.querySelector('textarea'); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
 }
 function editar(ref, direto){
   if(!ref) return;
   const ev = ref.tipo === 'user' ? userEvents.find(e => e.id === ref.id) : ref.atual;
   if(!ev) return;
-  if(ev.det && !direto) return verDetalhes(ref, ev);
-  const st = { ti:ev.ti, t:ev.t || '', d:ev.d, w:ev.w || '', det:ev.det || '', mes:ev.d.slice(0, 7), cal:false, k:'', em:typeof ev.em === 'string' ? ev.em : undefined };
+  if(!direto) return verCompromisso(ref, ev);
+  const st = { ti:ev.ti, t:ev.t || '', d:ev.d, w:ev.w || '', det:ev.det || '', mes:ev.d.slice(0, 7), cal:false, k:'', em:typeof ev.em === 'string' ? ev.em : undefined, aberto:'' };
+  const linhaEd = (id, rotulo, valor, miolo) => `<div class="ed-lin${st.aberto === id ? ' aberta' : ''}"><button type="button" class="ed-cab" data-a="abre" data-k="${id}"><span>${rotulo}</span><b data-v="${id}">${valor}</b><i>›</i></button>${st.aberto === id ? `<div class="ed-miolo">${miolo()}</div>` : ''}</div>`;
   abreMk({
     titulo:'Editar', cor:COR,
-    desenha:() => campoMk('ti', st.ti, 'O que vai ser?', 'mk-titulo') + campoDet(st) + `<h4>De que é</h4>${escolhaCat(st.k || categoriaDe(ev))}<h4>Figurinha</h4>${escolhaFig(st.em)}<h4>Dia</h4>${seletorDia(st)}<h4>Hora</h4>${seletorHora(st)}` + campoMk('w', st.w, 'Local ou observação')
+    desenha:() => {
+      const k = st.k || categoriaDe(ev);
+      return `<p class="ed-rotulo">Nome</p>` + campoMk('ti', st.ti, 'O que vai ser?', 'mk-titulo') + '<p class="ed-dica">Toque só no que quiser mudar.</p><div class="ed-lista">'
+        + linhaEd('dia', 'Dia', `${DIA3(st.d)}, ${curta(st.d)}`, () => seletorDia(st))
+        + linhaEd('hora', 'Hora', st.t || 'Sem hora', () => seletorHora(st))
+        + linhaEd('local', 'Local', esc(st.w) || '—', () => campoMk('w', st.w, 'Local ou observação'))
+        + linhaEd('cat', 'De que é', `<u style="--c:${(CATS[k] || {}).cor || '#8e8e93'}"></u>${(CATS[k] || {}).nome || '—'}`, () => escolhaCat(k))
+        + linhaEd('fig', 'Figurinha', st.em === undefined ? 'Automática' : st.em || 'Nenhuma', () => escolhaFig(st.em))
+        + '</div>'
       + (ref.tipo === 'base' ? '<p class="ag-nota">Muda só este dia.</p>' : '')
       + `<div class="ag-fim">${ref.tipo === 'base' && ref.ajustado ? '<button type="button" data-a="original">Voltar ao original</button>' : ''}<button type="button" class="n-perigo" data-a="apagar">🗑 Apagar</button>${ref.tipo === 'base' && String(ref.key).startsWith('rc:') ? '<button type="button" class="n-perigo" data-a="apaga-serie">Parar de repetir</button>' : ''}</div>`
-      + rodape(st),
-    entrada:el => { if(el.dataset.n) st[el.dataset.n] = el.value; },
+      + `<div class="mk-pe"><button type="button" class="mk-salvar" data-a="ok"><b>Salvar alterações</b><small>${quandoTexto(st)}</small></button></div>`;
+    },
+    entrada:(el) => {
+      if(!el.dataset.n) return;
+      st[el.dataset.n] = el.value;
+      if(el.dataset.n === 'w'){ const v = el.closest('.n-janela-corpo').querySelector('[data-v="local"]'); if(v) v.textContent = el.value || '—'; }
+    },
     enter:api => salvar(api),
     clique:(a, b, api) => {
       if(a === 'ok') return salvar(api);
       if(cliqueDataHora(a, b, st, api)) return;
-      if(a === 'maisdet') return abreDet(st, api);
-      if(a === 'cat'){ st.k = b.dataset.k; marcaCat(api.corpo, st.k); }
-      else if(a === 'fig'){ st.em = figDe(b); api.corpo.querySelectorAll('.mk-figs button').forEach(x => x.classList.toggle('sel', x === b)); }
+      if(a === 'abre'){
+        st.aberto = st.aberto === b.dataset.k ? '' : b.dataset.k; st.cal = false; api.desenhar();
+        const sel = api.corpo.querySelector('.mk-dias .sel'); if(sel) sel.parentElement.scrollLeft = Math.max(0, sel.offsetLeft - sel.parentElement.offsetLeft - 60);
+        api.corpo.querySelector('.ed-lin.aberta')?.scrollIntoView({ block:'nearest' });
+      }
+      else if(a === 'cat'){ st.k = b.dataset.k; api.desenhar(); }
+      else if(a === 'fig'){ st.em = figDe(b); api.desenhar(); }
       else if(a === 'original'){
         if(falhou(CHAVES.ajustes)) return aviso('⚠ Sem conexão: não salvei.');
         eventOverrides = eventOverrides.filter(o => !(o.key === ref.key && o.d === ref.d0));
@@ -6990,7 +7083,7 @@ function editar(ref, direto){
       if(!salvaEventos()){ Object.keys(e).forEach(k => { if(!(k in antes)) delete e[k]; }); Object.assign(e, antes); return; }
     } else {
       if(falhou(CHAVES.ajustes)) return aviso('⚠ Sem conexão: não salvei.');
-      ajusta(ref.key, ref.d0, Object.assign({ t, ti, w, det:st.det.trim(), c:ref.atual.c, em:st.em === undefined ? null : st.em, d2:st.d !== ref.d0 ? st.d : undefined }, st.k ? { k:st.k } : {}));
+      ajusta(ref.key, ref.d0, Object.assign({ t, ti, w, det:ref.atual.det, c:ref.atual.c, em:st.em === undefined ? null : st.em, d2:st.d !== ref.d0 ? st.d : undefined }, st.k ? { k:st.k } : {}));
     }
     irPara(st.d);
     api.fechar(); desenhar(); aviso('Salvo.');

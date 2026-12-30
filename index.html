@@ -4705,6 +4705,11 @@ async function renderHoje(){
         ? `<div class="prova-chip"><i></i>${a.prova.dias === 0 ? 'Hoje' : a.prova.dias === 1 ? 'Amanhã' : 'Faltam ' + a.prova.dias + ' dias'} · ${hjEsc(a.prova.ti)}</div>` : '';
       let h = a.hoje.length ? lista(a.hoje, true) : '<div class="hj-sub">Nada marcado pra hoje.</div>';
       if(a.amanha.length) h += '<div class="hj-label">Amanhã</div>' + lista(a.amanha, false);
+      (a.depois || []).forEach(x => {
+        const d = new Date(x.d + 'T12:00:00');
+        const nome = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][d.getDay()];
+        h += `<div class="hj-label">${nome}, ${x.d.slice(8)}/${x.d.slice(5, 7)}</div>` + lista(x.itens, false);
+      });
       return h;
     },
     async dieta(){
@@ -7014,7 +7019,14 @@ window.agendaDia = async function(dataISO){
   const prox = todos.filter(e => !/^📖/.test(e.ti || '') && /\b(parcial|final|recuperatorio|recup)\b/i.test(e.ti || ''))
     .concat(EXAMES_UBA).filter(e => e.d >= dataISO).sort((x, y) => x.d.localeCompare(y.d))[0];
   const dias = prox ? Math.round((data(prox.d) - data(dataISO)) / 86400000) : null;
+  // os dias depois de amanhã que têm alguma coisa, até encher o quadro do início
+  const depois = [];
+  for(let n = 2, cont = itensDoDia(soma(dataISO, 1), todos).length; n <= 45 && cont < 5 && depois.length < 4; n++){
+    const d = soma(dataISO, n), itens = itensDoDia(d, todos).map(limpa);
+    if(itens.length){ depois.push({ d, itens }); cont += itens.length; }
+  }
   return {
+    depois,
     hoje:itensDoDia(dataISO, todos).map(limpa),
     amanha:itensDoDia(soma(dataISO, 1), todos).map(limpa),
     prova:prox && dias <= 30 ? { ti:prox.ti, dias } : null,

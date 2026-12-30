@@ -7021,7 +7021,7 @@ window.agendaDia = async function(dataISO){
   const dias = prox ? Math.round((data(prox.d) - data(dataISO)) / 86400000) : null;
   // os dias depois de amanhã que têm alguma coisa, até encher o quadro do início
   const depois = [];
-  for(let n = 2, cont = itensDoDia(soma(dataISO, 1), todos).length; n <= 45 && cont < 5 && depois.length < 4; n++){
+  for(let n = 2, cont = itensDoDia(soma(dataISO, 1), todos).length; n <= 7 && cont < 5 && depois.length < 4; n++){
     const d = soma(dataISO, n), itens = itensDoDia(d, todos).map(limpa);
     if(itens.length){ depois.push({ d, itens }); cont += itens.length; }
   }

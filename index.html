@@ -2295,6 +2295,8 @@
   }
   @keyframes gira{ to{ transform:rotate(360deg); } }
 
+  #pendPanel#pendPanel .pend-feitas-t{ display:flex; justify-content:space-between; align-items:center; width:100%; margin:18px 0 4px; padding:12px 16px; border:0; border-radius:16px; background:#ececf1; color:#424245; font:700 13.5px/1.2 inherit; font-family:inherit; cursor:pointer; }
+
   /* =====================================================================
      PÁGINAS — vidro, título grande, linhas alinhadas e números em destaque
      ===================================================================== */
@@ -4492,29 +4494,33 @@ function renderPendPanel(){
   const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const groups = [['faculdade','Faculdade'], ['geral','Geral']];
   let html = '';
+  const linha = p => `<div class="pend-row${p.done?' done':''}"${p.subj?` data-subj="${p.subj}"`:''}>`
+    + `<input type="checkbox" data-pd-done="${p.id}"${p.done?' checked':''}>`
+    + `<div class="pend-row-txt">${esc(p.ti)}`
+    + (p.link ? `<a class="pend-row-link" href="${esc(p.link)}" target="_blank" rel="noopener">▶ abrir vídeo</a>` : '')
+    + `</div><div class="pend-row-acts">`
+    + (p.done ? '' : `<button data-pd-sched="${p.id}" title="agendar no cronograma">📅</button>`)
+    + `<button data-pd-del="${p.id}" title="excluir">✕</button></div></div>`;
   groups.forEach(([k, label])=>{
-    const items = PEND.list.filter(p=>p.setor === k).sort((a,b)=> (a.done?1:0) - (b.done?1:0));
-    html += `<div class="pend-grp-t">${label}</div>`;
-    html += `<div class="pend-add-row-p">`
+    const items = PEND.list.filter(p=>p.setor === k && !p.done);
+    html += `<div class="pend-grp-t">${label}</div>`
+      + `<div class="pend-add-row-p">`
       + `<input type="text" class="pend-add-inp" data-setor="${k}" placeholder="Nova pendência…" autocomplete="off">`
       + `<button class="pend-add-btn" data-setor="${k}" title="adicionar">+</button>`
       + `</div>`;
-    if(!items.length){ html += `<div class="pend-grp-empty">nenhuma</div>`; }
-    items.forEach(p=>{
-      html += `<div class="pend-row${p.done?' done':''}"${p.subj?` data-subj="${p.subj}"`:''}>`
-        + `<input type="checkbox" data-pd-done="${p.id}"${p.done?' checked':''}>`
-        + `<div class="pend-row-txt">${esc(p.ti)}`
-        + (p.link ? `<a class="pend-row-link" href="${esc(p.link)}" target="_blank" rel="noopener">▶ abrir vídeo</a>` : '')
-        + `</div>`
-        + `<div class="pend-row-acts">`
-        + `<button data-pd-sched="${p.id}" title="agendar no cronograma">📅</button>`
-        + `<button data-pd-del="${p.id}" title="excluir">✕</button>`
-        + `</div></div>`;
-    });
+    if(!items.length) html += `<div class="pend-grp-empty">nenhuma</div>`;
+    html += items.map(linha).join('');
   });
+  const feitas = PEND.list.filter(p=>p.done).reverse();
+  if(feitas.length){
+    const aberto = body.dataset.feitas === '1';
+    html += `<button type="button" class="pend-feitas-t" data-pd-feitas aria-expanded="${aberto}"><span>✓ Feitas (${feitas.length})</span><span>${aberto?'▴':'▾'}</span></button>`;
+    if(aberto) html += feitas.map(linha).join('');
+  }
   body.innerHTML = html;
   body.querySelectorAll('.pend-add-inp').forEach(i=>{ if(draft[i.dataset.setor]) i.value = draft[i.dataset.setor]; });
 
+  body.querySelectorAll('[data-pd-feitas]').forEach(b=>b.addEventListener('click', ()=>{ body.dataset.feitas = body.dataset.feitas === '1' ? '' : '1'; renderPendPanel(); }));
   body.querySelectorAll('[data-pd-done]').forEach(cb=>{
     cb.addEventListener('change', ()=> PEND.setDone(cb.dataset.pdDone, cb.checked));
   });

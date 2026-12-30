@@ -3704,6 +3704,12 @@
   .n-serie small{ margin-top:3px; font-size:10px; font-weight:700; opacity:.85; }
   .nv .n-serie.feita{ background:linear-gradient(150deg,#f783ac,var(--accent)); color:#fff; box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 38%,transparent); }
   .nv .n-serie.mais{ box-shadow:none; background:var(--fraco); color:var(--muted); font-size:18px; font-weight:800; }
+  /* lembrete de subir a carga */
+  .nv .n-subir{ height:38px; padding:0 14px; border-radius:999px; font-size:13px; font-weight:800; background:#fff; color:#c2410c; box-shadow:inset 0 0 0 1.5px #fdba74; }
+  .nv .n-subir.sim{ background:linear-gradient(135deg,#f97316,#ea580c); color:#fff; box-shadow:0 6px 16px -6px #ea580c; }
+  .nv .n-alerta{ align-self:flex-start; margin:0 0 8px; padding:6px 11px; border-radius:10px; font-size:13px; font-weight:800; line-height:1.3; color:#9a3412; background:#ffedd5; }
+  .nv .n-alerta.hoje{ color:#fff; background:linear-gradient(135deg,#f97316,#ea580c); }
+  .n-exercicios .n-exercicio.subir{ box-shadow:0 0 0 2px #f97316, 0 14px 34px -14px rgba(234,88,12,.55); }
   .n-ultima{ grid-area:ultima; margin:0; font-size:12px; line-height:1.5; font-weight:600; color:var(--muted); }
   .n-esportes{ display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:8px; }
   .nv .n-esporte{ display:flex; flex-direction:column; align-items:center; gap:6px; padding:0; min-width:0; }
@@ -9240,6 +9246,53 @@ const nomeCurto = n => n.replace(/\s*\(.*\)\s*$/, '');
 const cargaTxt = ex => ex.carga ? ex.carga + ' kg' : 'sem carga';
 const metas = () => Math.max(45, Number(gymMinutesDefault()) || 45);
 
+// o mesmo exercício em dois treinos é um só: carga, histórico e aviso de subir valem nos dois
+const chaveEx = e => e.name.trim().toLowerCase();
+const irmaos = ex => dias().flatMap(exerciciosDe).filter(e => chaveEx(e) === chaveEx(ex));
+const idsDe = ex => ex ? irmaos(ex).map(e => e.id) : [];
+function ultimaVez(exId){
+  const ids = idsDe(findExercise(exId)), t = todayStr();
+  return (DB.setLog || []).filter(s => ids.includes(s.exId) && s.date < t && s.sets.length).sort((a, b) => a.date < b.date ? 1 : -1)[0] || null;
+}
+// o plano grava em fila, sempre a versão mais nova
+let filaPlano = Promise.resolve();
+function salvaPlano(){
+  if(!lido) return aviso('⚠ Ainda sem conexão: nada foi salvo.');
+  filaPlano = filaPlano.then(() => storageSetWithRetry(LS_PREFIX + 'plan', JSON.stringify(DB.plan))).catch(e => console.error('plano', e));
+}
+// copia a carga e o aviso para o mesmo exercício dos outros treinos; o aviso sai quando a carga sobe
+function espalha(ex){
+  const antes = ex.subir && parseWeight(ex.subir.de), agora = parseWeight(ex.carga);
+  const subiu = antes != null && agora != null && agora > antes;
+  if(subiu) delete ex.subir;
+  irmaos(ex).forEach(e => { e.carga = ex.carga; if(ex.subir) e.subir = { ...ex.subir }; else delete e.subir; });
+  if(subiu) aviso('💪 Subiu a carga: ' + ex.carga + ' kg');
+}
+// a carga do exercício acompanha a série mais pesada do dia (alimenta o gráfico)
+function cargaDaSerie(ex){
+  const e = setEntry(ex.id, todayStr()); if(!e) return;
+  const pesos = e.sets.map(x => ({ s:x.w, v:parseWeight(x.w) })).filter(x => x.v != null);
+  if(!pesos.length) return;
+  const top = pesos.reduce((a, b) => b.v > a.v ? b : a);
+  const atual = parseWeight(ex.carga), completo = e.sets.length >= plannedSets(ex);
+  const mudou = atual == null || top.v > atual || (completo && top.v !== atual);
+  if(mudou){ ex.carga = cargaFromInput(ex, top.s); espalha(ex); salvaPlano(); }
+  const w = parseWeight(ex.carga);
+  if((mudou || completo) && w != null) registraCarga(ex, w);
+}
+function registraCarga(ex, w){
+  const ids = idsDe(ex);
+  DB.cargaLog = (DB.cargaLog || []).filter(l => !(ids.includes(l.exId) && l.date === todayStr()));
+  DB.cargaLog.push({ exId:ex.id, name:ex.name, date:todayStr(), weight:w, raw:ex.carga });
+  saveWS('cargaLog', DB.cargaLog);
+}
+function alternaSubir(exId){
+  const ex = findExercise(exId); if(!ex || !lido) return aviso('⚠ Ainda sem conexão: nada foi salvo.');
+  if(ex.subir) delete ex.subir; else ex.subir = { de:ex.carga || '', em:todayStr() };
+  espalha(ex); salvaPlano(); pinta();
+  aviso(ex.subir ? 'Vou te lembrar de subir na próxima. ⬆' : 'Lembrete tirado.');
+}
+
 const raiz = document.getElementById('nvTreino');
 raiz.innerHTML = `
   <header class="n-heroi"><div><h1 class="n-nome">Treino.</h1><p class="n-quando" data-v="quando"></p></div>
@@ -9315,21 +9368,25 @@ function abaHoje(d){
 }
 
 function cartaoEx(ex){
-  const hoje = setEntry(ex.id, todayStr()), ult = lastSetEntry(ex.id), feitas = hoje ? hoje.sets : [];
+  const hoje = setEntry(ex.id, todayStr()), ult = ultimaVez(ex.id), feitas = hoje ? hoje.sets : [];
+  const chegouAVez = ex.subir && ex.subir.em < todayStr();
+  const alerta = !ex.subir ? '' : `<p class="n-alerta${chegouAVez ? ' hoje' : ''}">⬆ ${chegouAVez ? 'Hoje tente mais' : 'Na próxima, tente mais'}${ex.subir.de ? ' que ' + esc(ex.subir.de) + ' kg' : ' carga'}</p>`;
   const n = Math.max(plannedSets(ex), ...feitas.map(s => s.n + 1));
   const completo = feitas.length >= plannedSets(ex), marcado = SESS && SESS.done && SESS.done[ex.id];
   const bolas = Array.from({ length:n }, (_, i) => {
     const s = feitas.find(x => x.n === i);
     return `<button type="button" class="n-serie${s ? ' feita' : ''}" data-a="serie" data-ex="${ex.id}" data-i="${i}">${s ? `<b>${s.r}</b><small>${s.w ? esc(s.w) : '—'}</small>` : `<b>${i + 1}</b>`}</button>`;
   }).join('');
-  return `<article class="n-cartao n-exercicio${completo || marcado ? ' completo' : ''}">
+  return `<article class="n-cartao n-exercicio${completo || marcado ? ' completo' : ''}${chegouAVez ? ' subir' : ''}">
     <button type="button" class="n-foto" data-a="foto" data-ex="${ex.id}" aria-label="Ver foto"><img src="${ex.img || 'ex/' + ex.id + '.jpg'}" alt="" loading="lazy" onerror="this.style.display='none'"><span>${completo || marcado ? '✓' : ''}</span></button>
     <div class="n-ex-info">
       <h3>${esc(ex.name)}</h3>
       <p>${esc(ex.scheme.replace(' · serie lineal', ''))}</p>
+      ${alerta}
       <div class="n-ex-linha">
         <button type="button" class="n-carga" data-a="carga" data-ex="${ex.id}">${ex.carga ? `<span><b>${esc(ex.carga)}</b><small>kg</small></span>` : '<span><small>pôr carga</small></span>'}</button>
         <button type="button" class="n-timer" data-a="descansar" data-ex="${ex.id}">⏱ ${restSecOf(ex)}s</button>
+        <button type="button" class="n-subir${ex.subir ? ' sim' : ''}" data-a="subir" data-ex="${ex.id}" aria-pressed="${!!ex.subir}">${ex.subir ? '✓ vou subir' : '⬆ subir'}</button>
         ${SESS && sessExIds().includes(ex.id) ? `<button type="button" class="n-timer${marcado ? ' ok' : ''}" data-a="feito" data-ex="${ex.id}">${marcado ? '✓ feito' : 'marcar feito'}</button>` : ''}
       </div>
     </div>
@@ -9391,8 +9448,9 @@ function abaEvolucao(){
   const d = dias().find(x => x.id === tela.exDia) || diaAtual();
   if(!d) return '';
   const exs = exerciciosDe(d), ex = exs.find(e => e.id === tela.ex) || exs[0];
-  const log = (DB.cargaLog || []).filter(l => l.exId === ex.id).sort((a, b) => a.date < b.date ? -1 : 1);
-  const series = (DB.setLog || []).filter(s => s.exId === ex.id && s.sets.length).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 8);
+  const ids = idsDe(ex);
+  const log = [...new Map((DB.cargaLog || []).filter(l => ids.includes(l.exId)).map(l => [l.date, l])).values()].sort((a, b) => a.date < b.date ? -1 : 1);
+  const series = (DB.setLog || []).filter(s => ids.includes(s.exId) && s.sets.length).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 8);
   const delta = log.length > 1 ? round1(log[log.length - 1].weight - log[0].weight) : 0;
   return `
     <section class="n-cartao n-c12">
@@ -9443,7 +9501,7 @@ function somaPasso(txt, b){
 
 function janelaSerie(exId, i){
   const ex = findExercise(exId); if(!ex) return;
-  const hoje = todayStr(), e0 = setEntry(exId, hoje), s = e0 && e0.sets.find(x => x.n === i), ult = lastSetEntry(exId);
+  const hoje = todayStr(), e0 = setEntry(exId, hoje), s = e0 && e0.sets.find(x => x.n === i), ult = ultimaVez(exId);
   const u = ult && (ult.sets.find(x => x.n === i) || ult.sets[ult.sets.length - 1]);
   const antes = e0 && e0.sets.filter(x => x.n < i).pop();
   const txt = { w:s ? s.w : (antes ? antes.w : cargaForEdit(ex) || (u && u.w) || ''), r:s ? String(s.r) : String((u && u.r) || (antes && antes.r) || 10), rir:s ? (s.rir == null ? '' : String(s.rir)) : '' };
@@ -9454,7 +9512,7 @@ function janelaSerie(exId, i){
     let e = setEntry(exId, hoje);
     if(!e){ e = { exId, date:hoje, sets:[] }; (DB.setLog = DB.setLog || []).push(e); }
     e.sets = e.sets.filter(x => x.n !== i); e.sets.push({ n:i, w, r, rir }); e.sets.sort((a, b) => a.n - b.n);
-    queueSetSave(exId, hoje); syncCarga(ex);
+    queueSetSave(exId, hoje); cargaDaSerie(ex);
     const completo = e.sets.length >= plannedSets(ex);
     if(!s && !completo) comecaDescanso(ex);
     if(completo && SESS && sessExIds().includes(exId)){ SESS.done = SESS.done || {}; SESS.done[exId] = true; saveSess(); }
@@ -9486,8 +9544,8 @@ function janelaCarga(exId){
     if(nv !== (ex.carga || '')){
       ex.carga = nv;
       const w = parseWeight(nv);
-      if(w != null){ DB.cargaLog = (DB.cargaLog || []).filter(l => !(l.exId === ex.id && l.date === todayStr())); DB.cargaLog.push({ exId:ex.id, name:ex.name, date:todayStr(), weight:w, raw:nv }); }
-      salvar('plan', 'cargaLog');
+      espalha(ex); salvaPlano();
+      if(w != null && lido) registraCarga(ex, w);
     }
     j.fechar(); pinta();
   };
@@ -9694,6 +9752,7 @@ raiz.addEventListener('click', e => {
   else if(a === 'presenca') janelaPresenca(b.dataset.d);
   else if(a === 'serie') janelaSerie(b.dataset.ex, Number(b.dataset.i));
   else if(a === 'carga') janelaCarga(b.dataset.ex);
+  else if(a === 'subir') alternaSubir(b.dataset.ex);
   else if(a === 'foto') janelaFoto(b.dataset.ex);
   else if(a === 'descansar') comecaDescanso(findExercise(b.dataset.ex));
   else if(a === 'feito'){ SESS.done = SESS.done || {}; const id = b.dataset.ex; if(SESS.done[id]) delete SESS.done[id]; else SESS.done[id] = true; saveSess(); pinta(); }
@@ -9703,7 +9762,7 @@ raiz.addEventListener('click', e => {
   else if(a === 'editar-cardio') janelaCardio(b.dataset.id);
   else if(a === 'ex-dia'){ tela.exDia = k; tela.ex = null; pinta(); }
   else if(a === 'ex'){ tela.ex = k; pinta(); }
-  else if(a === 'apagar-carga'){ if(!doisToques(b, '?')) return; DB.cargaLog = DB.cargaLog.filter(l => !(l.exId === b.dataset.ex && l.date === b.dataset.d)); salvar('cargaLog'); pinta(); }
+  else if(a === 'apagar-carga'){ if(!doisToques(b, '?')) return; const ids = idsDe(findExercise(b.dataset.ex)); DB.cargaLog = DB.cargaLog.filter(l => !(ids.includes(l.exId) && l.date === b.dataset.d)); salvar('cargaLog'); pinta(); }
   else if(a === 'medida'){ tela.medida = k; pinta(); }
   else if(a === 'periodo'){ tela.periodo = k; pinta(); }
   else if(a === 'medir') janelaMedidas(b.dataset.d);
@@ -9723,7 +9782,7 @@ async function carregar(){
     if(entry) DB.setLog.push(JSON.parse(JSON.stringify(entry)));
   });
   lido = true;
-  if(planNeedsSeed(DB.plan) || DB.plan.version !== PLAN_SEED.version){ DB.plan = mergePlan(PLAN_SEED, DB.plan); saveWS('plan', DB.plan); }
+  if(planNeedsSeed(DB.plan) || DB.plan.version !== PLAN_SEED.version){ const avisos = dias().flatMap(exerciciosDe).filter(e => e.subir); DB.plan = mergePlan(PLAN_SEED, DB.plan); avisos.forEach(v => { const e = findExercise(v.id); if(e) e.subir = v.subir; }); saveWS('plan', DB.plan); }
 }
 const pronto = carregar().then(pinta);
 let primeira = true;
